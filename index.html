@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>AI Live 语音助播台 · 6 机位极简版</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <div>
+          <h1 data-i18n="appTitle">AI Live 语音助播台 · 6 机位极简版</h1>
+          <div class="sub" data-i18n="appSub">0 外放独立内录 · 6 小时动态不重复 · 当前为样板商品，正式选品话术统一后台定做后刷新即用</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button id="btn-lang-zh" class="lang-btn active">🇨🇳 中文</button>
+        <button id="btn-lang-fr" class="lang-btn">🇫🇷 Français</button>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiDate">巴黎日期</span>
+        <strong id="kpi-date">--</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiDone">满 6h 达标</span>
+        <strong id="kpi-qualified">0 / 6</strong>
+      </div>
+    </div>
+  </header>
+
+  <section class="action-bar">
+    <div class="action-group">
+      <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
+      <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
+      <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
+    </div>
+    <div class="action-group">
+      <label class="monitor-box">
+        <span data-i18n="monitorLabel">🎧 我的监听耳机</span>
+        <select id="monitor-sink-select"></select>
+      </label>
+      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 怎么连 6 台手机（一图看懂）</button>
+      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 下载今日时长表</button>
+    </div>
+  </section>
+
+  <main class="main-wrap">
+    <section id="booths-grid" class="booths-grid"></section>
+  </main>
+
+  <!-- 一图看懂接线指南弹窗 -->
+  <div id="wiring-backdrop" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 data-i18n="guideTitle">🔌 同房间 6 台手机「0 外放」怎么接线（3 分钟看懂）</h2>
+          <div class="modal-sub" data-i18n="guideSub">无需音箱，6 台手机放同一张桌子也 100% 不串音、旁边说话也不入麦</div>
+        </div>
+        <button id="btn-close-wiring" class="btn btn-ghost">✕</button>
+      </div>
+      <div id="guide-body" class="modal-body guide-content"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1440 @@
+{
+  "version": "2.0-simple",
+  "generatedAt": "2026-12-08T16:09:55.567Z",
+  "booths": [
+    {
+      "id": 1,
+      "role": "primary",
+      "lang": "fr-FR",
+      "voice": "fr-FR-VivienneMultilingualNeural",
+      "product": {
+        "productName": "法式 18K 镀金防水项链",
+        "productNameLocal": "le collier doré 18K waterproof",
+        "category": "首饰 · 电动转盘小件"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b1_collier_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : le collier doré 18K waterproof.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：法式 18K 镀金防水项链。",
+            "audioUrl": "./audio/96fc34bd71092cabf914.mp3"
+          },
+          {
+            "id": "b1_collier_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente le collier doré 18K waterproof.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：法式 18K 镀金防水项链。",
+            "audioUrl": "./audio/beea1b4332c324b3dc71.mp3"
+          },
+          {
+            "id": "b1_collier_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à le collier doré 18K waterproof sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 法式 18K 镀金防水项链。",
+            "audioUrl": "./audio/94cbd6cb35297ebebef3.mp3"
+          },
+          {
+            "id": "b1_collier_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez le collier doré 18K waterproof.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 法式 18K 镀金防水项链。",
+            "audioUrl": "./audio/9abb809d389e043eee3a.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b1_collier_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de le collier doré 18K waterproof en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 法式 18K 镀金防水项链 的细节质感一目了然。",
+            "audioUrl": "./audio/6cde4f8e15398bcb9d3c.mp3"
+          },
+          {
+            "id": "b1_collier_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 24,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 24,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/719f9e443c6819773695.mp3"
+          },
+          {
+            "id": "b1_collier_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de le collier doré 18K waterproof sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 法式 18K 镀金防水项链 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/3dc7bef88198916ece6d.mp3"
+          },
+          {
+            "id": "b1_collier_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé le collier doré 18K waterproof tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 法式 18K 镀金防水项链，绝无照骗，放心对比。",
+            "audioUrl": "./audio/8fd11479a1a426337aa6.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b1_collier_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de le collier doré 18K waterproof : Acier inoxydable plaqué or 18K totalement résistant à l’eau et au parfum.",
+            "zh": "法式 18K 镀金防水项链 的第一大核心亮点：不锈钢镀 18K 真金，防水防汗防香水不掉色。",
+            "audioUrl": "./audio/e80110eb99d2323729e6.mp3"
+          },
+          {
+            "id": "b1_collier_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : Chaîne fine hypoallergénique ultra légère à porter du matin au soir.",
+            "zh": "拉开差距的第二个细节：防过敏细链轻盈无感，从早戴到晚不勒脖。",
+            "audioUrl": "./audio/413905dadfde5fafefe2.mp3"
+          },
+          {
+            "id": "b1_collier_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Brillance miroir captée sous tous les angles sur le plateau tournant.",
+            "zh": "老客反馈最满意的一点：镜面光泽切面，转盘每个角度都闪耀吸睛。",
+            "audioUrl": "./audio/d492e3bfde57d88ae2cf.mp3"
+          },
+          {
+            "id": "b1_collier_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Livré dans son écrin prêt à offrir pour Noël ou un anniversaire.",
+            "zh": "别忘了这个超实用优势：附精致礼盒，圣诞或生日直接送礼超体面。",
+            "audioUrl": "./audio/0832058970765840f8e2.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b1_collier_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 24,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 24,90 €）。",
+            "audioUrl": "./audio/5ed328f53462eb37085f.mp3"
+          },
+          {
+            "id": "b1_collier_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 24,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 24,90 €）！",
+            "audioUrl": "./audio/1daa1cff9e10d1d82463.mp3"
+          },
+          {
+            "id": "b1_collier_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal le collier doré 18K waterproof est affiché à 24,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "法式 18K 镀金防水项链 日常售价 24,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/43083a96434eaa83f790.mp3"
+          },
+          {
+            "id": "b1_collier_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : expédition rapide depuis l’Europe et retour 14 jours offert. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：expédition rapide depuis l’Europe et retour 14 jours offert，下单零顾虑。",
+            "audioUrl": "./audio/f65f0ae676dafbf6888f.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b1_collier_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/3c9ebcd238d046b5211e.mp3"
+          },
+          {
+            "id": "b1_collier_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez le collier doré 18K waterproof. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 法式 18K 镀金防水项链，第三步带券确认下单！",
+            "audioUrl": "./audio/7c1b1e94ae12fd5435e2.mp3"
+          },
+          {
+            "id": "b1_collier_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/ac8a23cb294ba772b0f9.mp3"
+          },
+          {
+            "id": "b1_collier_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/deb77b3f804e01e8a67c.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b1_collier_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/d7b9d5ce9bc352ea59e9.mp3"
+          },
+          {
+            "id": "b1_collier_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : expédition rapide depuis l’Europe et retour 14 jours offert.",
+            "zh": "经常有朋友问发货和售后：expédition rapide depuis l’Europe et retour 14 jours offert。",
+            "audioUrl": "./audio/7a00c566f2bd13bf1d34.mp3"
+          },
+          {
+            "id": "b1_collier_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/99ee596b92f24366ca50.mp3"
+          },
+          {
+            "id": "b1_collier_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/06cb2d89e9fff1279876.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 1. Si vous entendez cette voix dans le téléphone 1, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 1 号手机的声音，如果 1 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/5bfdbf8099d406118dc3.mp3"
+        },
+        "welcome": {
+          "text": "Salut tout le monde, bienvenue sur le live ! Si vous venez d'arriver, l'offre promo sur le collier doré 18K waterproof est active maintenant.",
+          "zh": "大家好欢迎进房！刚来的朋友注意，法式 18K 镀金防水项链 的直播间优惠正在生效。",
+          "audioUrl": "./audio/038a8a48fb82fdc69b9f.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/4447b8e0a9875a9ca36a.mp3"
+        },
+        "order": {
+          "text": "Merci beaucoup pour votre commande ! Les stocks à 0,01 € partent à toute vitesse aujourd'hui !",
+          "zh": "非常感谢刚刚下单的朋友！今天 0,01 € 的特惠库存走得非常快！",
+          "audioUrl": "./audio/b4e4e555466deef24f61.mp3"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "role": "primary",
+      "lang": "fr-FR",
+      "voice": "fr-FR-RemyMultilingualNeural",
+      "product": {
+        "productName": "便携旋转三刀头电动剃须刀",
+        "productNameLocal": "le rasoir électrique rotatif compact",
+        "category": "个护小电 · 开盒转盘展示"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b2_rasoir_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : le rasoir électrique rotatif compact.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：便携旋转三刀头电动剃须刀。",
+            "audioUrl": "./audio/b4b33ef62d9ab8743dee.mp3"
+          },
+          {
+            "id": "b2_rasoir_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente le rasoir électrique rotatif compact.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：便携旋转三刀头电动剃须刀。",
+            "audioUrl": "./audio/2ac5fde0bc8eb745d817.mp3"
+          },
+          {
+            "id": "b2_rasoir_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à le rasoir électrique rotatif compact sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 便携旋转三刀头电动剃须刀。",
+            "audioUrl": "./audio/19440cc50730bf75dd6b.mp3"
+          },
+          {
+            "id": "b2_rasoir_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez le rasoir électrique rotatif compact.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 便携旋转三刀头电动剃须刀。",
+            "audioUrl": "./audio/9a725def098b6f4497fe.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b2_rasoir_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de le rasoir électrique rotatif compact en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 便携旋转三刀头电动剃须刀 的细节质感一目了然。",
+            "audioUrl": "./audio/83aecf9d9ecdc9de15f3.mp3"
+          },
+          {
+            "id": "b2_rasoir_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 29,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 29,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/418044d1067c68367d2e.mp3"
+          },
+          {
+            "id": "b2_rasoir_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de le rasoir électrique rotatif compact sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 便携旋转三刀头电动剃须刀 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/a4a98f94d36706332af3.mp3"
+          },
+          {
+            "id": "b2_rasoir_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé le rasoir électrique rotatif compact tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 便携旋转三刀头电动剃须刀，绝无照骗，放心对比。",
+            "audioUrl": "./audio/a1f169b043b35c9e829f.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b2_rasoir_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de le rasoir électrique rotatif compact : Têtes rotatives flottantes 3D qui épousent parfaitement les contours du visage sans irriter.",
+            "zh": "便携旋转三刀头电动剃须刀 的第一大核心亮点：3D 浮动旋转刀头，紧密贴合面部轮廓不伤皮肤。",
+            "audioUrl": "./audio/0a32e469b9d45bfe270c.mp3"
+          },
+          {
+            "id": "b2_rasoir_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : Format de poche rechargeable en USB-C idéal pour le voyage, la voiture ou le bureau.",
+            "zh": "拉开差距的第二个细节：口袋便携机身配 Type-C 快充，差旅车载办公随手剃。",
+            "audioUrl": "./audio/bf8e0302ac02059cb056.mp3"
+          },
+          {
+            "id": "b2_rasoir_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Tête magnétique lavable directement sous l’eau en cinq secondes.",
+            "zh": "老客反馈最满意的一点：磁吸刀头可全身水洗，5 秒冲洗干净。",
+            "audioUrl": "./audio/8598635a8fe4a287ae15.mp3"
+          },
+          {
+            "id": "b2_rasoir_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Moteur silencieux haute vitesse avec jusqu’à 60 minutes d’autonomie.",
+            "zh": "别忘了这个超实用优势：静音高速马达，满电续航高达 60 分钟。",
+            "audioUrl": "./audio/97ce8fd9e45d6f033a52.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b2_rasoir_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 29,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 29,90 €）。",
+            "audioUrl": "./audio/5e93be560045142a1f18.mp3"
+          },
+          {
+            "id": "b2_rasoir_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 29,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 29,90 €）！",
+            "audioUrl": "./audio/64790f88cfb110082eb0.mp3"
+          },
+          {
+            "id": "b2_rasoir_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal le rasoir électrique rotatif compact est affiché à 29,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "便携旋转三刀头电动剃须刀 日常售价 29,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/f1d28419bf92f1158662.mp3"
+          },
+          {
+            "id": "b2_rasoir_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : expédition rapide Europe sous 48 à 72h et retour 14 jours. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：expédition rapide Europe sous 48 à 72h et retour 14 jours，下单零顾虑。",
+            "audioUrl": "./audio/a413988376487901403b.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b2_rasoir_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/b70b01521552d478b411.mp3"
+          },
+          {
+            "id": "b2_rasoir_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez le rasoir électrique rotatif compact. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 便携旋转三刀头电动剃须刀，第三步带券确认下单！",
+            "audioUrl": "./audio/d592ca98afb2096ea907.mp3"
+          },
+          {
+            "id": "b2_rasoir_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/18fec8004a43197429b7.mp3"
+          },
+          {
+            "id": "b2_rasoir_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/a9f968e4f9418fd3cbc3.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b2_rasoir_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/97725daaf3ef49b733d1.mp3"
+          },
+          {
+            "id": "b2_rasoir_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : expédition rapide Europe sous 48 à 72h et retour 14 jours.",
+            "zh": "经常有朋友问发货和售后：expédition rapide Europe sous 48 à 72h et retour 14 jours。",
+            "audioUrl": "./audio/fad687559ac1e2baedb9.mp3"
+          },
+          {
+            "id": "b2_rasoir_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/f0722b9d45f801b6a270.mp3"
+          },
+          {
+            "id": "b2_rasoir_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/9262968bfa84e5027517.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 2. Si vous entendez cette voix dans le téléphone 2, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 2 号手机的声音，如果 2 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/8913c77016b0fadf4e28.mp3"
+        },
+        "welcome": {
+          "text": "Bienvenue à tous les nouveaux arrivants ! Regardez le rasoir électrique rotatif compact sur le plateau et vérifiez votre offre dans le panier en bas à gauche.",
+          "zh": "欢迎刚进直播间的新朋友们！看转盘上的 便携旋转三刀头电动剃须刀，点左下角小黄车查专属优惠。",
+          "audioUrl": "./audio/4f2977a5a14d8340824f.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/acbfde6baaaad6626566.mp3"
+        },
+        "order": {
+          "text": "Félicitations pour cette nouvelle commande sur le rasoir électrique rotatif compact ! Votre colis part très vite, merci pour votre confiance !",
+          "zh": "恭喜刚下单 便携旋转三刀头电动剃须刀 的朋友！仓库会尽快为您发出，感谢信任！",
+          "audioUrl": "./audio/7aa38219da5cd81bf7cf.mp3"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "role": "primary",
+      "lang": "fr-FR",
+      "voice": "fr-FR-DeniseNeural",
+      "product": {
+        "productName": "法式手工穿戴甲礼盒",
+        "productNameLocal": "le kit press-on nails manucure française",
+        "category": "美甲 · 官方案例同款品类"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b3_nails_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : le kit press-on nails manucure française.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：法式手工穿戴甲礼盒。",
+            "audioUrl": "./audio/6ae3b6e88cc1e48e7c6d.mp3"
+          },
+          {
+            "id": "b3_nails_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente le kit press-on nails manucure française.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：法式手工穿戴甲礼盒。",
+            "audioUrl": "./audio/4fca6e980229a695bc34.mp3"
+          },
+          {
+            "id": "b3_nails_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à le kit press-on nails manucure française sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 法式手工穿戴甲礼盒。",
+            "audioUrl": "./audio/3e0cdb3176217708b4c2.mp3"
+          },
+          {
+            "id": "b3_nails_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez le kit press-on nails manucure française.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 法式手工穿戴甲礼盒。",
+            "audioUrl": "./audio/d247bcc6e5b1cf76d4e1.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b3_nails_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de le kit press-on nails manucure française en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 法式手工穿戴甲礼盒 的细节质感一目了然。",
+            "audioUrl": "./audio/c1d6072558d116bae468.mp3"
+          },
+          {
+            "id": "b3_nails_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 16,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 16,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/5cdcba9619f68f25c36b.mp3"
+          },
+          {
+            "id": "b3_nails_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de le kit press-on nails manucure française sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 法式手工穿戴甲礼盒 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/172f2a369f4fe2b2c8d2.mp3"
+          },
+          {
+            "id": "b3_nails_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé le kit press-on nails manucure française tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 法式手工穿戴甲礼盒，绝无照骗，放心对比。",
+            "audioUrl": "./audio/566eabb67625afa1ee98.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b3_nails_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de le kit press-on nails manucure française : Pose express en trois minutes chrono sans lampe UV ni passage en institut.",
+            "zh": "法式手工穿戴甲礼盒 的第一大核心亮点：3 分钟快速上手，无需烤灯也不用去美甲店排队。",
+            "audioUrl": "./audio/2ede6dc4aa5bfb4e5814.mp3"
+          },
+          {
+            "id": "b3_nails_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : 24 capsules de tailles variées avec finition gel brillante ultra naturelle.",
+            "zh": "拉开差距的第二个细节：内含 24 片全尺码甲片，光疗级镜面光泽超自然。",
+            "audioUrl": "./audio/29e46a7f54ec5911a2dc.mp3"
+          },
+          {
+            "id": "b3_nails_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Réutilisable plusieurs fois grâce aux pads adhésifs doux qui n’abîment pas l’ongle.",
+            "zh": "老客反馈最满意的一点：配温和果冻胶不伤本甲，可多次重复佩戴。",
+            "audioUrl": "./audio/ef91300f06c5f21dc9f5.mp3"
+          },
+          {
+            "id": "b3_nails_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Kit complet inclus : lime, bâtonnet repousse-cuticules et lingette préparatrice.",
+            "zh": "别忘了这个超实用优势：全套工具齐配：搓条、推棒、清洁棉片开盒即贴。",
+            "audioUrl": "./audio/c3e4591902a124084dc1.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b3_nails_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 16,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 16,90 €）。",
+            "audioUrl": "./audio/f99932a955d8a346ae78.mp3"
+          },
+          {
+            "id": "b3_nails_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 16,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 16,90 €）！",
+            "audioUrl": "./audio/762b07e3b127b733f192.mp3"
+          },
+          {
+            "id": "b3_nails_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal le kit press-on nails manucure française est affiché à 16,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "法式手工穿戴甲礼盒 日常售价 16,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/753cfa7a5ee3a2a4e811.mp3"
+          },
+          {
+            "id": "b3_nails_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : livraison suivie rapide en France et retour 14 jours. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：livraison suivie rapide en France et retour 14 jours，下单零顾虑。",
+            "audioUrl": "./audio/387c20d377d7bf5ccca3.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b3_nails_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/b597a3ae5bd95aacf3b5.mp3"
+          },
+          {
+            "id": "b3_nails_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez le kit press-on nails manucure française. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 法式手工穿戴甲礼盒，第三步带券确认下单！",
+            "audioUrl": "./audio/b542ce61a1cf41b12bf8.mp3"
+          },
+          {
+            "id": "b3_nails_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/b731694cfce40e585a0e.mp3"
+          },
+          {
+            "id": "b3_nails_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/9b22f058d35126369f55.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b3_nails_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/041b775c2aeaae3acf47.mp3"
+          },
+          {
+            "id": "b3_nails_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : livraison suivie rapide en France et retour 14 jours.",
+            "zh": "经常有朋友问发货和售后：livraison suivie rapide en France et retour 14 jours。",
+            "audioUrl": "./audio/0733e7bae72b587cb05c.mp3"
+          },
+          {
+            "id": "b3_nails_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/3c3a058d077d8c0b3006.mp3"
+          },
+          {
+            "id": "b3_nails_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/805f6be89d5105b24e28.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 3. Si vous entendez cette voix dans le téléphone 3, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 3 号手机的声音，如果 3 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/5aee1111222d657643e7.mp3"
+        },
+        "welcome": {
+          "text": "Bienvenue à tous les nouveaux arrivants ! Regardez le kit press-on nails manucure française sur le plateau et vérifiez votre offre dans le panier en bas à gauche.",
+          "zh": "欢迎刚进直播间的新朋友们！看转盘上的 法式手工穿戴甲礼盒，点左下角小黄车查专属优惠。",
+          "audioUrl": "./audio/f3ef65835c6edd912faa.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/0a90ac8383f550ac49a5.mp3"
+        },
+        "order": {
+          "text": "Merci beaucoup pour votre commande ! Les stocks à 0,01 € partent à toute vitesse aujourd'hui !",
+          "zh": "非常感谢刚刚下单的朋友！今天 0,01 € 的特惠库存走得非常快！",
+          "audioUrl": "./audio/e6f77c963879de7fc7e5.mp3"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "role": "primary",
+      "lang": "fr-FR",
+      "voice": "fr-FR-HenriNeural",
+      "product": {
+        "productName": "桌面速热静音暖风机",
+        "productNameLocal": "le mini chauffage céramique silencieux",
+        "category": "冬季小电 · 官方案例同款品类"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b4_heater_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : le mini chauffage céramique silencieux.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：桌面速热静音暖风机。",
+            "audioUrl": "./audio/e8fbd4323573dcee5998.mp3"
+          },
+          {
+            "id": "b4_heater_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente le mini chauffage céramique silencieux.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：桌面速热静音暖风机。",
+            "audioUrl": "./audio/75b0fedf17ff7adb1285.mp3"
+          },
+          {
+            "id": "b4_heater_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à le mini chauffage céramique silencieux sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 桌面速热静音暖风机。",
+            "audioUrl": "./audio/40af651c7cb4f0a0c7e5.mp3"
+          },
+          {
+            "id": "b4_heater_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez le mini chauffage céramique silencieux.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 桌面速热静音暖风机。",
+            "audioUrl": "./audio/a5da920c9c0ba96eef2a.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b4_heater_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de le mini chauffage céramique silencieux en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 桌面速热静音暖风机 的细节质感一目了然。",
+            "audioUrl": "./audio/7695af9109a979394df0.mp3"
+          },
+          {
+            "id": "b4_heater_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 34,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 34,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/5717a3424da01c9f0c21.mp3"
+          },
+          {
+            "id": "b4_heater_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de le mini chauffage céramique silencieux sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 桌面速热静音暖风机 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/ce8af2d8a116b44938e3.mp3"
+          },
+          {
+            "id": "b4_heater_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé le mini chauffage céramique silencieux tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 桌面速热静音暖风机，绝无照骗，放心对比。",
+            "audioUrl": "./audio/2347d288d684b1b65519.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b4_heater_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de le mini chauffage céramique silencieux : Chauffe céramique PTC ultra rapide : air chaud immédiat en seulement trois secondes.",
+            "zh": "桌面速热静音暖风机 的第一大核心亮点：PTC 陶瓷速热技术，开机仅需 3 秒即出暖风。",
+            "audioUrl": "./audio/1182ee6c709686a1f0ed.mp3"
+          },
+          {
+            "id": "b4_heater_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : Fonctionnement discret parfait pour le bureau, la chambre ou la salle de bain.",
+            "zh": "拉开差距的第二个细节：低噪静音送风，办公桌、卧室、浴室都能安心用。",
+            "audioUrl": "./audio/a251a2884cb0e8244a11.mp3"
+          },
+          {
+            "id": "b4_heater_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Double sécurité intégrée : arrêt automatique en cas de basculement ou de surchauffe.",
+            "zh": "老客反馈最满意的一点：倾倒断电 + 过热保护双重安全防线，用着更安心。",
+            "audioUrl": "./audio/fffb709b86693104bb9b.mp3"
+          },
+          {
+            "id": "b4_heater_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Format compact économique pour réchauffer votre espace sans allumer toute la maison.",
+            "zh": "别忘了这个超实用优势：小巧省电，局部取暖无需开全屋暖气省电费。",
+            "audioUrl": "./audio/80e4078d6a328e3ce700.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b4_heater_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 34,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 34,90 €）。",
+            "audioUrl": "./audio/51b0d8896554685763ce.mp3"
+          },
+          {
+            "id": "b4_heater_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 34,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 34,90 €）！",
+            "audioUrl": "./audio/29e1709889330c396e23.mp3"
+          },
+          {
+            "id": "b4_heater_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal le mini chauffage céramique silencieux est affiché à 34,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "桌面速热静音暖风机 日常售价 34,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/6495c2a36630ccb4d47e.mp3"
+          },
+          {
+            "id": "b4_heater_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : expédition rapide Europe et garantie retour 14 jours. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：expédition rapide Europe et garantie retour 14 jours，下单零顾虑。",
+            "audioUrl": "./audio/fd7e56d4db113a3d5622.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b4_heater_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/708929ac43bada9f0229.mp3"
+          },
+          {
+            "id": "b4_heater_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez le mini chauffage céramique silencieux. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 桌面速热静音暖风机，第三步带券确认下单！",
+            "audioUrl": "./audio/a602cfc855e110b2f323.mp3"
+          },
+          {
+            "id": "b4_heater_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/dfe8e335ac49752afde9.mp3"
+          },
+          {
+            "id": "b4_heater_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/8cb84d5bb08746c13026.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b4_heater_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/2bcdea9981d4083284de.mp3"
+          },
+          {
+            "id": "b4_heater_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : expédition rapide Europe et garantie retour 14 jours.",
+            "zh": "经常有朋友问发货和售后：expédition rapide Europe et garantie retour 14 jours。",
+            "audioUrl": "./audio/97a74a0667fe6e24098e.mp3"
+          },
+          {
+            "id": "b4_heater_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/49b80ad91296e0420227.mp3"
+          },
+          {
+            "id": "b4_heater_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/d924df8cf9c7bde98a53.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 4. Si vous entendez cette voix dans le téléphone 4, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 4 号手机的声音，如果 4 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/38c9e4ecac02807c6d42.mp3"
+        },
+        "welcome": {
+          "text": "Salut tout le monde, bienvenue sur le live ! Si vous venez d'arriver, l'offre promo sur le mini chauffage céramique silencieux est active maintenant.",
+          "zh": "大家好欢迎进房！刚来的朋友注意，桌面速热静音暖风机 的直播间优惠正在生效。",
+          "audioUrl": "./audio/9d083bf8663f884c2a80.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/c96b32d99e41ec51d442.mp3"
+        },
+        "order": {
+          "text": "Bravo ! Encore une commande confirmée à l'instant ! Pensez à vérifier votre panier orange en bas à gauche tant qu'il reste du stock promo.",
+          "zh": "太棒了！刚刚又成交一单！还没抢到的朋友赶紧点左下角橙色小黄车看促销库存。",
+          "audioUrl": "./audio/723715bd0f996ed320fd.mp3"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "role": "primary",
+      "lang": "fr-FR",
+      "voice": "fr-FR-EloiseNeural",
+      "product": {
+        "productName": "925 银莫桑钻闪耀耳钉",
+        "productNameLocal": "les boucles d’oreilles moissanite argent 925",
+        "category": "首饰 · 电动转盘爆款"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b5_earrings_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : les boucles d’oreilles moissanite argent 925.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：925 银莫桑钻闪耀耳钉。",
+            "audioUrl": "./audio/68e27f04c0e1842b99a4.mp3"
+          },
+          {
+            "id": "b5_earrings_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente les boucles d’oreilles moissanite argent 925.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：925 银莫桑钻闪耀耳钉。",
+            "audioUrl": "./audio/7b2d2eb52e4387a8cb66.mp3"
+          },
+          {
+            "id": "b5_earrings_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à les boucles d’oreilles moissanite argent 925 sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 925 银莫桑钻闪耀耳钉。",
+            "audioUrl": "./audio/526cb25b9301847c3643.mp3"
+          },
+          {
+            "id": "b5_earrings_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez les boucles d’oreilles moissanite argent 925.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 925 银莫桑钻闪耀耳钉。",
+            "audioUrl": "./audio/68f718a2e9e9840eafdd.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b5_earrings_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de les boucles d’oreilles moissanite argent 925 en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 925 银莫桑钻闪耀耳钉 的细节质感一目了然。",
+            "audioUrl": "./audio/9dc83069694e4f519334.mp3"
+          },
+          {
+            "id": "b5_earrings_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 22,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 22,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/898ce9b185055e0f8816.mp3"
+          },
+          {
+            "id": "b5_earrings_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de les boucles d’oreilles moissanite argent 925 sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 925 银莫桑钻闪耀耳钉 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/6c7ba14c880bc0c87c35.mp3"
+          },
+          {
+            "id": "b5_earrings_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé les boucles d’oreilles moissanite argent 925 tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 925 银莫桑钻闪耀耳钉，绝无照骗，放心对比。",
+            "audioUrl": "./audio/d4b0cd8c0f9fc7777aa3.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b5_earrings_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de les boucles d’oreilles moissanite argent 925 : Éclat feu diamant grâce à la taille brillante de la pierre moissanite.",
+            "zh": "925 银莫桑钻闪耀耳钉 的第一大核心亮点：莫桑钻精工切工，折射出媲美真钻的火彩光芒。",
+            "audioUrl": "./audio/cd3122660d372680c617.mp3"
+          },
+          {
+            "id": "b5_earrings_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : Monture en argent 925 sans nickel conçue pour les oreilles sensibles.",
+            "zh": "拉开差距的第二个细节：925 纯银无镍托架，敏感耳洞也能放心佩戴。",
+            "audioUrl": "./audio/d50e839a98d4304cf504.mp3"
+          },
+          {
+            "id": "b5_earrings_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Fermoir sécurisé confortable qui tient bien toute la journée.",
+            "zh": "老客反馈最满意的一点：稳固耳堵不松脱，全天佩戴不压耳。",
+            "audioUrl": "./audio/47d8e9e56b509f76774a.mp3"
+          },
+          {
+            "id": "b5_earrings_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Un classique chic qui illumine instantanément toutes vos tenues de soirée ou de bureau.",
+            "zh": "别忘了这个超实用优势：百搭经典款，日常通勤或节日派对瞬间提亮气色。",
+            "audioUrl": "./audio/a96751d017e96607354c.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b5_earrings_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 22,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 22,90 €）。",
+            "audioUrl": "./audio/f2443dfe15cd57a0b556.mp3"
+          },
+          {
+            "id": "b5_earrings_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 22,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 22,90 €）！",
+            "audioUrl": "./audio/2f3df650dd097ea89a12.mp3"
+          },
+          {
+            "id": "b5_earrings_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal les boucles d’oreilles moissanite argent 925 est affiché à 22,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "925 银莫桑钻闪耀耳钉 日常售价 22,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/34f3c8c53c2d00ab9a6e.mp3"
+          },
+          {
+            "id": "b5_earrings_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : livraison rapide suivie en Europe et retour 14 jours. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：livraison rapide suivie en Europe et retour 14 jours，下单零顾虑。",
+            "audioUrl": "./audio/8e0bc07e7aa4fca55eac.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b5_earrings_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/bb5a035fa9c8cb6dbb66.mp3"
+          },
+          {
+            "id": "b5_earrings_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez les boucles d’oreilles moissanite argent 925. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 925 银莫桑钻闪耀耳钉，第三步带券确认下单！",
+            "audioUrl": "./audio/fda12c2fbf16c630ea12.mp3"
+          },
+          {
+            "id": "b5_earrings_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/ad65447157978624da93.mp3"
+          },
+          {
+            "id": "b5_earrings_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/d5aefd2bf25f4e85c6ed.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b5_earrings_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/74545380d5b3c5086384.mp3"
+          },
+          {
+            "id": "b5_earrings_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : livraison rapide suivie en Europe et retour 14 jours.",
+            "zh": "经常有朋友问发货和售后：livraison rapide suivie en Europe et retour 14 jours。",
+            "audioUrl": "./audio/f57500cb5bbfca077f14.mp3"
+          },
+          {
+            "id": "b5_earrings_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/3c51683d57185054703a.mp3"
+          },
+          {
+            "id": "b5_earrings_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/f4a305596733b1652bab.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 5. Si vous entendez cette voix dans le téléphone 5, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 5 号手机的声音，如果 5 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/b5ecf0a1e8bf1adc1dab.mp3"
+        },
+        "welcome": {
+          "text": "Salut tout le monde, bienvenue sur le live ! Si vous venez d'arriver, l'offre promo sur les boucles d’oreilles moissanite argent 925 est active maintenant.",
+          "zh": "大家好欢迎进房！刚来的朋友注意，925 银莫桑钻闪耀耳钉 的直播间优惠正在生效。",
+          "audioUrl": "./audio/92c67954778c5a0f3486.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/934f5c8398982840a97c.mp3"
+        },
+        "order": {
+          "text": "Bravo ! Encore une commande confirmée à l'instant ! Pensez à vérifier votre panier orange en bas à gauche tant qu'il reste du stock promo.",
+          "zh": "太棒了！刚刚又成交一单！还没抢到的朋友赶紧点左下角橙色小黄车看促销库存。",
+          "audioUrl": "./audio/bba2c3dfb5c750ff4dab.mp3"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "role": "backup",
+      "lang": "fr-FR",
+      "voice": "fr-FR-VivienneMultilingualNeural",
+      "product": {
+        "productName": "MagSafe 磁吸超薄快充宝",
+        "productNameLocal": "la batterie externe magnétique sans fil",
+        "category": "3C 数码 · 容错备用号"
+      },
+      "scripts": {
+        "hooks": [
+          {
+            "id": "b6_powerbank_hooks_1",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bonjour et bienvenue à tous ceux qui nous rejoignent sur le live ! Regardez bien ce qui tourne devant vous : la batterie externe magnétique sans fil.",
+            "zh": "欢迎刚进直播间的朋友们！快看面前转盘上正在展示的：MagSafe 磁吸超薄快充宝。",
+            "audioUrl": "./audio/0a4aa63e0abd796249bc.mp3"
+          },
+          {
+            "id": "b6_powerbank_hooks_2",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Salut la team, installez-vous ! Aujourd'hui en direct sponsorisé TikTok Shop, on vous présente la batterie externe magnétique sans fil.",
+            "zh": "哈喽家人们快坐好！今天官方激励直播间给大家带来：MagSafe 磁吸超薄快充宝。",
+            "audioUrl": "./audio/1af09cc9bc47dda757c7.mp3"
+          },
+          {
+            "id": "b6_powerbank_hooks_3",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Coucou les nouveaux arrivants, ne scrollez pas tout de suite, jetez un œil à la batterie externe magnétique sans fil sur le plateau.",
+            "zh": "新来的朋友先别划走，仔细看一眼转盘上的 MagSafe 磁吸超薄快充宝。",
+            "audioUrl": "./audio/ad94660bd84b429f935b.mp3"
+          },
+          {
+            "id": "b6_powerbank_hooks_4",
+            "category": "hooks",
+            "badge": "迎新钩子",
+            "text": "Bienvenue dans ce live spécial bons plans ! Si vous cherchez une vraie pépite aujourd'hui, regardez la batterie externe magnétique sans fil.",
+            "zh": "欢迎来到今日福利直播间！想捡漏好物的朋友一定要看这款 MagSafe 磁吸超薄快充宝。",
+            "audioUrl": "./audio/3148ad8a32f452e6d44e.mp3"
+          }
+        ],
+        "visual_pain": [
+          {
+            "id": "b6_powerbank_visual_pain_1",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Regardez bien le plateau tournant : on voit la lumière et les finitions de la batterie externe magnétique sans fil en conditions réelles.",
+            "zh": "看旋转转盘实拍：自然光下 MagSafe 磁吸超薄快充宝 的细节质感一目了然。",
+            "audioUrl": "./audio/56643ff5b181ce3d3dea.mp3"
+          },
+          {
+            "id": "b6_powerbank_visual_pain_2",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "En boutique classique, ce niveau de finition coûte souvent bien plus que 27,90 €, ici vous vérifiez en direct.",
+            "zh": "线下门店这种做工往往远超 27,90 €，在直播间你可以直接验细节。",
+            "audioUrl": "./audio/03a38cc459f4ffa2ccc5.mp3"
+          },
+          {
+            "id": "b6_powerbank_visual_pain_3",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "Observez la taille et les proportions de la batterie externe magnétique sans fil sur le présentoir : compact, pratique et pensé pour tous les jours.",
+            "zh": "看展台上 MagSafe 磁吸超薄快充宝 的比例大小：小巧顺手，专为日常设计。",
+            "audioUrl": "./audio/68db87a961ef5f93d7fa.mp3"
+          },
+          {
+            "id": "b6_powerbank_visual_pain_4",
+            "category": "visual_pain",
+            "badge": "转盘痛点",
+            "text": "On a volontairement laissé la batterie externe magnétique sans fil tourner lentement devant la caméra pour montrer qu'il n'y a aucune mauvaise surprise.",
+            "zh": "我们特意放慢转盘转速展示 MagSafe 磁吸超薄快充宝，绝无照骗，放心对比。",
+            "audioUrl": "./audio/6842cfe308e9018f73e0.mp3"
+          }
+        ],
+        "features": [
+          {
+            "id": "b6_powerbank_features_1",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Premier gros point fort de la batterie externe magnétique sans fil : Fixation magnétique puissante qui se clipse à l’arrière de votre iPhone sans câble.",
+            "zh": "MagSafe 磁吸超薄快充宝 的第一大核心亮点：强力磁吸一贴即充，告别缠绕数据线。",
+            "audioUrl": "./audio/0622bc99caf10d42b86e.mp3"
+          },
+          {
+            "id": "b6_powerbank_features_2",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Deuxième détail qui fait toute la différence : Design ultra fin qui glisse dans la poche sans bloquer l’appareil photo.",
+            "zh": "拉开差距的第二个细节：超薄机身不挡镜头，轻松揣进口袋边走边充。",
+            "audioUrl": "./audio/af7b371276602b4a429b.mp3"
+          },
+          {
+            "id": "b6_powerbank_features_3",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Et ce que nos clients apprécient le plus : Double mode recharge sans fil magnétique plus port USB-C charge rapide.",
+            "zh": "老客反馈最满意的一点：支持磁吸无线充 + Type-C 有线快充双模式。",
+            "audioUrl": "./audio/00e9f9b00dd67097dcca.mp3"
+          },
+          {
+            "id": "b6_powerbank_features_4",
+            "category": "features",
+            "badge": "卖点细节",
+            "text": "Sans oublier cet avantage très pratique : Indicateur LED clair du niveau de batterie pour ne jamais tomber à sec dehors.",
+            "zh": "别忘了这个超实用优势：清晰 LED 电量显示，出门告别低电焦虑。",
+            "audioUrl": "./audio/06040a9e787361882d8e.mp3"
+          }
+        ],
+        "perks_flash": [
+          {
+            "id": "b6_powerbank_perks_flash_1",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Parlons du prix maintenant ! Aujourd'hui vous avez accès à l'offre découverte nouveau client à 0,01 € au lieu de 27,90 €.",
+            "zh": "现在说大家最关心的价格！今天直播间享 新客专享 0,01 € 秒杀价（原价 27,90 €）。",
+            "audioUrl": "./audio/a3ff0fe58089fa42c891.mp3"
+          },
+          {
+            "id": "b6_powerbank_perks_flash_2",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Si c'est votre première commande sur TikTok Shop, vérifiez bien votre panier : vous pouvez débloquer l'offre découverte nouveau client à 0,01 € au lieu de 27,90 € !",
+            "zh": "如果你是 TikTok Shop 新客，赶紧点小黄车看一眼：有机会直接解锁 新客专享 0,01 € 秒杀价（原价 27,90 €）！",
+            "audioUrl": "./audio/371f3ac3985fe15179e9.mp3"
+          },
+          {
+            "id": "b6_powerbank_perks_flash_3",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "En temps normal la batterie externe magnétique sans fil est affiché à 27,90 €, mais pendant ce live pilote on active une remise exceptionnelle.",
+            "zh": "MagSafe 磁吸超薄快充宝 日常售价 27,90 €，本场试点直播间直接放出超值补贴价。",
+            "audioUrl": "./audio/69e1dce1a31723056bd4.mp3"
+          },
+          {
+            "id": "b6_powerbank_perks_flash_4",
+            "category": "perks_flash",
+            "badge": "权益福利",
+            "text": "Côté sérénité : expédition rapide Europe et retour 14 jours garanti. Vous commandez l'esprit totalement tranquille.",
+            "zh": "售后完全放心：expédition rapide Europe et retour 14 jours garanti，下单零顾虑。",
+            "audioUrl": "./audio/cf854f6fe4e261261c2e.mp3"
+          }
+        ],
+        "checkout_cta": [
+          {
+            "id": "b6_powerbank_checkout_cta_1",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Comment commander en 10 secondes ? Cliquez sur le panier orange en bas à gauche de votre écran.",
+            "zh": "10 秒怎么下单？点击屏幕左下角的橙色小黄车图标。",
+            "audioUrl": "./audio/3c9ebcd238d046b5211e.mp3"
+          },
+          {
+            "id": "b6_powerbank_checkout_cta_2",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Étape un : ouvrez le panier orange en bas à gauche. Étape deux : sélectionnez la batterie externe magnétique sans fil. Étape trois : validez avec votre coupon !",
+            "zh": "第一步点左下角橙色小黄车，第二步选中 MagSafe 磁吸超薄快充宝，第三步带券确认下单！",
+            "audioUrl": "./audio/005207a557bdd4e056d1.mp3"
+          },
+          {
+            "id": "b6_powerbank_checkout_cta_3",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Le lien direct est épinglé juste en bas à gauche : appuyez sur la carte produit pour vérifier votre prix personnalisé.",
+            "zh": "直达链接就挂在左下角：轻点商品卡查看你的专属到手价。",
+            "audioUrl": "./audio/ac8a23cb294ba772b0f9.mp3"
+          },
+          {
+            "id": "b6_powerbank_checkout_cta_4",
+            "category": "checkout_cta",
+            "badge": "下单引导",
+            "text": "Si vous voyez un bouton jaune ou rose « Réclamer le coupon », appuyez dessus avant de payer pour profiter de la réduction max.",
+            "zh": "如果看到领券按钮，记得先领券再结算，直接拿满最大优惠。",
+            "audioUrl": "./audio/deb77b3f804e01e8a67c.mp3"
+          }
+        ],
+        "urgency_qa": [
+          {
+            "id": "b6_powerbank_urgency_qa_1",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Question fréquente dans le chat : est-ce que c'est bien le produit exact que l'on voit tourner ? Oui, à cent pour cent !",
+            "zh": "公屏常问：收到的和转盘上展示的完全一样吗？百分之百一模一样！",
+            "audioUrl": "./audio/d7b9d5ce9bc352ea59e9.mp3"
+          },
+          {
+            "id": "b6_powerbank_urgency_qa_2",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "On nous demande souvent le délai de livraison : expédition rapide Europe et retour 14 jours garanti.",
+            "zh": "经常有朋友问发货和售后：expédition rapide Europe et retour 14 jours garanti。",
+            "audioUrl": "./audio/dab7872f51dd7d57076e.mp3"
+          },
+          {
+            "id": "b6_powerbank_urgency_qa_3",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Et si jamais ça ne convient pas ? Vous êtes protégé par le retour 14 jours TikTok Shop Europe.",
+            "zh": "万一不满意怎么办？享受 TikTok Shop 欧洲 14 天退换保护。",
+            "audioUrl": "./audio/99ee596b92f24366ca50.mp3"
+          },
+          {
+            "id": "b6_powerbank_urgency_qa_4",
+            "category": "urgency_qa",
+            "badge": "互动催单",
+            "text": "Les stocks promo bougent vite pendant cette session, si le prix réduit s'affiche sur votre écran, ne tardez pas.",
+            "zh": "本场促销库存走得很快，如果屏幕显示了优惠价建议趁早锁定。",
+            "audioUrl": "./audio/06cb2d89e9fff1279876.mp3"
+          }
+        ]
+      },
+      "quickClips": {
+        "test_tone": {
+          "text": "Test audio du téléphone numéro 6. Si vous entendez cette voix dans le téléphone 6, le câble est parfaitement branché.",
+          "zh": "寻线测试：这是 6 号手机的声音，如果 6 号手机响了，说明线接对了。",
+          "audioUrl": "./audio/71a7bb030777d8515278.mp3"
+        },
+        "welcome": {
+          "text": "Salut tout le monde, bienvenue sur le live ! Si vous venez d'arriver, l'offre promo sur la batterie externe magnétique sans fil est active maintenant.",
+          "zh": "大家好欢迎进房！刚来的朋友注意，MagSafe 磁吸超薄快充宝 的直播间优惠正在生效。",
+          "audioUrl": "./audio/6a7ef069b3654752b315.mp3"
+        },
+        "gift": {
+          "text": "Un immense merci pour ce super cadeau ! Vous mettez une ambiance incroyable sur le live aujourd'hui !",
+          "zh": "非常感谢这位朋友送出的礼物！直播间氛围太棒了！",
+          "audioUrl": "./audio/4447b8e0a9875a9ca36a.mp3"
+        },
+        "order": {
+          "text": "Félicitations pour cette nouvelle commande sur la batterie externe magnétique sans fil ! Votre colis part très vite, merci pour votre confiance !",
+          "zh": "恭喜刚下单 MagSafe 磁吸超薄快充宝 的朋友！仓库会尽快为您发出，感谢信任！",
+          "audioUrl": "./audio/dc2121aad270c10ad59c.mp3"
+        }
+      }
+    }
+  ]
+}
