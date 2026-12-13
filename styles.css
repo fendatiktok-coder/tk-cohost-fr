@@ -38,7 +38,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .brand {
@@ -56,6 +56,13 @@ body {
   flex-shrink: 0;
 }
 
+.brand-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
 .brand h1 {
   margin: 0;
   font-size: 16px;
@@ -65,6 +72,22 @@ body {
 .brand .sub {
   font-size: 12px;
   color: var(--muted);
+}
+
+.engine-pill {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.engine-pill.live-bridge {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
 }
 
 .lang-switch {
@@ -96,13 +119,24 @@ body {
   background: #f8fafc;
   border: 1px solid var(--border);
   border-radius: 9px;
-  padding: 4px 11px;
+  padding: 4px 10px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .kpi-label { font-size: 10.5px; color: var(--muted); }
-.kpi-pill strong { font-size: 13.5px; }
+.kpi-pill strong { font-size: 13px; }
+
+.goal-select {
+  border: none;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--text);
+  padding: 0;
+  cursor: pointer;
+}
 
 .action-bar {
   position: sticky;
@@ -126,6 +160,22 @@ body {
   gap: 8px;
 }
 
+.watchdog-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+.watchdog-badge.warn {
+  color: #92400e;
+  background: #fffbeb;
+  border-color: #fde68a;
+}
+
 .monitor-box {
   display: inline-flex;
   align-items: center;
@@ -140,7 +190,7 @@ body {
 }
 
 .monitor-box select {
-  max-width: 170px;
+  max-width: 165px;
   border: 1px solid #93c5fd;
   border-radius: 6px;
   padding: 3px 6px;
@@ -153,7 +203,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 7px 13px;
+  padding: 7px 12px;
   border-radius: 9px;
   border: 1px solid transparent;
   font-size: 12.5px;
@@ -164,8 +214,8 @@ body {
 }
 
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn-lg { padding: 9px 16px; font-size: 13.5px; }
-.btn-sm { padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+.btn-lg { padding: 8px 14px; font-size: 13px; }
+.btn-sm { padding: 5px 9px; font-size: 11.8px; border-radius: 7px; }
 .btn-primary { background: var(--primary); color: #fff; }
 .btn-primary:hover { background: var(--primary-hover); }
 .btn-success { background: var(--success); color: #fff; }
@@ -180,21 +230,21 @@ body {
 .btn-ghost:hover { background: #e2e8f0; }
 
 .main-wrap {
-  padding: 18px 20px 40px;
-  max-width: 1680px;
+  padding: 16px 20px 40px;
+  max-width: 1720px;
   margin: 0 auto;
 }
 
 .booths-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(340px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(350px, 1fr));
+  gap: 15px;
 }
 
-@media (max-width: 1200px) {
-  .booths-grid { grid-template-columns: repeat(2, minmax(320px, 1fr)); }
+@media (max-width: 1220px) {
+  .booths-grid { grid-template-columns: repeat(2, minmax(330px, 1fr)); }
 }
-@media (max-width: 740px) {
+@media (max-width: 760px) {
   .booths-grid { grid-template-columns: 1fr; }
 }
 
@@ -202,10 +252,10 @@ body {
   background: var(--card);
   border: 2px solid var(--border);
   border-radius: var(--radius);
-  padding: 15px 16px;
+  padding: 14px 15px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -222,7 +272,7 @@ body {
 
 .card-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
 }
@@ -236,8 +286,9 @@ body {
 
 .card-title-line {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .live-dot {
@@ -254,7 +305,7 @@ body {
 }
 
 .card-title {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
 }
 
@@ -267,37 +318,114 @@ body {
 .role-primary { background: #dbeafe; color: #1e40af; }
 .role-backup { background: #f3e8ff; color: #6b21a8; }
 
+.price-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: #fef3c7;
+  color: #92400e;
+}
+
 .prod-sub {
   font-size: 12px;
   color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* 6 小时进度条 */
+/* OKAVOL 57款货盘选择器与轮播开关 */
+.product-picker-box {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.picker-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #475569;
+}
+
+.rotate-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #1e3a8a;
+}
+
+.pid-chip {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 10.8px;
+  color: #64748b;
+  background: #e2e8f0;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.turntable-alert {
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.turntable-alert.hidden { display: none; }
+
+/* 12 小时进度条 */
 .progress-box {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 9px 11px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
 }
 
 .progress-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 .progress-time {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 800;
 }
 
 .progress-track {
-  height: 9px;
+  height: 8px;
   border-radius: 999px;
   background: #e2e8f0;
   overflow: hidden;
@@ -319,10 +447,10 @@ body {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: 10px;
-  padding: 9px 11px;
+  padding: 8px 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 7px;
 }
 
 .cable-row {
@@ -359,8 +487,8 @@ body {
   background: #0f172a;
   color: #ffffff;
   border-radius: 11px;
-  padding: 12px 13px;
-  min-height: 102px;
+  padding: 11px 12px;
+  min-height: 104px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -372,6 +500,7 @@ body {
   align-items: center;
   font-size: 11px;
   color: #94a3b8;
+  gap: 6px;
 }
 
 .tp-badge {
@@ -388,32 +517,32 @@ body {
 }
 
 .tp-fr {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
   color: #ffffff;
 }
 
 .tp-zh {
-  font-size: 12px;
+  font-size: 11.8px;
   color: #cbd5e1;
   border-top: 1px dashed rgba(148, 163, 184, 0.28);
   padding-top: 5px;
 }
 
-/* 3 个傻瓜互动大按钮 */
+/* 6 个客户真实情境快响按钮 */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .quick-btn {
-  padding: 9px 6px;
-  border-radius: 9px;
+  padding: 7px 5px;
+  border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
-  font-size: 12.5px;
+  font-size: 11.8px;
   font-weight: 700;
   color: #1e293b;
   cursor: pointer;
@@ -435,7 +564,111 @@ body {
   background: #fef3c7;
 }
 
-/* 接线指南弹窗 */
+/* 真实直播间公屏接入与客户对症互动折叠面板 */
+.live-drawer {
+  border: 1px solid #dbeafe;
+  background: #f8fafc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.live-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e40af;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+}
+
+.live-drawer summary::-webkit-details-marker { display: none; }
+
+.live-status-dot {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+.live-status-dot.online { color: #059669; }
+.live-status-dot.reconnecting { color: #d97706; }
+
+.live-drawer-body {
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.live-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.live-input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  padding: 5px 8px;
+  font-size: 12px;
+  background: #ffffff;
+}
+
+.customer-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 175px;
+  overflow-y: auto;
+}
+
+.customer-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #2563eb;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.cc-tag {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
+.cc-comment {
+  color: #334155;
+  font-style: italic;
+}
+
+.cc-reply {
+  color: #0f172a;
+  font-weight: 600;
+  background: #f1f5f9;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.cc-zh {
+  color: #64748b;
+  font-size: 11px;
+}
+
+/* 弹窗 */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -450,7 +683,7 @@ body {
 .modal-backdrop.hidden { display: none; }
 
 .modal-card {
-  width: min(860px, 100%);
+  width: min(900px, 100%);
   max-height: 90vh;
   background: #fff;
   border-radius: 15px;

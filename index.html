@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>AI Live 语音助播台 · 6 机位极简版</title>
+  <title>OKAVOL 法国 AI 直播助播总控台 · 12h×32天防封稳播版</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -13,8 +13,11 @@
       <div class="brand">
         <span class="brand-dot"></span>
         <div>
-          <h1 data-i18n="appTitle">AI Live 语音助播台 · 6 机位极简版</h1>
-          <div class="sub" data-i18n="appSub">0 外放独立内录 · 6 小时动态不重复 · 当前为样板商品，正式选品话术统一后台定做后刷新即用</div>
+          <div class="brand-title-row">
+            <h1 data-i18n="appTitle">OKAVOL 法国 AI 直播助播台 · 57款一分购货盘定制版</h1>
+            <span id="engine-pill" class="engine-pill">🛡️ 32天守护引擎检测中…</span>
+          </div>
+          <div class="sub" data-i18n="appSub">0 外放物理内录 · 12 小时 × 32 天拟真人防封控 · 客户情境智能对答 + 自动跨天归档</div>
         </div>
       </div>
     </div>
@@ -29,7 +32,19 @@
         <strong id="kpi-date">--</strong>
       </div>
       <div class="kpi-pill">
-        <span class="kpi-label" data-i18n="kpiDone">满 6h 达标</span>
+        <span class="kpi-label" data-i18n="kpiCampaign">32天赛程</span>
+        <strong id="kpi-campaign">第 1 / 32 天</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiGoalLabel">单日目标</span>
+        <select id="goal-hours-select" class="goal-select">
+          <option value="12" selected>12h 长播</option>
+          <option value="8">8h 进阶</option>
+          <option value="6">6h 保底</option>
+        </select>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label" data-i18n="kpiDone">今日达标</span>
         <strong id="kpi-qualified">0 / 6</strong>
       </div>
     </div>
@@ -40,14 +55,16 @@
       <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
       <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
       <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
+      <span id="watchdog-badge" class="watchdog-badge" title="8秒防死锁看门狗 + 屏幕防休眠 + 跨午夜自动切天">🟢 防休眠 &amp; 看门狗守护正常</span>
     </div>
     <div class="action-group">
       <label class="monitor-box">
-        <span data-i18n="monitorLabel">🎧 我的监听耳机</span>
+        <span data-i18n="monitorLabel">🎧 监听耳机</span>
         <select id="monitor-sink-select"></select>
       </label>
-      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 怎么连 6 台手机（一图看懂）</button>
-      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 下载今日时长表</button>
+      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与防封实操指南</button>
+      <button id="btn-export-catalog" class="btn btn-outline" data-i18n="btnCatalogCsv">📦 导出 OKAVOL 货盘表</button>
+      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 导出 32 天全勤台账</button>
     </div>
   </section>
 
@@ -55,13 +72,13 @@
     <section id="booths-grid" class="booths-grid"></section>
   </main>
 
-  <!-- 一图看懂接线指南弹窗 -->
+  <!-- 接线与 12h×32天防封控实操弹窗 -->
   <div id="wiring-backdrop" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 data-i18n="guideTitle">🔌 同房间 6 台手机「0 外放」怎么接线（3 分钟看懂）</h2>
-          <div class="modal-sub" data-i18n="guideSub">无需音箱，6 台手机放同一张桌子也 100% 不串音、旁边说话也不入麦</div>
+          <h2 data-i18n="guideTitle">🔌 6 台手机「0 外放」接线 &amp; 12h×32天防封控实操规范</h2>
+          <div class="modal-sub" data-i18n="guideSub">真人节奏气口 + 新老客双轨价格透明披露 + 公屏智能互动双模接入</div>
         </div>
         <button id="btn-close-wiring" class="btn btn-ghost">✕</button>
       </div>
