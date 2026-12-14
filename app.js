@@ -36,7 +36,20 @@ const I18N = {
     btnFindCable: '🔊 测音（需录像拔线听）',
     btnListen: '🎧 耳机听这台',
     btnListening: '🎧 正在耳机听',
-    rotateLabel: '🔄 专场多品自动轮播（约22分钟换品提醒）',
+    modeSingle: '📦 单品播到底',
+    modeDual: '🔄 自选2款同盘',
+    slotPrimary: '品 ①',
+    slotSecondary: '品 ②',
+    slotOnly: '主推',
+    dualIntervalLabel: '同盘切换',
+    dualOptFast: '约3分钟换讲',
+    dualOptMed: '约6分钟换讲',
+    dualOptSlow: '约12分钟换讲',
+    btnSwapNow: '⏭ 切另一款',
+    toastModeSingle: (n) => `📦 ${n} 号机已设为「单品播到底」，不自动换品`,
+    toastModeDual: (n) => `🔄 ${n} 号机已开启「自选 2 款同盘轮播」，将在品①与品②之间自动交替讲解`,
+    toastSecondaryChanged: (n, code) => `✅ ${n} 号机展盘品②已设为 [${code}]`,
+    toastSwapped: (n, slot, code) => `⏭ ${n} 号机已切至展盘品${slot === 1 ? '①' : '②'} [${code}]`,
     turntableTip: (code, name) => `👋 真人微动作提醒：顺手微调转盘角度或核对展台为 [${code}] ${name}`,
     idleBadge: '待开播',
     idleMeta: '真人节奏·0违规词就绪',
@@ -60,7 +73,7 @@ const I18N = {
     btnSendChat: '对症答疑',
     btnCopyReply: '📋 复制法语回评',
     copiedToast: '✅ 已复制合规法语文字回评，可直接粘贴到官方中控台发送',
-    engineStatic: '🔵 线上高稳真人版 v4.0（57款0违规纯产品真声 · 32天零依赖）',
+    engineStatic: '🔵 线上真人版 v4.2（单品/双品自选同盘 · 巴黎口语升级 · 0违规）',
     engineBridge: '🟢 本地实时智能桥已连接（真实公屏点名 + 无限神经语音）',
     toastUnlocked: '✅ 已识别全部 USB 声卡！请选择不带“默认/通信”前缀的独立 USB 声卡',
     toastNoPerm: '⚠️ 未获得浏览器音频权限，仅显示默认输出',
@@ -103,7 +116,20 @@ const I18N = {
     btnFindCable: '🔊 Tester ce câble',
     btnListen: '🎧 Écouter',
     btnListening: '🎧 À l’écoute',
-    rotateLabel: '🔄 Rotation auto du panier (~22 min)',
+    modeSingle: '📦 1 Produit fixe',
+    modeDual: '🔄 2 Produits (duo)',
+    slotPrimary: 'Art. ①',
+    slotSecondary: 'Art. ②',
+    slotOnly: 'Fixe',
+    dualIntervalLabel: 'Alternance',
+    dualOptFast: '~3 min',
+    dualOptMed: '~6 min',
+    dualOptSlow: '~12 min',
+    btnSwapNow: '⏭ Changer',
+    toastModeSingle: (n) => `📦 Poste ${n} en mode 1 produit fixe`,
+    toastModeDual: (n) => `🔄 Poste ${n} en mode duo (alternance auto ① ↔ ②)`,
+    toastSecondaryChanged: (n, code) => `✅ Poste ${n} article ② défini : [${code}]`,
+    toastSwapped: (n, slot, code) => `⏭ Poste ${n} basculé sur article ${slot === 1 ? '①' : '②'} [${code}]`,
     turntableTip: (code, name) => `👋 Rappel : ajustez légèrement l’article [${code}] ${name} sur le plateau`,
     idleBadge: 'Prêt',
     idleMeta: 'Voix naturelle prête',
@@ -127,7 +153,7 @@ const I18N = {
     btnSendChat: 'Répondre',
     btnCopyReply: '📋 Copier texte',
     copiedToast: '✅ Réponse copiée',
-    engineStatic: '🔵 Mode Autonome Voix Naturelle v4.0 (57 produits · 32j)',
+    engineStatic: '🔵 Mode Autonome Natif v4.2 (Solo / Duo plateau · 57 produits)',
     engineBridge: '🟢 Pont Local Temps Réel Connecté',
     toastUnlocked: '✅ Cartes son USB détectées !',
     toastNoPerm: '⚠️ Autorisation audio refusée.',
@@ -555,16 +581,38 @@ function pickNextStaticSegment(booth, p) {
     return p.queue.shift();
   }
 
-  // 开启「专场多品自动轮播」时约每 22 分钟（90 句）自动换下一款专场商品并提醒换样
-  if (booth.rotationEnabled && Array.isArray(booth.basketCodes) && booth.basketCodes.length > 1 && p.segmentsOnProduct >= 90) {
+  // 双品同盘模式：到达设定句数后，在自选品 ① 与品 ② 之间平滑交替（绝不切到盘外商品）
+  const dualInterval = Math.max(4, Number(booth.dualIntervalSegments) || 10);
+  if (
+    booth.displayMode === 'dual' &&
+    booth.primaryCode &&
+    booth.secondaryCode &&
+    booth.primaryCode !== booth.secondaryCode &&
+    p.segmentsOnProduct >= dualInterval
+  ) {
     p.segmentsOnProduct = 0;
-    p.basketCursor = (p.basketCursor + 1) % booth.basketCodes.length;
-    const nextCode = booth.basketCodes[p.basketCursor];
+    const nextSlot = booth.activeSlot === 2 ? 1 : 2;
+    const nextCode = nextSlot === 2 ? booth.secondaryCode : booth.primaryCode;
     const nextProd = appState.catalogMap.get(nextCode);
     if (nextProd) {
+      booth.activeSlot = nextSlot;
       booth.product = nextProd;
       updateBoothProductHeaderDom(booth.id);
-      showTurntableAlert(booth.id, nextProd.code, nextProd.productName);
+      const nextPersona = appState.personaPacks[nextProd.boothGroup] || appState.personaPacks[booth.id] || Object.values(appState.personaPacks)[0];
+      const pivots = Array.isArray(nextPersona?.dualSwitch) ? nextPersona.dualSwitch : [];
+      if (pivots.length > 0) {
+        const pivotClip = pivots[Math.floor(Math.random() * pivots.length)];
+        p.spokenCount += 1;
+        return {
+          id: `${pivotClip.id}_${Date.now()}`,
+          isInterject: false,
+          badge: `🔄 同盘切至品${nextSlot === 1 ? '①' : '②'}`,
+          text: pivotClip.text,
+          zh: `${pivotClip.zh}（切至 [${nextProd.code}] ${nextProd.productName}）`,
+          audioUrl: pivotClip.audioUrl,
+          pauseAfterMs: 1800
+        };
+      }
     }
   }
 
@@ -846,9 +894,22 @@ function showTurntableAlert(boothId, code, name) {
   el._hideTimer = setTimeout(() => el.classList.add('hidden'), 45000);
 }
 
+function getDefaultSecondaryCode(booth) {
+  const primary = booth.primaryCode || booth.product?.code || '';
+  if (Array.isArray(booth.basketCodes)) {
+    const other = booth.basketCodes.find((c) => c && c !== primary && appState.catalogMap.has(c));
+    if (other) return other;
+  }
+  const anyOther = appState.catalog.find((p) => p.code !== primary);
+  return anyOther ? anyOther.code : primary;
+}
+
 async function handleSelectProduct(boothId, code) {
   const booth = appState.booths.find((b) => b.id === boothId);
   if (!booth) return;
+
+  booth.primaryCode = code;
+  localStorage.setItem(`cohost_prod_${boothId}`, code);
 
   if (appState.mode === 'local') {
     const res = await fetch(resolveApiUrl(`/api/booths/${boothId}/select-product`), {
@@ -859,12 +920,13 @@ async function handleSelectProduct(boothId, code) {
     if (res && res.ok) {
       const data = await res.json();
       booth.product = data.booth.product;
+      booth.activeSlot = 1;
     }
   } else {
     const prod = appState.catalogMap.get(code);
     if (prod) {
       booth.product = prod;
-      localStorage.setItem(`cohost_prod_${boothId}`, code);
+      booth.activeSlot = 1;
     }
   }
   const p = ensurePlayer(boothId);
@@ -874,18 +936,103 @@ async function handleSelectProduct(boothId, code) {
   showToast(t('toastProductChanged', boothId, code));
 }
 
-async function handleToggleRotation(boothId, enabled) {
+async function handleSelectSecondaryProduct(boothId, code) {
   const booth = appState.booths.find((b) => b.id === boothId);
   if (!booth) return;
-  booth.rotationEnabled = Boolean(enabled);
-  localStorage.setItem(`cohost_rot_${boothId}`, booth.rotationEnabled ? '1' : '0');
+  booth.secondaryCode = code;
+  localStorage.setItem(`cohost_prod2_${boothId}`, code);
+  if (booth.displayMode === 'dual' && booth.activeSlot === 2) {
+    const prod = appState.catalogMap.get(code);
+    if (prod) booth.product = prod;
+  }
   if (appState.mode === 'local') {
     await fetch(resolveApiUrl(`/api/booths/${boothId}`), {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ rotationEnabled: booth.rotationEnabled })
+      body: JSON.stringify({ secondaryCode: code })
     }).catch(() => {});
   }
+  updateBoothProductHeaderDom(boothId);
+  showToast(t('toastSecondaryChanged', boothId, code));
+}
+
+async function handleSetDisplayMode(boothId, mode) {
+  const booth = appState.booths.find((b) => b.id === boothId);
+  if (!booth) return;
+  const nextMode = mode === 'dual' ? 'dual' : 'single';
+  booth.displayMode = nextMode;
+  booth.rotationEnabled = nextMode === 'dual';
+  if (!booth.primaryCode) booth.primaryCode = booth.product?.code || '';
+  if (nextMode === 'dual' && (!booth.secondaryCode || !appState.catalogMap.has(booth.secondaryCode))) {
+    booth.secondaryCode = getDefaultSecondaryCode(booth);
+    localStorage.setItem(`cohost_prod2_${boothId}`, booth.secondaryCode);
+  }
+  if (nextMode === 'single') {
+    booth.activeSlot = 1;
+    const p1 = appState.catalogMap.get(booth.primaryCode);
+    if (p1) booth.product = p1;
+  }
+  localStorage.setItem(`cohost_mode_${boothId}`, nextMode);
+  const p = ensurePlayer(boothId);
+  p.segmentsOnProduct = 0;
+  if (appState.mode === 'local') {
+    await fetch(resolveApiUrl(`/api/booths/${boothId}`), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        displayMode: nextMode,
+        rotationEnabled: booth.rotationEnabled,
+        primaryCode: booth.primaryCode,
+        secondaryCode: booth.secondaryCode,
+        activeSlot: booth.activeSlot || 1,
+        dualIntervalSegments: booth.dualIntervalSegments || 10
+      })
+    }).catch(() => {});
+  }
+  updateBoothProductHeaderDom(boothId);
+  showToast(nextMode === 'dual' ? t('toastModeDual', boothId) : t('toastModeSingle', boothId));
+}
+
+async function handleDualIntervalChange(boothId, segCount) {
+  const booth = appState.booths.find((b) => b.id === boothId);
+  if (!booth) return;
+  const val = Math.max(4, Number(segCount) || 10);
+  booth.dualIntervalSegments = val;
+  localStorage.setItem(`cohost_dual_int_${boothId}`, String(val));
+  if (appState.mode === 'local') {
+    await fetch(resolveApiUrl(`/api/booths/${boothId}`), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dualIntervalSegments: val })
+    }).catch(() => {});
+  }
+}
+
+async function handleSwapDualNow(boothId) {
+  const booth = appState.booths.find((b) => b.id === boothId);
+  if (!booth || booth.displayMode !== 'dual') return;
+  const nextSlot = booth.activeSlot === 2 ? 1 : 2;
+  const nextCode = nextSlot === 2 ? booth.secondaryCode : booth.primaryCode;
+  if (!nextCode) return;
+  booth.activeSlot = nextSlot;
+  const prod = appState.catalogMap.get(nextCode);
+  if (prod) booth.product = prod;
+  const p = ensurePlayer(boothId);
+  p.segmentsOnProduct = 0;
+  if (appState.mode === 'local') {
+    await fetch(resolveApiUrl(`/api/booths/${boothId}`), {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ activeSlot: nextSlot })
+    }).catch(() => {});
+    await fetch(resolveApiUrl(`/api/booths/${boothId}/select-product`), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code: nextCode })
+    }).catch(() => {});
+  }
+  updateBoothProductHeaderDom(boothId);
+  showToast(t('toastSwapped', boothId, nextSlot, nextCode));
 }
 
 async function triggerQuickInterject(boothId, situationKey) {
@@ -1148,16 +1295,39 @@ function updateBoothPlayingUi(boothId, isPlaying) {
 function updateBoothProductHeaderDom(boothId) {
   const booth = appState.booths.find((b) => b.id === boothId);
   if (!booth) return;
+  const isDual = booth.displayMode === 'dual';
+  const activeSlot = isDual ? (booth.activeSlot === 2 ? 2 : 1) : 1;
   const prod = booth.product || {};
   const prodSubEl = document.getElementById(`prod-sub-${boothId}`);
   const priceEl = document.getElementById(`price-badge-${boothId}`);
   const pidEl = document.getElementById(`pid-chip-${boothId}`);
   const selEl = document.getElementById(`prod-select-${boothId}`);
+  const sel2El = document.getElementById(`prod-select2-${boothId}`);
+  const slot1Badge = document.getElementById(`slot1-badge-${boothId}`);
+  const slot2Row = document.getElementById(`slot2-row-${boothId}`);
+  const slot2Badge = document.getElementById(`slot2-badge-${boothId}`);
+  const dualCtrl = document.getElementById(`dual-ctrl-${boothId}`);
+  const btnSingle = document.getElementById(`mode-single-${boothId}`);
+  const btnDual = document.getElementById(`mode-dual-${boothId}`);
+
   const disp = appState.uiLang === 'fr' ? (prod.shortFr || prod.productNameLocal || prod.productName) : prod.productName;
   if (prodSubEl) prodSubEl.textContent = `[${prod.code || 'OKV'}] ${disp || ''}`;
   if (priceEl) priceEl.textContent = `${prod.regularPrice || ''}`;
   if (pidEl) pidEl.textContent = `PID: ${prod.pid || '--'}`;
-  if (selEl && prod.code) selEl.value = prod.code;
+  if (selEl && (booth.primaryCode || prod.code)) selEl.value = booth.primaryCode || prod.code;
+  if (sel2El && booth.secondaryCode) sel2El.value = booth.secondaryCode;
+  if (btnSingle) btnSingle.classList.toggle('active', !isDual);
+  if (btnDual) btnDual.classList.toggle('active', isDual);
+  if (slot2Row) slot2Row.classList.toggle('hidden', !isDual);
+  if (dualCtrl) dualCtrl.classList.toggle('hidden', !isDual);
+  if (slot1Badge) {
+    slot1Badge.textContent = isDual ? t('slotPrimary') : t('slotOnly');
+    slot1Badge.classList.toggle('is-active', activeSlot === 1);
+  }
+  if (slot2Badge) {
+    slot2Badge.textContent = t('slotSecondary');
+    slot2Badge.classList.toggle('is-active', isDual && activeSlot === 2);
+  }
 }
 
 function updateTeleprompter(boothId, seg, count) {
@@ -1273,8 +1443,8 @@ function renderCustomerFeedDom(boothId) {
   `).join('');
 }
 
-function buildProductOptionsHtml(booth) {
-  const currentCode = booth.product?.code || '';
+function buildProductOptionsHtml(booth, selectedCodeOverride) {
+  const currentCode = selectedCodeOverride || booth.primaryCode || booth.product?.code || '';
   const all = appState.catalog.length > 0 ? appState.catalog : (booth.product ? [booth.product] : []);
   const mine = all.filter((p) => Number(p.boothGroup) === Number(booth.id));
   const others = all.filter((p) => Number(p.boothGroup) !== Number(booth.id));
@@ -1353,15 +1523,35 @@ function renderBooths() {
         </div>
 
         <div class="product-picker-box">
-          <select id="prod-select-${b.id}" class="product-select" data-action="select-product" data-booth="${b.id}">
-            ${buildProductOptionsHtml(b)}
-          </select>
-          <div class="picker-meta-row">
-            <label class="rotate-toggle">
-              <input type="checkbox" data-action="toggle-rotate" data-booth="${b.id}" ${b.rotationEnabled ? 'checked' : ''} />
-              <span>${escapeHtml(t('rotateLabel'))}</span>
-            </label>
+          <div class="tray-mode-bar">
+            <div class="mode-seg" role="group">
+              <button id="mode-single-${b.id}" type="button" class="mode-seg-btn ${b.displayMode !== 'dual' ? 'active' : ''}" data-action="set-display-mode" data-mode="single" data-booth="${b.id}">${escapeHtml(t('modeSingle'))}</button>
+              <button id="mode-dual-${b.id}" type="button" class="mode-seg-btn ${b.displayMode === 'dual' ? 'active' : ''}" data-action="set-display-mode" data-mode="dual" data-booth="${b.id}">${escapeHtml(t('modeDual'))}</button>
+            </div>
             <span id="pid-chip-${b.id}" class="pid-chip">PID: ${escapeHtml(prod.pid || '--')}</span>
+          </div>
+          <div class="slot-row">
+            <span id="slot1-badge-${b.id}" class="slot-badge ${(b.displayMode !== 'dual' || b.activeSlot !== 2) ? 'is-active' : ''}">${escapeHtml(b.displayMode === 'dual' ? t('slotPrimary') : t('slotOnly'))}</span>
+            <select id="prod-select-${b.id}" class="product-select" data-action="select-product" data-booth="${b.id}">
+              ${buildProductOptionsHtml(b, b.primaryCode || prod.code)}
+            </select>
+          </div>
+          <div id="slot2-row-${b.id}" class="slot-row slot-secondary ${b.displayMode === 'dual' ? '' : 'hidden'}">
+            <span id="slot2-badge-${b.id}" class="slot-badge ${(b.displayMode === 'dual' && b.activeSlot === 2) ? 'is-active' : ''}">${escapeHtml(t('slotSecondary'))}</span>
+            <select id="prod-select2-${b.id}" class="product-select" data-action="select-secondary-product" data-booth="${b.id}">
+              ${buildProductOptionsHtml(b, b.secondaryCode || getDefaultSecondaryCode(b))}
+            </select>
+          </div>
+          <div id="dual-ctrl-${b.id}" class="dual-ctrl-row ${b.displayMode === 'dual' ? '' : 'hidden'}">
+            <label class="dual-interval-wrap">
+              <span>${escapeHtml(t('dualIntervalLabel'))}</span>
+              <select class="dual-interval-select" data-action="dual-interval" data-booth="${b.id}">
+                <option value="10" ${(Number(b.dualIntervalSegments) || 10) === 10 ? 'selected' : ''}>${escapeHtml(t('dualOptFast'))}</option>
+                <option value="20" ${Number(b.dualIntervalSegments) === 20 ? 'selected' : ''}>${escapeHtml(t('dualOptMed'))}</option>
+                <option value="40" ${Number(b.dualIntervalSegments) === 40 ? 'selected' : ''}>${escapeHtml(t('dualOptSlow'))}</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn-sm btn-outline" data-action="swap-dual-now" data-booth="${b.id}">${escapeHtml(t('btnSwapNow'))}</button>
           </div>
         </div>
 
@@ -1526,6 +1716,10 @@ function bindEvents() {
         await navigator.clipboard.writeText(card.chatReplyFr || card.spokenFr).catch(() => {});
         showToast(t('copiedToast'));
       }
+    } else if (action === 'set-display-mode') {
+      await handleSetDisplayMode(boothId, btn.dataset.mode);
+    } else if (action === 'swap-dual-now') {
+      await handleSwapDualNow(boothId);
     }
   });
 
@@ -1544,8 +1738,10 @@ function bindEvents() {
       await applySink(p, e.target.value);
     } else if (action === 'select-product') {
       await handleSelectProduct(boothId, e.target.value);
-    } else if (action === 'toggle-rotate') {
-      await handleToggleRotation(boothId, e.target.checked);
+    } else if (action === 'select-secondary-product') {
+      await handleSelectSecondaryProduct(boothId, e.target.value);
+    } else if (action === 'dual-interval') {
+      await handleDualIntervalChange(boothId, e.target.value);
     }
   });
 }
@@ -1603,8 +1799,17 @@ async function bootstrap() {
           } else if (b.product?.code && appState.catalogMap.has(b.product.code)) {
             b.product = appState.catalogMap.get(b.product.code);
           }
-          const savedRot = localStorage.getItem(`cohost_rot_${b.id}`);
-          if (savedRot !== null) b.rotationEnabled = savedRot === '1';
+          b.primaryCode = b.product?.code || '';
+          const savedCode2 = localStorage.getItem(`cohost_prod2_${b.id}`);
+          b.secondaryCode = (savedCode2 && appState.catalogMap.has(savedCode2))
+            ? savedCode2
+            : getDefaultSecondaryCode(b);
+          const savedMode = localStorage.getItem(`cohost_mode_${b.id}`);
+          b.displayMode = savedMode === 'dual' ? 'dual' : 'single';
+          b.rotationEnabled = b.displayMode === 'dual';
+          b.activeSlot = 1;
+          const savedDualInt = Number(localStorage.getItem(`cohost_dual_int_${b.id}`) || 10);
+          b.dualIntervalSegments = [10, 20, 40].includes(savedDualInt) ? savedDualInt : 10;
         }
         staticLoaded = true;
       }
