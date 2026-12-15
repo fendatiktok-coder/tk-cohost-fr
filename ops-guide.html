@@ -171,10 +171,10 @@
     word-break: break-all;
   }
 
-  /* 第二步：3 张 SVG 对比图 */
+  /* 第二步：2 张核心布景 SVG 对比图 */
   .visual-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
   .vis-card {
@@ -264,11 +264,19 @@
   .howto-bar {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
+    border-left: 3.5px solid var(--primary);
     border-radius: 9px;
-    padding: 8px 12px;
-    font-size: 12.2px;
-    color: #334155;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #1e293b;
     margin-bottom: 9px;
+  }
+  .howto-bar ol {
+    margin: 5px 0 0;
+    padding-left: 18px;
+  }
+  .howto-bar li {
+    margin: 2px 0;
   }
 
   .copy-btn {
@@ -488,14 +496,14 @@
     </div>
     <div class="online-step">
       <h3>3. 音量条与轻音乐（BGM）设置</h3>
-      <p>新版已去人工底噪并加单机音量滑块（<strong>5 号调 115%、6 号调 125%–135%</strong>）。顶部「🎵 轻音乐」<strong>先保持已关</strong>，等 2/3 号底噪修好后再试听决定。</p>
+      <p>新版已去除人工底噪并增加单机音量滑块（<strong>5 号调 115%、6 号调 125%–135%</strong>，1–4 号保持 100%）。顶部「🎵 轻音乐」<strong>先保持已关</strong>。</p>
     </div>
   </section>
 
   <!-- ==================== 二、通用优化（布景 + 硬件 + 贴纸 + 置顶 + 标题） ==================== -->
   <div class="section-title" id="sec-ops">二、直播间通用优化与开播包装（6 台通用） <span class="badge badge-green">不绑死单品 · 换品也能直接用</span></div>
 
-  <div class="sub-section-title">2.1 现场布景与硬件改进图解（保留前方转盘 + 补齐后方小货架 + 修底噪）</div>
+  <div class="sub-section-title">2.1 现场布景与灯光改进图解（保留前方转盘 + 补齐后方小货架）</div>
   <section class="visual-grid">
     <!-- 图 1：保留前方转盘慢转 + 后方 2 层小货架 -->
     <article class="vis-card">
@@ -567,32 +575,6 @@
       </svg>
       <p class="vis-tip"><strong>要点：</strong>牙膏等扁平盒改<strong>竖立成组摆稳</strong>在转盘上（防倒可用小立架/橡皮筋）；手机支架前移让主品占中下 50%；擦净镜头并点击商品手动锁焦。</p>
     </article>
-
-    <!-- 图 3：音频防电流底噪硬件接线 -->
-    <article class="vis-card">
-      <h3>③ 消除 2/3 号电流底噪 + 校准音量</h3>
-      <svg class="vis-svg" viewBox="0 0 420 210" xmlns="http://www.w3.org/2000/svg">
-        <rect x="8" y="8" width="404" height="104" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
-        <text x="20" y="28" font-size="11.5" font-weight="800" fill="#92400e">🔇 2 号（@vqs1fl2）/ 3 号（@gtq33n8）底噪根治链路</text>
-        <rect x="20" y="44" width="76" height="48" rx="7" fill="#fff" stroke="#cbd5e1"/>
-        <text x="58" y="65" text-anchor="middle" font-size="10.5" font-weight="800">USB 声卡</text>
-        <text x="58" y="81" text-anchor="middle" font-size="9" fill="#64748b">系统音量75-85%</text>
-        <text x="105" y="72" font-size="14" font-weight="800" fill="#d97706">→</text>
-        <rect x="122" y="40" width="128" height="56" rx="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
-        <text x="186" y="63" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">3.5mm 共地隔离器</text>
-        <text x="186" y="81" text-anchor="middle" font-size="9.5" fill="#92400e">（Amazon 约 6-8€/个）</text>
-        <text x="259" y="72" font-size="14" font-weight="800" fill="#d97706">→</text>
-        <rect x="276" y="44" width="124" height="48" rx="7" fill="#fff" stroke="#cbd5e1"/>
-        <text x="338" y="64" text-anchor="middle" font-size="10" font-weight="800">正品 Type-C 音频线</text>
-        <text x="338" y="80" text-anchor="middle" font-size="9" fill="#b91c1c">停用劣质充电二合一</text>
-
-        <rect x="8" y="122" width="404" height="80" rx="9" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-        <text x="20" y="143" font-size="11.5" font-weight="800" fill="#1e40af">🔊 电脑端纯线上助播台 · 音量统一校准</text>
-        <text x="20" y="164" font-size="11" fill="#1e293b">• 1–4 号机：助播台音量保持默认 100%，电脑 USB 声卡系统音量设 75%–85%</text>
-        <text x="20" y="185" font-size="11" font-weight="700" fill="#1d4ed8">• 5 号机调至 115% ｜ 6 号机调至 125%–135%（补足两台偏轻人声）</text>
-      </svg>
-      <p class="vis-tip"><strong>要点：</strong>先拔掉 2/3 号充电音频二合一转接头的充电线听底噪是否骤降，尽快串联 3.5mm 共地隔离器；6 路 USB 声卡务必接<strong>带独立供电的 USB 分线器</strong>。</p>
-    </article>
   </section>
 
   <div class="sub-section-title">2.2 每日开播通用 6 项检查（6 台统一执行）</div>
@@ -606,24 +588,54 @@
   </section>
 
   <!-- 2.3 手机屏幕文字贴纸（集中统一放这里） -->
-  <div class="sub-section-title">2.3 手机屏幕「文字贴纸」模板（替代纸质立牌 · 任选 1 条自己编辑） <span class="badge badge-amber">贴在画面上方空白处</span></div>
+  <div class="sub-section-title">2.3 手机屏幕「文字贴纸」操作步骤与模板（替代纸质立牌 · 任选 1 条） <span class="badge badge-amber">贴在画面上方空白处</span></div>
   <div class="howto-bar">
-    <strong>📱 怎么加：</strong>开播前在 TikTok 直播界面点 <strong>【贴纸 / Stickers → 文字 / Texte】</strong>，挑下方任意 1 条粘贴（可按当天主打品类修改第二行），拖动放到画面上方不挡商品的位置即可。
+    <strong>📱 分步操作教程（中/法文界面按钮对照）：</strong>
+    <ol>
+      <li>打开手机 TikTok，点击底部中间的 <strong>「+」</strong>，向右滑动到底部 <strong>「LIVE」</strong> 开播准备页（如已在直播中，点击画面右下角 <strong>「··· / 更多」</strong>）。</li>
+      <li>点击界面中的 <strong>「贴纸 / Stickers」</strong>（笑脸图标），在上方选项里选择 <strong>「文字 / Texte」</strong>。</li>
+      <li>从下方 4 套模板中任选 1 条复制粘贴进去（第 2 行可按当天主打品类自由修改），选择<strong>黄底黑字</strong>或<strong>白底黑字</strong>醒目配色，点击右上角 <strong>「完成 / Terminé」</strong>。</li>
+      <li>用手指按住文字贴纸，拖动放到<strong>画面上方居中空白处</strong>（注意：不要挡住下方转盘上的商品，也不要太靠最顶部被头像栏遮挡），双指捏合可调大小。</li>
+    </ol>
   </div>
   <section class="tpl-grid-2" id="stickers-grid"></section>
 
   <!-- 2.4 置顶评论模板（集中统一放这里） -->
-  <div class="sub-section-title">2.4 直播间「置顶评论」模板（开播发公屏后长按置顶 · 任选 1 条） <span class="badge badge-blue">引导打开小黄车逛 40+ 低价品</span></div>
+  <div class="sub-section-title">2.4 直播间「置顶评论」操作步骤与模板（固定在公屏顶部 · 任选 1 条） <span class="badge badge-blue">引导打开小黄车逛 40+ 低价品</span></div>
+  <div class="howto-bar">
+    <strong>📌 分步操作教程（正式开播后操作，只需 10 秒）：</strong>
+    <ol>
+      <li>点击红色按钮 <strong>「开始直播 / Passer en LIVE」</strong> 进入直播间后，点击屏幕左下角的评论输入框 <strong>「说点什么… / Ajouter un commentaire…」</strong>。</li>
+      <li>从下方 4 套模板中任选 1 条复制粘贴并点击发送，让这条评论显示在直播间公屏中。</li>
+      <li>在公屏上<strong>用手指长按刚才发出的这条评论约 1 秒</strong>，在弹出的菜单中点击 <strong>「置顶评论 / Épingler le commentaire」</strong>。</li>
+      <li>看到该评论固定停留在评论区最上方并带图钉图标，即设置成功（每场开播操作一次即可，不用反复手打刷屏）。</li>
+    </ol>
+  </div>
   <section class="tpl-grid-2" id="pinned-grid"></section>
 
   <!-- 2.5 通用法语标题库（集中统一放这里） -->
-  <div class="sub-section-title">2.5 通用法语开播标题库（12 条全品类轮换 · 任选 1 条，可自由组合） <span class="badge badge-green">100% 欧盟合规</span></div>
+  <div class="sub-section-title">2.5 开播「法语直播标题」操作步骤与轮换库（12 条全品类通用 · 任选 1 条） <span class="badge badge-green">100% 欧盟合规</span></div>
+  <div class="howto-bar">
+    <strong>📝 分步操作教程（在点击“开始直播”之前填写）：</strong>
+    <ol>
+      <li>在 TikTok 切到 <strong>「LIVE」</strong> 开播准备页后，点击画面上方左侧/正中的 <strong>「添加标题 / Ajouter un titre」</strong> 文字框。</li>
+      <li>如果框里已有默认英文 <code>Lets Go LIVE!</code>，请先<strong>全部删除</strong>，禁止留空或使用默认英文。</li>
+      <li>从下方 12 条法语标题中任选 1 条复制粘贴进去（也可把前半段改成当天主推品类，后半段保留 <code>+40 articles dans le panier</code>）。</li>
+      <li>顺手确认同页面里的 <strong>「商品 / Produits」</strong>（小黄车）已挂好在售商品，再点击底部红色 <strong>「开始直播 / Passer en LIVE」</strong>。</li>
+    </ol>
+  </div>
   <section class="tpl-grid-2" id="titles-grid"></section>
 
   <!-- ==================== 三、1-6 号账号资料修改总表 ==================== -->
   <div class="section-title page-break-before" id="sec-profiles">三、1–6 号账号资料修改总表（重点：头像 + 新昵称 + 新简介） <span class="badge badge-red">按现场桌子从右往左</span></div>
   <div class="profile-banner">
     🚨 务必在【下播后】再修改以下 3 项（头像、显示昵称 Nom、简介 Bio）！绝对不要修改 @handle（用户名）！
+  </div>
+  <div class="howto-bar">
+    <strong>👤 修改操作步骤：</strong>
+    ① 确认本台手机已<strong>完全下播</strong> → 点右下角 <strong>「个人资料 / Profil」</strong> → 点 <strong>「编辑资料 / Modifier le profil」</strong>；
+    ② 对照下表依次更换 <strong>头像（Changer la photo）</strong>、修改 <strong>显示昵称（Nom）</strong>、修改 <strong>简介（Bio）</strong> 并点保存；
+    ③ <strong>严禁修改「用户名 / Nom d’utilisateur（@开头那一行）」</strong>！
   </div>
   <table class="profile-table">
     <tbody id="profiles-tbody"></tbody>
