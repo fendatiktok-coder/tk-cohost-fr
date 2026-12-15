@@ -1,6 +1,6 @@
 {
   "version": "4.2-duo-native-fr-12h-32d",
-  "generatedAt": "2026-12-15T09:22:54.312Z",
+  "generatedAt": "2026-12-15T13:08:27.178Z",
   "productCount": 57,
   "booths": [
     {
@@ -178,97 +178,97 @@
           "rate": "+1%",
           "pitch": "+0Hz"
         },
-        "productName": "Sensodyne 舒适达日常温和护理牙膏 75ml",
-        "productNameLocal": "le dentifrice quotidien Sensodyne format soixante-quinze millilitres",
-        "shortFr": "le dentifrice Sensodyne soixante-quinze millilitres",
-        "rawTitleFr": "#16 Dentifrice Sensodyne soin sensibilité et caries, 75 ml",
+        "productName": "Sensodyne 舒适达日常亮白美白牙膏 75ml",
+        "productNameLocal": "le dentifrice Sensodyne Soin Blancheur en format soixante-quinze millilitres",
+        "shortFr": "le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres",
+        "rawTitleFr": "#16 Dentifrice Sensodyne Soin Blancheur, 75 ml",
         "regularPrice": "3,60 €",
         "isLivePreferred7Eur": true,
         "category": "Nasal & Oral Care",
-        "specFr": "un tube standard de soixante-quinze millilitres de dentifrice quotidien Sensodyne au goût menthe fraîche",
-        "specZh": "75ml 常规装舒适达日常温和薄荷牙膏",
-        "faqFr": "On est sur le tube classique de soixante-quinze millilitres pour le brossage quotidien matin et soir.",
-        "faqZh": "75ml 标准正装，适合早晚日常温和刷牙。",
+        "specFr": "un tube standard de soixante-quinze millilitres de dentifrice Sensodyne Soin Blancheur au goût menthe fraîche",
+        "specZh": "75ml 常规装舒适达亮白美白薄荷牙膏",
+        "faqFr": "On est sur le tube classique de soixante-quinze millilitres Sensodyne Soin Blancheur, pensé pour le brossage quotidien matin et soir tout en aidant à garder un sourire net et lumineux.",
+        "faqZh": "75ml 标准正装舒适达亮白美白款，适合早晚日常温和刷牙、保持洁净亮泽。",
         "takes": [
           {
             "id": "OKV-13_t1_intro",
             "key": "t1_intro",
             "badge": "3秒强钩子",
-            "text": "Regardez ce qu’on a sur le plateau : le dentifrice quotidien Sensodyne format soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
-            "zh": "看看展盘上这款 Sensodyne 舒适达日常温和护理牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
-            "audioUrl": "./audio/60adca169ee523faf74f.mp3"
+            "text": "Regardez ce qu’on a sur le plateau : le dentifrice Sensodyne Soin Blancheur en format soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
+            "zh": "看看展盘上这款 Sensodyne 舒适达日常亮白美白牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
+            "audioUrl": "./audio/ed48cbf1f4b5d228de9e.mp3"
           },
           {
             "id": "OKV-13_t2_spec",
             "key": "t2_spec",
             "badge": "实拍大分量",
-            "text": "Regardez la vraie taille face caméra : sur le dentifrice Sensodyne soixante-quinze millilitres, vous recevez exactement un tube standard de soixante-quinze millilitres de dentifrice quotidien Sensodyne au goût menthe fraîche. C’est du concret, zéro surprise à la réception.",
-            "zh": "镜头前看清真实个头：Sensodyne 舒适达日常温和护理牙膏 75ml 实打实是 75ml 常规装舒适达日常温和薄荷牙膏，拿到手就是眼前这样，踏实不踩雷。",
-            "audioUrl": "./audio/e4cf42c8727ea071a21d.mp3"
+            "text": "Regardez la vraie taille face caméra : sur le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, vous recevez exactement un tube standard de soixante-quinze millilitres de dentifrice Sensodyne Soin Blancheur au goût menthe fraîche. C’est du concret, zéro surprise à la réception.",
+            "zh": "镜头前看清真实个头：Sensodyne 舒适达日常亮白美白牙膏 75ml 实打实是 75ml 常规装舒适达亮白美白薄荷牙膏，拿到手就是眼前这样，踏实不踩雷。",
+            "audioUrl": "./audio/1329f07642c097f5dbe0.mp3"
           },
           {
             "id": "OKV-13_t3_feat1",
             "key": "t3_feat1",
             "badge": "核心种草 ①",
-            "text": "Pourquoi tout le monde adore le dentifrice Sensodyne soixante-quinze millilitres ? Déjà pour ça : un dentifrice très doux pour le brossage du matin et du soir avec une mousse agréable. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
-            "zh": "大家为什么这么喜欢 Sensodyne 舒适达日常温和护理牙膏 75ml？首先就是 泡沫温和细腻，早晚日常刷牙口感舒适，用一次就明白有多香。",
-            "audioUrl": "./audio/5adb2ddf988316da8894.mp3"
+            "text": "Pourquoi tout le monde adore le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres ? Déjà pour ça : une formule Sensodyne Soin Blancheur qui aide en douceur à éliminer les taches du quotidien liées au café ou au thé. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
+            "zh": "大家为什么这么喜欢 Sensodyne 舒适达日常亮白美白牙膏 75ml？首先就是 舒适达温和亮白配方，帮助轻柔清洁日常咖啡渍和茶渍，用一次就明白有多香。",
+            "audioUrl": "./audio/e89949b97a8436376252.mp3"
           },
           {
             "id": "OKV-13_t4_feat2",
             "key": "t4_feat2",
             "badge": "体验亮点 ②",
-            "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le dentifrice Sensodyne soixante-quinze millilitres, c’est un goût menthe fraîche léger qui laisse une belle sensation de propreté sans être trop fort.",
-            "zh": "而且日常真正拉开体验差距的是第二点：清淡薄荷香不呛口，刷完口腔清爽干净。",
-            "audioUrl": "./audio/8cc651505eb16174c776.mp3"
+            "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, c’est une mousse douce au goût menthe fraîche léger qui laisse une belle sensation de propreté et d’éclat sans agresser.",
+            "zh": "而且日常真正拉开体验差距的是第二点：温和细腻泡沫配清淡薄荷香，刷完清爽亮泽不呛口。",
+            "audioUrl": "./audio/a230172451c84e9fb5d3.mp3"
           },
           {
             "id": "OKV-13_t5_feat3",
             "key": "t5_feat3",
             "badge": "实用价值 ③",
-            "text": "En plus, côté pratique, vous profitez de un tube classique de soixante-quinze millilitres facile à poser sur le bord du lavabo ou dans une trousse. C’est exactement le genre d’article qu’on utilise vraiment jusqu’au bout.",
+            "text": "En plus, côté pratique, vous profitez de un tube pratique de soixante-quinze millilitres facile à poser sur le bord du lavabo ou à glisser dans une trousse. C’est exactement le genre d’article qu’on utilise vraiment jusqu’au bout.",
             "zh": "实用度也非常能打：75ml 实用尺寸，洗漱台或出差洗漱包都好放，买回去绝对不会吃灰。",
-            "audioUrl": "./audio/0b5399cb97aff315170b.mp3"
+            "audioUrl": "./audio/5a41f03894fde453f46a.mp3"
           },
           {
             "id": "OKV-13_t6_feat4",
             "key": "t6_feat4",
             "badge": "加分种草 ④",
-            "text": "Sans oublier ce petit plus qui fait super plaisir avec le dentifrice Sensodyne soixante-quinze millilitres : une marque bien connue qu’on utilise tranquillement au quotidien dans la salle de bain.",
-            "zh": "还有这个特别讨喜的加分细节：大家都很熟悉的日常口腔护理品牌。",
-            "audioUrl": "./audio/54ad96f573340e3454da.mp3"
+            "text": "Sans oublier ce petit plus qui fait super plaisir avec le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres : une marque bien connue qu’on adopte facilement matin et soir pour entretenir la blancheur naturelle des dents.",
+            "zh": "还有这个特别讨喜的加分细节：大家熟悉的口腔护理品牌，早晚日常刷牙呵护牙齿自然亮白。",
+            "audioUrl": "./audio/969d0c874a5d9e314260.mp3"
           },
           {
             "id": "OKV-13_t7_life",
             "key": "t7_life",
             "badge": "画面感代入",
-            "text": "Le matin quand on est pressé ou après une longue journée, le dentifrice Sensodyne soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
-            "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达日常温和护理牙膏 75ml，清爽舒服，全家都抢着用。",
-            "audioUrl": "./audio/0475a2b73c3fcceaa015.mp3"
+            "text": "Le matin quand on est pressé ou après une longue journée, le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
+            "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达日常亮白美白牙膏 75ml，清爽舒服，全家都抢着用。",
+            "audioUrl": "./audio/16d38a3b6174a69c100e.mp3"
           },
           {
             "id": "OKV-13_t8_visual",
             "key": "t8_visual",
             "badge": "点击看实时价",
-            "text": "Regardez-moi le dentifrice Sensodyne soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
-            "zh": "看镜头前转着的 Sensodyne 舒适达日常温和护理牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
-            "audioUrl": "./audio/cd7d58a6d7ce2fcf0309.mp3"
+            "text": "Regardez-moi le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
+            "zh": "看镜头前转着的 Sensodyne 舒适达日常亮白美白牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
+            "audioUrl": "./audio/e8d24b6e00da26cb50ec.mp3"
           },
           {
             "id": "OKV-13_t9_faq",
             "key": "t9_faq",
             "badge": "打消犹豫答疑",
-            "text": "Si vous hésitez sur les détails du dentifrice Sensodyne soixante-quinze millilitres, je vous rassure tout de suite : On est sur le tube classique de soixante-quinze millilitres pour le brossage quotidien matin et soir. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
-            "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 标准正装，适合早晚日常温和刷牙。，到家预计送达时间在确认前也写得清清楚楚。",
-            "audioUrl": "./audio/e3ac17d087b2f172bc05.mp3"
+            "text": "Si vous hésitez sur les détails du dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, je vous rassure tout de suite : On est sur le tube classique de soixante-quinze millilitres Sensodyne Soin Blancheur, pensé pour le brossage quotidien matin et soir tout en aidant à garder un sourire net et lumineux. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
+            "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 标准正装舒适达亮白美白款，适合早晚日常温和刷牙、保持洁净亮泽。，到家预计送达时间在确认前也写得清清楚楚。",
+            "audioUrl": "./audio/785cf5b72a3e311bd960.mp3"
           },
           {
             "id": "OKV-13_t10_card",
             "key": "t10_card",
             "badge": "临门一脚转化",
-            "text": "Si le dentifrice Sensodyne soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
-            "zh": "如果 Sensodyne 舒适达日常温和护理牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
-            "audioUrl": "./audio/5402bb95c5c4cfb2af76.mp3"
+            "text": "Si le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
+            "zh": "如果 Sensodyne 舒适达日常亮白美白牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
+            "audioUrl": "./audio/6c45aa6f4fcc7e5320d9.mp3"
           }
         ]
       }
@@ -2064,97 +2064,97 @@
         "rate": "+1%",
         "pitch": "+0Hz"
       },
-      "productName": "Sensodyne 舒适达日常温和护理牙膏 75ml",
-      "productNameLocal": "le dentifrice quotidien Sensodyne format soixante-quinze millilitres",
-      "shortFr": "le dentifrice Sensodyne soixante-quinze millilitres",
-      "rawTitleFr": "#16 Dentifrice Sensodyne soin sensibilité et caries, 75 ml",
+      "productName": "Sensodyne 舒适达日常亮白美白牙膏 75ml",
+      "productNameLocal": "le dentifrice Sensodyne Soin Blancheur en format soixante-quinze millilitres",
+      "shortFr": "le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres",
+      "rawTitleFr": "#16 Dentifrice Sensodyne Soin Blancheur, 75 ml",
       "regularPrice": "3,60 €",
       "isLivePreferred7Eur": true,
       "category": "Nasal & Oral Care",
-      "specFr": "un tube standard de soixante-quinze millilitres de dentifrice quotidien Sensodyne au goût menthe fraîche",
-      "specZh": "75ml 常规装舒适达日常温和薄荷牙膏",
-      "faqFr": "On est sur le tube classique de soixante-quinze millilitres pour le brossage quotidien matin et soir.",
-      "faqZh": "75ml 标准正装，适合早晚日常温和刷牙。",
+      "specFr": "un tube standard de soixante-quinze millilitres de dentifrice Sensodyne Soin Blancheur au goût menthe fraîche",
+      "specZh": "75ml 常规装舒适达亮白美白薄荷牙膏",
+      "faqFr": "On est sur le tube classique de soixante-quinze millilitres Sensodyne Soin Blancheur, pensé pour le brossage quotidien matin et soir tout en aidant à garder un sourire net et lumineux.",
+      "faqZh": "75ml 标准正装舒适达亮白美白款，适合早晚日常温和刷牙、保持洁净亮泽。",
       "takes": [
         {
           "id": "OKV-13_t1_intro",
           "key": "t1_intro",
           "badge": "3秒强钩子",
-          "text": "Regardez ce qu’on a sur le plateau : le dentifrice quotidien Sensodyne format soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
-          "zh": "看看展盘上这款 Sensodyne 舒适达日常温和护理牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
-          "audioUrl": "./audio/60adca169ee523faf74f.mp3"
+          "text": "Regardez ce qu’on a sur le plateau : le dentifrice Sensodyne Soin Blancheur en format soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
+          "zh": "看看展盘上这款 Sensodyne 舒适达日常亮白美白牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
+          "audioUrl": "./audio/ed48cbf1f4b5d228de9e.mp3"
         },
         {
           "id": "OKV-13_t2_spec",
           "key": "t2_spec",
           "badge": "实拍大分量",
-          "text": "Regardez la vraie taille face caméra : sur le dentifrice Sensodyne soixante-quinze millilitres, vous recevez exactement un tube standard de soixante-quinze millilitres de dentifrice quotidien Sensodyne au goût menthe fraîche. C’est du concret, zéro surprise à la réception.",
-          "zh": "镜头前看清真实个头：Sensodyne 舒适达日常温和护理牙膏 75ml 实打实是 75ml 常规装舒适达日常温和薄荷牙膏，拿到手就是眼前这样，踏实不踩雷。",
-          "audioUrl": "./audio/e4cf42c8727ea071a21d.mp3"
+          "text": "Regardez la vraie taille face caméra : sur le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, vous recevez exactement un tube standard de soixante-quinze millilitres de dentifrice Sensodyne Soin Blancheur au goût menthe fraîche. C’est du concret, zéro surprise à la réception.",
+          "zh": "镜头前看清真实个头：Sensodyne 舒适达日常亮白美白牙膏 75ml 实打实是 75ml 常规装舒适达亮白美白薄荷牙膏，拿到手就是眼前这样，踏实不踩雷。",
+          "audioUrl": "./audio/1329f07642c097f5dbe0.mp3"
         },
         {
           "id": "OKV-13_t3_feat1",
           "key": "t3_feat1",
           "badge": "核心种草 ①",
-          "text": "Pourquoi tout le monde adore le dentifrice Sensodyne soixante-quinze millilitres ? Déjà pour ça : un dentifrice très doux pour le brossage du matin et du soir avec une mousse agréable. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
-          "zh": "大家为什么这么喜欢 Sensodyne 舒适达日常温和护理牙膏 75ml？首先就是 泡沫温和细腻，早晚日常刷牙口感舒适，用一次就明白有多香。",
-          "audioUrl": "./audio/5adb2ddf988316da8894.mp3"
+          "text": "Pourquoi tout le monde adore le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres ? Déjà pour ça : une formule Sensodyne Soin Blancheur qui aide en douceur à éliminer les taches du quotidien liées au café ou au thé. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
+          "zh": "大家为什么这么喜欢 Sensodyne 舒适达日常亮白美白牙膏 75ml？首先就是 舒适达温和亮白配方，帮助轻柔清洁日常咖啡渍和茶渍，用一次就明白有多香。",
+          "audioUrl": "./audio/e89949b97a8436376252.mp3"
         },
         {
           "id": "OKV-13_t4_feat2",
           "key": "t4_feat2",
           "badge": "体验亮点 ②",
-          "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le dentifrice Sensodyne soixante-quinze millilitres, c’est un goût menthe fraîche léger qui laisse une belle sensation de propreté sans être trop fort.",
-          "zh": "而且日常真正拉开体验差距的是第二点：清淡薄荷香不呛口，刷完口腔清爽干净。",
-          "audioUrl": "./audio/8cc651505eb16174c776.mp3"
+          "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, c’est une mousse douce au goût menthe fraîche léger qui laisse une belle sensation de propreté et d’éclat sans agresser.",
+          "zh": "而且日常真正拉开体验差距的是第二点：温和细腻泡沫配清淡薄荷香，刷完清爽亮泽不呛口。",
+          "audioUrl": "./audio/a230172451c84e9fb5d3.mp3"
         },
         {
           "id": "OKV-13_t5_feat3",
           "key": "t5_feat3",
           "badge": "实用价值 ③",
-          "text": "En plus, côté pratique, vous profitez de un tube classique de soixante-quinze millilitres facile à poser sur le bord du lavabo ou dans une trousse. C’est exactement le genre d’article qu’on utilise vraiment jusqu’au bout.",
+          "text": "En plus, côté pratique, vous profitez de un tube pratique de soixante-quinze millilitres facile à poser sur le bord du lavabo ou à glisser dans une trousse. C’est exactement le genre d’article qu’on utilise vraiment jusqu’au bout.",
           "zh": "实用度也非常能打：75ml 实用尺寸，洗漱台或出差洗漱包都好放，买回去绝对不会吃灰。",
-          "audioUrl": "./audio/0b5399cb97aff315170b.mp3"
+          "audioUrl": "./audio/5a41f03894fde453f46a.mp3"
         },
         {
           "id": "OKV-13_t6_feat4",
           "key": "t6_feat4",
           "badge": "加分种草 ④",
-          "text": "Sans oublier ce petit plus qui fait super plaisir avec le dentifrice Sensodyne soixante-quinze millilitres : une marque bien connue qu’on utilise tranquillement au quotidien dans la salle de bain.",
-          "zh": "还有这个特别讨喜的加分细节：大家都很熟悉的日常口腔护理品牌。",
-          "audioUrl": "./audio/54ad96f573340e3454da.mp3"
+          "text": "Sans oublier ce petit plus qui fait super plaisir avec le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres : une marque bien connue qu’on adopte facilement matin et soir pour entretenir la blancheur naturelle des dents.",
+          "zh": "还有这个特别讨喜的加分细节：大家熟悉的口腔护理品牌，早晚日常刷牙呵护牙齿自然亮白。",
+          "audioUrl": "./audio/969d0c874a5d9e314260.mp3"
         },
         {
           "id": "OKV-13_t7_life",
           "key": "t7_life",
           "badge": "画面感代入",
-          "text": "Le matin quand on est pressé ou après une longue journée, le dentifrice Sensodyne soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
-          "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达日常温和护理牙膏 75ml，清爽舒服，全家都抢着用。",
-          "audioUrl": "./audio/0475a2b73c3fcceaa015.mp3"
+          "text": "Le matin quand on est pressé ou après une longue journée, le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
+          "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达日常亮白美白牙膏 75ml，清爽舒服，全家都抢着用。",
+          "audioUrl": "./audio/16d38a3b6174a69c100e.mp3"
         },
         {
           "id": "OKV-13_t8_visual",
           "key": "t8_visual",
           "badge": "点击看实时价",
-          "text": "Regardez-moi le dentifrice Sensodyne soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
-          "zh": "看镜头前转着的 Sensodyne 舒适达日常温和护理牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
-          "audioUrl": "./audio/cd7d58a6d7ce2fcf0309.mp3"
+          "text": "Regardez-moi le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
+          "zh": "看镜头前转着的 Sensodyne 舒适达日常亮白美白牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
+          "audioUrl": "./audio/e8d24b6e00da26cb50ec.mp3"
         },
         {
           "id": "OKV-13_t9_faq",
           "key": "t9_faq",
           "badge": "打消犹豫答疑",
-          "text": "Si vous hésitez sur les détails du dentifrice Sensodyne soixante-quinze millilitres, je vous rassure tout de suite : On est sur le tube classique de soixante-quinze millilitres pour le brossage quotidien matin et soir. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
-          "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 标准正装，适合早晚日常温和刷牙。，到家预计送达时间在确认前也写得清清楚楚。",
-          "audioUrl": "./audio/e3ac17d087b2f172bc05.mp3"
+          "text": "Si vous hésitez sur les détails du dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres, je vous rassure tout de suite : On est sur le tube classique de soixante-quinze millilitres Sensodyne Soin Blancheur, pensé pour le brossage quotidien matin et soir tout en aidant à garder un sourire net et lumineux. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
+          "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 标准正装舒适达亮白美白款，适合早晚日常温和刷牙、保持洁净亮泽。，到家预计送达时间在确认前也写得清清楚楚。",
+          "audioUrl": "./audio/785cf5b72a3e311bd960.mp3"
         },
         {
           "id": "OKV-13_t10_card",
           "key": "t10_card",
           "badge": "临门一脚转化",
-          "text": "Si le dentifrice Sensodyne soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
-          "zh": "如果 Sensodyne 舒适达日常温和护理牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
-          "audioUrl": "./audio/5402bb95c5c4cfb2af76.mp3"
+          "text": "Si le dentifrice Sensodyne Soin Blancheur soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
+          "zh": "如果 Sensodyne 舒适达日常亮白美白牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
+          "audioUrl": "./audio/6c45aa6f4fcc7e5320d9.mp3"
         }
       ]
     },
@@ -2168,49 +2168,49 @@
         "rate": "+1%",
         "pitch": "+0Hz"
       },
-      "productName": "Sensodyne 舒适达三效清新护理牙膏 75ml",
-      "productNameLocal": "le dentifrice Sensodyne triple action en tube de soixante-quinze millilitres",
-      "shortFr": "le Sensodyne triple action soixante-quinze millilitres",
+      "productName": "Sensodyne 舒适达三效亮白美白牙膏 75ml",
+      "productNameLocal": "le dentifrice Sensodyne Soin Blancheur triple action en tube de soixante-quinze millilitres",
+      "shortFr": "le Sensodyne Soin Blancheur triple action soixante-quinze millilitres",
       "rawTitleFr": "#18 Dentifrice Sensodyne soin blancheur triple action 75 ml",
       "regularPrice": "6,90 €",
       "isLivePreferred7Eur": true,
       "category": "Nasal & Oral Care",
-      "specFr": "un tube de soixante-quinze millilitres Sensodyne soin quotidien triple action à la menthe fraîche",
-      "specZh": "75ml 舒适达三效清新日常护理牙膏",
-      "faqFr": "C’est le format de soixante-quinze millilitres Sensodyne triple action, conçu pour la routine brossage de tous les jours.",
-      "faqZh": "75ml 舒适达三效款，适合日常早晚刷牙清新洁净。",
+      "specFr": "un tube de soixante-quinze millilitres Sensodyne Soin Blancheur triple action à la menthe fraîche",
+      "specZh": "75ml 舒适达三效亮白美白日常护理牙膏",
+      "faqFr": "C’est le format de soixante-quinze millilitres Sensodyne Soin Blancheur triple action, conçu pour la routine brossage de tous les jours.",
+      "faqZh": "75ml 舒适达三效亮白款，适合日常早晚刷牙温和亮白与清新洁净。",
       "takes": [
         {
           "id": "OKV-14_t1_intro",
           "key": "t1_intro",
           "badge": "3秒强钩子",
-          "text": "Regardez ce qu’on a sur le plateau : le dentifrice Sensodyne triple action en tube de soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
-          "zh": "看看展盘上这款 Sensodyne 舒适达三效清新护理牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
-          "audioUrl": "./audio/5d08cf48b7ee5af65056.mp3"
+          "text": "Regardez ce qu’on a sur le plateau : le dentifrice Sensodyne Soin Blancheur triple action en tube de soixante-quinze millilitres. Le genre d’indispensable de la salle de bain qu’on est toujours content d’avoir d’avance.",
+          "zh": "看看展盘上这款 Sensodyne 舒适达三效亮白美白牙膏 75ml，绝对是浴室里多备一件特别踏实的硬通货。",
+          "audioUrl": "./audio/64b358fdffaf42ec1eb0.mp3"
         },
         {
           "id": "OKV-14_t2_spec",
           "key": "t2_spec",
           "badge": "实拍大分量",
-          "text": "Regardez la vraie taille face caméra : sur le Sensodyne triple action soixante-quinze millilitres, vous recevez exactement un tube de soixante-quinze millilitres Sensodyne soin quotidien triple action à la menthe fraîche. C’est du concret, zéro surprise à la réception.",
-          "zh": "镜头前看清真实个头：Sensodyne 舒适达三效清新护理牙膏 75ml 实打实是 75ml 舒适达三效清新日常护理牙膏，拿到手就是眼前这样，踏实不踩雷。",
-          "audioUrl": "./audio/f32e797651458c54509e.mp3"
+          "text": "Regardez la vraie taille face caméra : sur le Sensodyne Soin Blancheur triple action soixante-quinze millilitres, vous recevez exactement un tube de soixante-quinze millilitres Sensodyne Soin Blancheur triple action à la menthe fraîche. C’est du concret, zéro surprise à la réception.",
+          "zh": "镜头前看清真实个头：Sensodyne 舒适达三效亮白美白牙膏 75ml 实打实是 75ml 舒适达三效亮白美白日常护理牙膏，拿到手就是眼前这样，踏实不踩雷。",
+          "audioUrl": "./audio/930a62198644c34f757f.mp3"
         },
         {
           "id": "OKV-14_t3_feat1",
           "key": "t3_feat1",
           "badge": "核心种草 ①",
-          "text": "Pourquoi tout le monde adore le Sensodyne triple action soixante-quinze millilitres ? Déjà pour ça : une formule quotidienne Sensodyne triple action avec une belle sensation de fraîcheur mentholée. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
-          "zh": "大家为什么这么喜欢 Sensodyne 舒适达三效清新护理牙膏 75ml？首先就是 舒适达三效日常配方，刷完口气清爽宜人，用一次就明白有多香。",
-          "audioUrl": "./audio/0f0fb815925a79b746c6.mp3"
+          "text": "Pourquoi tout le monde adore le Sensodyne Soin Blancheur triple action soixante-quinze millilitres ? Déjà pour ça : une formule quotidienne Sensodyne Soin Blancheur triple action pour nettoyer en douceur et préserver l’éclat naturel du sourire. Dès la première fois, on comprend direct pourquoi ça plaît autant.",
+          "zh": "大家为什么这么喜欢 Sensodyne 舒适达三效亮白美白牙膏 75ml？首先就是 舒适达三效亮白配方，温和洁净并呵护牙齿自然光泽，用一次就明白有多香。",
+          "audioUrl": "./audio/64feab0bee2f4c16677b.mp3"
         },
         {
           "id": "OKV-14_t4_feat2",
           "key": "t4_feat2",
           "badge": "体验亮点 ②",
-          "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le Sensodyne triple action soixante-quinze millilitres, c’est une texture pâte douce qui nettoie en douceur après le café ou le thé de la journée.",
-          "zh": "而且日常真正拉开体验差距的是第二点：温和洁净日常茶渍与咖啡残留，口感柔和。",
-          "audioUrl": "./audio/b34b8a921c23131a2eca.mp3"
+          "text": "Et le deuxième détail qui fait toute la différence au quotidien sur le Sensodyne Soin Blancheur triple action soixante-quinze millilitres, c’est une texture pâte douce qui aide à réduire les taches superficielles après le café ou le thé de la journée.",
+          "zh": "而且日常真正拉开体验差距的是第二点：温和膏体帮助减少日常茶渍与咖啡表面残留，口感柔和。",
+          "audioUrl": "./audio/55ad08b98f56bac0ef1a.mp3"
         },
         {
           "id": "OKV-14_t5_feat3",
@@ -2224,41 +2224,41 @@
           "id": "OKV-14_t6_feat4",
           "key": "t6_feat4",
           "badge": "加分种草 ④",
-          "text": "Sans oublier ce petit plus qui fait super plaisir avec le Sensodyne triple action soixante-quinze millilitres : une routine simple matin et soir pour garder une haleine bien fraîche.",
-          "zh": "还有这个特别讨喜的加分细节：早晚刷牙的省心常备单品。",
-          "audioUrl": "./audio/b7f5a80213032e087d1c.mp3"
+          "text": "Sans oublier ce petit plus qui fait super plaisir avec le Sensodyne Soin Blancheur triple action soixante-quinze millilitres : une routine simple matin et soir pour garder une haleine bien fraîche et une belle sensation de propreté.",
+          "zh": "还有这个特别讨喜的加分细节：早晚刷牙省心常备，口气清新洁净。",
+          "audioUrl": "./audio/e2255709fbb4ffe4e07a.mp3"
         },
         {
           "id": "OKV-14_t7_life",
           "key": "t7_life",
           "badge": "画面感代入",
-          "text": "Le matin quand on est pressé ou après une longue journée, le Sensodyne triple action soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
-          "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达三效清新护理牙膏 75ml，清爽舒服，全家都抢着用。",
-          "audioUrl": "./audio/d15016e7ca67b42f8bd8.mp3"
+          "text": "Le matin quand on est pressé ou après une longue journée, le Sensodyne Soin Blancheur triple action soixante-quinze millilitres apporte direct une super sensation de frais et de confort, toute la famille pioche dedans.",
+          "zh": "早上赶时间或者忙完一天回家用上 Sensodyne 舒适达三效亮白美白牙膏 75ml，清爽舒服，全家都抢着用。",
+          "audioUrl": "./audio/7b19d7f7775b1392c3c7.mp3"
         },
         {
           "id": "OKV-14_t8_visual",
           "key": "t8_visual",
           "badge": "点击看实时价",
-          "text": "Regardez-moi le Sensodyne triple action soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
-          "zh": "看镜头前转着的 Sensodyne 舒适达三效清新护理牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
-          "audioUrl": "./audio/dbdc28e23b51aa125cc7.mp3"
+          "text": "Regardez-moi le Sensodyne Soin Blancheur triple action soixante-quinze millilitres qui tourne juste devant vous ! Cliquez deux secondes sur la petite carte en bas à gauche pour voir le prix affiché pour votre compte, ça vaut vraiment le coup d’œil.",
+          "zh": "看镜头前转着的 Sensodyne 舒适达三效亮白美白牙膏 75ml！花两秒点开左下角商品卡看看你页面当前的实时价格，真的挺惊喜的。",
+          "audioUrl": "./audio/94a3968615f881aea3d0.mp3"
         },
         {
           "id": "OKV-14_t9_faq",
           "key": "t9_faq",
           "badge": "打消犹豫答疑",
-          "text": "Si vous hésitez sur les détails du Sensodyne triple action soixante-quinze millilitres, je vous rassure tout de suite : C’est le format de soixante-quinze millilitres Sensodyne triple action, conçu pour la routine brossage de tous les jours. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
-          "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 舒适达三效款，适合日常早晚刷牙清新洁净。，到家预计送达时间在确认前也写得清清楚楚。",
-          "audioUrl": "./audio/943ae1e8321f751d1da6.mp3"
+          "text": "Si vous hésitez sur les détails du Sensodyne Soin Blancheur triple action soixante-quinze millilitres, je vous rassure tout de suite : C’est le format de soixante-quinze millilitres Sensodyne Soin Blancheur triple action, conçu pour la routine brossage de tous les jours. Et le délai de livraison chez vous s’affiche clairement avant de valider.",
+          "zh": "如果对细节拿不准，直接给您吃颗定心丸：75ml 舒适达三效亮白款，适合日常早晚刷牙温和亮白与清新洁净。，到家预计送达时间在确认前也写得清清楚楚。",
+          "audioUrl": "./audio/5cbd177cc82b7504439a.mp3"
         },
         {
           "id": "OKV-14_t10_card",
           "key": "t10_card",
           "badge": "临门一脚转化",
-          "text": "Si le Sensodyne triple action soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
-          "zh": "如果 Sensodyne 舒适达三效清新护理牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
-          "audioUrl": "./audio/0b03986d6ed227e6992f.mp3"
+          "text": "Si le Sensodyne Soin Blancheur triple action soixante-quinze millilitres vous fait de l’œil, pensez à le glisser dans votre panier maintenant pendant que vous y pensez : la fiche est juste là en bas à gauche.",
+          "zh": "如果 Sensodyne 舒适达三效亮白美白牙膏 75ml 刚好戳中你，趁还记得顺手点左下角卡片加进购物车，省得划走找不到。",
+          "audioUrl": "./audio/61fa08512b63507bd138.mp3"
         }
       ]
     },
