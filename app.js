@@ -2,7 +2,7 @@
 // 本版核心去 AI 化与零违规升级：
 // 1. 彻底清除浏览器 playbackRate 变速（锁死 1.0 原速，消除 Chrome WSOLA 金属电音杂音）；
 // 2. 温暖近讲人声 EQ 声学链：220Hz +1.8dB 胸腔暖感 + 6200Hz -2.5dB 去齿音毛刺 + 温和 2.2:1 压限保留真人语气起伏 + -51dB 慢呼吸房间空气底噪；
-// 3. 废弃两段生硬音频拼接！静态与本地模式均播放「一整气呵成」的自然法语口语单条音频，句间保留 2.8s~6.2s 真人聊天停顿与 7s~10.8s 静默展示气口；
+// 3. 废弃两段生硬音频拼接！静态与本地模式均播放「一整气呵成」的自然法语口语单条音频，句间保留 0.9s~1.9s 紧凑真人换气停顿与 2.4s~3.6s 短暂展示气口；
 // 4. 100% 纯产品向合规语料：0 提平台名、0 口播 0.01€ 或比价、0 诱导点赞关注、0 伪稀缺催单、0 医疗功效词；
 // 5. 32 天连续稳播守护：Screen Wake Lock 防休眠 + 8 秒防死锁看门狗 + 巴黎午夜自动切天归档 + USB 声卡按名称防漂移记忆。
 
@@ -610,7 +610,7 @@ function pickNextStaticSegment(booth, p) {
           text: pivotClip.text,
           zh: `${pivotClip.zh}（切至 [${nextProd.code}] ${nextProd.productName}）`,
           audioUrl: pivotClip.audioUrl,
-          pauseAfterMs: 1800
+          pauseAfterMs: 950
         };
       }
     }
@@ -622,8 +622,8 @@ function pickNextStaticSegment(booth, p) {
 
   let chosen = null;
 
-  // 每 7 句穿插一条真人时段问候或轻松喝水过渡（保持同人设声线一致！）
-  if (persona && p.spokenCount > 0 && p.spokenCount % 7 === 0) {
+  // 每 12 句穿插一条真人时段问候或轻松过渡（保持同人设声线一致，减少打断讲品节奏）
+  if (persona && p.spokenCount > 0 && p.spokenCount % 12 === 0) {
     const slot = getParisSlot();
     const pool = Math.random() < 0.55 ? (persona.tod?.[slot] || persona.fillers) : persona.fillers;
     if (Array.isArray(pool) && pool.length > 0) {
@@ -650,7 +650,7 @@ function pickNextStaticSegment(booth, p) {
       text: '',
       zh: '',
       audioUrl: '',
-      pauseAfterMs: 3000
+      pauseAfterMs: 1500
     };
   }
 
@@ -659,13 +659,13 @@ function pickNextStaticSegment(booth, p) {
   p.spokenCount += 1;
   p.segmentsOnProduct += 1;
 
-  // 拟真人舒缓呼吸节奏：2.8s ~ 6.0s 常规停顿，每 10 句 7.2s ~ 10.6s 静默展示，每 100 句提醒现场拨一下转盘
-  let pauseAfterMs = 2800 + Math.floor((Math.random() + Math.random()) * 1650);
+  // 紧凑真人换气节奏：0.9s ~ 1.9s 常规换气（均值 1.4s），每 12 句 2.4s ~ 3.6s 短暂展示气口，每 100 句提醒现场拨一下转盘
+  let pauseAfterMs = 900 + Math.floor((Math.random() + Math.random()) * 500);
   if (p.spokenCount % 100 === 0) {
-    pauseAfterMs = 8200 + Math.floor(Math.random() * 3200);
+    pauseAfterMs = 3200 + Math.floor(Math.random() * 1300);
     showTurntableAlert(booth.id, prod.code || '', prod.productName || '');
-  } else if (p.spokenCount % 10 === 0) {
-    pauseAfterMs = 7000 + Math.floor(Math.random() * 3400);
+  } else if (p.spokenCount % 12 === 0) {
+    pauseAfterMs = 2400 + Math.floor(Math.random() * 1200);
   }
 
   return {
@@ -709,7 +709,7 @@ async function fetchNextSegment(booth, p) {
       text: data.segment.text,
       zh: data.segment.zh,
       audioUrl: resolveApiUrl(data.tts.audioUrl),
-      pauseAfterMs: data.segment.pauseAfterMs || 3400
+      pauseAfterMs: data.segment.pauseAfterMs || 1400
     };
   } catch (err) {
     if (appState.catalogMap.size > 0 && Object.keys(appState.personaPacks).length > 0) {
@@ -794,13 +794,13 @@ async function playLoop(boothId) {
     p.busy = false;
     p.lastProgressTs = Date.now();
     if (p.playing) {
-      p.pauseTimer = setTimeout(() => playLoop(boothId), seg.pauseAfterMs || 3400);
+      p.pauseTimer = setTimeout(() => playLoop(boothId), seg.pauseAfterMs || 1400);
     }
   } catch {
     p.busy = false;
     p.lastProgressTs = Date.now();
     if (p.playing) {
-      p.pauseTimer = setTimeout(() => playLoop(boothId), 2600);
+      p.pauseTimer = setTimeout(() => playLoop(boothId), 1500);
     }
   }
 }
@@ -1079,7 +1079,7 @@ async function triggerQuickInterject(boothId, situationKey) {
     text: clip.text,
     zh: clip.zh,
     audioUrl: clip.audioUrl,
-    pauseAfterMs: 2600
+    pauseAfterMs: 1100
   };
 
   if (!p.playing) {
@@ -1758,8 +1758,11 @@ async function tryConnectBackend(baseUrl) {
     appState.apiBase = baseUrl;
     appState.booths = data.booths;
     if (Array.isArray(data.catalog) && data.catalog.length > 0) {
-      appState.catalog = data.catalog;
-      for (const item of data.catalog) appState.catalogMap.set(item.code, item);
+      appState.catalog = data.catalog.map((item) => {
+        const existing = appState.catalogMap.get(item.code);
+        return existing && Array.isArray(existing.takes) ? { ...item, takes: existing.takes } : item;
+      });
+      for (const item of appState.catalog) appState.catalogMap.set(item.code, item);
     }
     appState.liveStatuses = data.liveStatuses || {};
     for (const [bId, st] of Object.entries(appState.liveStatuses)) {
