@@ -90,6 +90,57 @@ body {
   border-color: #a7f3d0;
 }
 
+.version-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.bgm-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5b21b6;
+}
+
+.bgm-box select {
+  border: 1px solid #c4b5fd;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 11.8px;
+  background: #ffffff;
+  color: #3b0764;
+  font-weight: 600;
+}
+
+.bgm-box input[type="range"] {
+  width: 68px;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+.bgm-val {
+  min-width: 30px;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  color: #6d28d9;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
 .lang-switch {
   display: inline-flex;
   background: #f1f5f9;
@@ -477,6 +528,83 @@ body {
   gap: 6px;
 }
 .turntable-alert.hidden { display: none; }
+
+.unavail-warn {
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #9a3412;
+  font-size: 11.2px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+}
+.unavail-warn.hidden { display: none; }
+
+.vol-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  color: #334155;
+  font-weight: 700;
+}
+
+.vol-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.vol-val {
+  min-width: 38px;
+  text-align: right;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 11.2px;
+  color: #1e40af;
+}
+
+.quick-btn.showcase-btn {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+
+.quick-btn.showcase-btn:hover {
+  background: #d1fae5;
+}
+
+.pack-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pack-item {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pack-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.2px;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+.pack-item-text {
+  font-size: 11.6px;
+  color: #0f172a;
+  line-height: 1.4;
+  word-break: break-word;
+}
 
 /* 12 小时进度条 */
 .progress-box {

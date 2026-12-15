@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>OKAVOL 法国实拍讲解语音台 · 纯产品合规真人版 v4.0</title>
-  <link rel="stylesheet" href="./styles.css" />
+  <title>OKAVOL 法国实拍讲解语音台 · 纯线上合规真人版 v5.0</title>
+  <link rel="stylesheet" href="./styles.css?v=1797342103656" />
 </head>
 <body>
   <header class="topbar">
@@ -14,10 +14,11 @@
         <span class="brand-dot"></span>
         <div>
           <div class="brand-title-row">
-            <h1 data-i18n="appTitle">OKAVOL 法国实拍语音助播台 · 57款纯产品合规真人版</h1>
-            <span id="engine-pill" class="engine-pill">🛡️ 32天守护引擎检测中…</span>
+            <h1 data-i18n="appTitle">OKAVOL 法国实拍语音助播台 · 纯线上合规真人版 v5.0</h1>
+            <span id="engine-pill" class="engine-pill">🔵 纯线上高稳版 v5.0 加载中…</span>
+            <span id="version-pill" class="version-pill" title="当前线上话术库打包时间">话术版本：--</span>
           </div>
-          <div class="sub" data-i18n="appSub">0 外放物理内录 · 欧盟直播 0 违规词纯产品讲解 · 对话型自然人声与真人停顿节奏 · 12h×32天稳播</div>
+          <div class="sub" data-i18n="appSub">纯线上零配置 · 浏览器缓存防断网 · 清透降噪人声链 + 零版权柔音 BGM · 40+ 橱窗低价导流合规话术</div>
         </div>
       </div>
     </div>
@@ -55,16 +56,28 @@
       <button id="btn-unlock-audio" class="btn btn-amber" data-i18n="btnUnlock">🔓 第 1 步：识别全部 USB 声卡线</button>
       <button id="btn-start-all" class="btn btn-primary" data-i18n="btnStartAll">▶ 全部开始</button>
       <button id="btn-stop-all" class="btn btn-ghost" data-i18n="btnStopAll">⏸ 全部暂停</button>
-      <span id="watchdog-badge" class="watchdog-badge" title="8秒防死锁看门狗 + 屏幕防休眠 + 跨午夜自动切天">🟢 防休眠 &amp; 看门狗守护正常</span>
+      <button id="btn-sync-manifest" class="btn btn-outline" data-i18n="btnSyncManifest" title="不停播、不掉声卡，实时拉取最新线上话术">🔄 同步最新话术</button>
+      <span id="watchdog-badge" class="watchdog-badge" title="8秒防死锁看门狗 + 屏幕防休眠 + 浏览器离线缓存">🟢 防休眠 &amp; 缓存守护中</span>
     </div>
     <div class="action-group">
+      <div class="bgm-box" title="100% 原创零版权柔音氛围 BGM，主播开口自动闪避降低音量，气口微升填补空场">
+        <span data-i18n="bgmLabel">🎵 轻音乐</span>
+        <select id="bgm-style-select">
+          <option value="off" data-i18n="bgmOff">已关（纯净人声）</option>
+          <option value="lounge" data-i18n="bgmLounge">巴黎暖音（推荐）</option>
+          <option value="breeze" data-i18n="bgmBreeze">午后轻律动</option>
+        </select>
+        <input id="bgm-volume-range" type="range" min="4" max="28" step="1" value="12" aria-label="BGM Volume" />
+        <span id="bgm-volume-val" class="bgm-val">12%</span>
+      </div>
       <label class="monitor-box">
         <span data-i18n="monitorLabel">🎧 监听耳机</span>
         <select id="monitor-sink-select"></select>
       </label>
-      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与防封实操指南</button>
-      <button id="btn-export-catalog" class="btn btn-outline" data-i18n="btnCatalogCsv">📦 导出 OKAVOL 货盘表</button>
-      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 导出 32 天全勤台账</button>
+      <a id="btn-open-standee" class="btn btn-outline" href="./standee.html" target="_blank" rel="noopener" data-i18n="btnStandee">🪧 桌牌打印</a>
+      <button id="btn-wiring-guide" class="btn btn-outline" data-i18n="btnGuide">📖 接线与防封指南</button>
+      <button id="btn-export-catalog" class="btn btn-outline" data-i18n="btnCatalogCsv">📦 货盘表</button>
+      <button id="btn-export-csv" class="btn btn-success" data-i18n="btnCsv">📥 32天台账</button>
     </div>
   </section>
 
@@ -77,8 +90,8 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <h2 data-i18n="guideTitle">🔌 6 台手机「0 外放」接线 &amp; 12h×32天防封控实操规范</h2>
-          <div class="modal-sub" data-i18n="guideSub">真人节奏气口 + 新老客双轨价格透明披露 + 公屏智能互动双模接入</div>
+          <h2 data-i18n="guideTitle">🔌 6 台手机纯线上开播 &amp; 防底噪 / 防模糊 / 0 违规规范</h2>
+          <div class="modal-sub" data-i18n="guideSub">纯线上热更新 + 浏览器缓存兜底 + 清透人声 EQ + 全橱窗低价导流</div>
         </div>
         <button id="btn-close-wiring" class="btn btn-ghost">✕</button>
       </div>
@@ -87,6 +100,6 @@
   </div>
 
   <div id="toast" class="toast hidden"></div>
-  <script src="./app.js"></script>
+  <script src="./app.js?v=1797342103656"></script>
 </body>
 </html>

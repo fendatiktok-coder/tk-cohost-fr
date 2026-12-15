@@ -1,15 +1,15 @@
-// OKAVOL 法国实拍讲解助播台 v4.0（纯产品欧盟合规 · 对话型真人声学链 · 12h×32天稳播版）
-// 本版核心去 AI 化与零违规升级：
-// 1. 彻底清除浏览器 playbackRate 变速（锁死 1.0 原速，消除 Chrome WSOLA 金属电音杂音）；
-// 2. 温暖近讲人声 EQ 声学链：220Hz +1.8dB 胸腔暖感 + 6200Hz -2.5dB 去齿音毛刺 + 温和 2.2:1 压限保留真人语气起伏 + -51dB 慢呼吸房间空气底噪；
-// 3. 废弃两段生硬音频拼接！静态与本地模式均播放「一整气呵成」的自然法语口语单条音频，句间保留 0.9s~1.9s 紧凑真人换气停顿与 2.4s~3.6s 短暂展示气口；
-// 4. 100% 纯产品向合规语料：0 提平台名、0 口播 0.01€ 或比价、0 诱导点赞关注、0 伪稀缺催单、0 医疗功效词；
-// 5. 32 天连续稳播守护：Screen Wake Lock 防休眠 + 8 秒防死锁看门狗 + 巴黎午夜自动切天归档 + USB 声卡按名称防漂移记忆。
+// OKAVOL 法国实拍讲解助播台 v5.0（纯线上高稳版 · 清透降噪人声链 · 零版权自动闪避 BGM · 浏览器离线缓存 · 全橱窗低价导流）
+// 本版核心架构升级：
+// 1. 纯线上零双轨：GitHub Pages 彻底取消本地 127.0.0.1:3880 自动劫持，不停播一键热更新话术（同步 manifest.json）；
+// 2. 彻底移除人工低频底噪，升级清透广播级人声 EQ（110Hz 高通去闷 + 2.6kHz 人声明亮 + 温和压限）+ 单机独立音量滑块（30%~150%）；
+// 3. 内置 100% 原创零版权 Web Audio 柔音氛围 BGM（巴黎暖音 / 午后轻律动），主播开口自动闪避降低音量、气口微升填补空场防 iPhone AGC 抽噪；
+// 4. 浏览器 Cache API 自动预缓存当前在讲商品全套音频，防短暂 Wi-Fi 抖动跳过或静音；
+// 5. 全橱窗 40+ 低价日用品零违规导流话术自动穿插 + 一键触发 + 每台手机合规法语开播标题与置顶评论一键复制。
 
 const I18N = {
   zh: {
-    appTitle: 'OKAVOL 法国实拍语音助播台 · 57款纯产品合规真人版',
-    appSub: '0 外放物理内录 · 欧盟直播 0 违规词纯产品讲解 · 对话型自然人声与真人停顿节奏 · 12h×32天稳播',
+    appTitle: 'OKAVOL 法国实拍语音助播台 · 纯线上合规真人版 v5.0',
+    appSub: '纯线上零配置 · 浏览器缓存防断网 · 清透降噪人声链 + 零版权柔音 BGM · 40+ 橱窗低价导流合规话术',
     kpiDate: '巴黎日期',
     kpiCampaign: '32天赛程',
     kpiGoalLabel: '单日目标',
@@ -17,12 +17,18 @@ const I18N = {
     btnUnlock: '🔓 第 1 步：识别全部 USB 声卡线',
     btnStartAll: '▶ 全部开始',
     btnStopAll: '⏸ 全部暂停',
+    btnSyncManifest: '🔄 同步最新话术',
+    bgmLabel: '🎵 轻音乐',
+    bgmOff: '已关（纯净人声）',
+    bgmLounge: '巴黎暖音（推荐）',
+    bgmBreeze: '午后轻律动',
+    btnStandee: '🪧 桌牌打印',
     monitorLabel: '🎧 监听耳机',
     btnGuide: '📖 接线与防违规指南',
-    btnCatalogCsv: '📦 导出 OKAVOL 货盘表',
-    btnCsv: '📥 导出 32 天全勤台账',
-    guideTitle: '🔌 6 台手机「0 外放」接线 & 欧洲直播 0 违规合规指南',
-    guideSub: '纯产品自然口语 + 真人停顿气口 + 32天防休眠稳播规范',
+    btnCatalogCsv: '📦 货盘表',
+    btnCsv: '📥 32天台账',
+    guideTitle: '🔌 6 台手机纯线上开播 & 防底噪 / 防模糊 / 0 违规规范',
+    guideSub: '纯线上热更新 + 浏览器缓存兜底 + 清透人声 EQ + 全橱窗低价导流',
     phonePrefix: '📱',
     phoneLabel: (n) => `${n} 号手机`,
     rolePrimary: '主力',
@@ -36,6 +42,8 @@ const I18N = {
     btnFindCable: '🔊 测音（需录像拔线听）',
     btnListen: '🎧 耳机听这台',
     btnListening: '🎧 正在耳机听',
+    volLabel: '🔊 音量',
+    unavailWarn: '⚠️ 该品接口未入窗，请确认手机小黄车已手动上架，否则建议换其他在窗品',
     modeSingle: '📦 单品播到底',
     modeDual: '🔄 自选2款同盘',
     slotPrimary: '品 ①',
@@ -52,28 +60,36 @@ const I18N = {
     toastSwapped: (n, slot, code) => `⏭ ${n} 号机已切至展盘品${slot === 1 ? '①' : '②'} [${code}]`,
     turntableTip: (code, name) => `👋 真人微动作提醒：顺手微调转盘角度或核对展台为 [${code}] ${name}`,
     idleBadge: '待开播',
-    idleMeta: '真人节奏·0违规词就绪',
-    idleFr: '点击右上角「▶ 开始口播」，开始温和自然的法语纯产品讲解…',
+    idleMeta: '纯线上 v5.0 · 0违规就绪',
+    idleFr: '点击右上角「▶ 开始口播」，开始清透自然的法语纯产品讲解与全橱窗低价导流…',
     idleZh: '这里实时同步显示中文意思，方便值班同事随时了解当前讲到的产品细节。',
     qWelcome: '👋 礼貌迎新',
+    qShowcase: '🛍️ 导流全橱窗',
     qPrice: '💶 引导看实时价',
     qSpec: '📦 说明真实规格',
     qShip: '🚚 配送与退换',
     qGift: '😊 礼貌致谢',
     qOrder: '🛒 感谢下单',
     drawerTitle: '📡 真实直播间公屏接入 & 客户对症回答',
-    statusOffline: '线上高稳模式（双击本地守护脚本可连实时公屏）',
+    drawerTitleOnline: '🎬 直播间包装工具箱（合规标题 / 置顶评论 / 快捷答疑）',
+    packTitleLabel: '📝 合规法语开播标题（开播前粘贴）',
+    packPinLabel: '📌 合规法语置顶评论（全橱窗 40+ 低价导流）',
+    btnCopyTitle: '📋 复制标题',
+    btnCopyPin: '📌 复制置顶评论',
+    toastCopiedTitle: '✅ 已复制合规法语开播标题，直接贴到手机开播页！',
+    toastCopiedPin: '✅ 已复制合规法语置顶评论，发到公屏后长按置顶！',
+    statusOffline: '纯线上模式（标题与评论一键复制）',
     statusIdle: '公屏未连接（填入开播 @账号 即可监听）',
     statusConnected: (h, v) => `🟢 已连 @${h} 公屏（在线 ${v} 人）`,
     statusReconnecting: (h, n) => `🟠 @${h} 自动重连中 (#${n})`,
     btnConnect: '连接公屏',
     btnDisconnect: '断开',
     placeholderHandle: '输入正在开播的 @账号',
-    placeholderChat: '输入客户公屏法语提问（如 Halal ? / Combien de ml ? / Lyon ?）自动合规作答…',
-    btnSendChat: '对症答疑',
+    placeholderChat: '输入客户法语提问（如 Prix ? / Livraison ? / Autres produits ?）触发对应答疑…',
+    btnSendChat: '触发答疑',
     btnCopyReply: '📋 复制法语回评',
-    copiedToast: '✅ 已复制合规法语文字回评，可直接粘贴到官方中控台发送',
-    engineStatic: '🔵 线上真人版 v4.2（单品/双品自选同盘 · 巴黎口语升级 · 0违规）',
+    copiedToast: '✅ 已复制合规法语文字回评，可直接粘贴到直播间发送',
+    engineStatic: '🔵 纯线上高稳版 v5.0（清透降噪 · 缓存兜底 · 0违规）',
     engineBridge: '🟢 本地实时智能桥已连接（真实公屏点名 + 无限神经语音）',
     toastUnlocked: '✅ 已识别全部 USB 声卡！请选择不带“默认/通信”前缀的独立 USB 声卡',
     toastNoPerm: '⚠️ 未获得浏览器音频权限，仅显示默认输出',
@@ -85,11 +101,15 @@ const I18N = {
     toastListenOff: (n) => `🎧 已关闭 ${n} 号手机耳机监听`,
     toastCsv: '📥 32 天多日时长统计台账（CSV）已导出',
     toastCatalogCsv: '📦 OKAVOL 57 款合规货盘明细表（Excel CSV）已导出',
-    toastProductChanged: (n, code) => `✅ ${n} 号手机已切换至货盘 [${code}] 纯产品合规话术`
+    toastProductChanged: (n, code) => `✅ ${n} 号手机已切换至货盘 [${code}] 纯产品合规话术`,
+    toastSyncing: '🔄 正在热更新线上最新话术库（不停播、不掉声卡）…',
+    toastSynced: (ver) => `✅ 最新线上话术已热更新完成（${ver}），下一句即刻生效！`,
+    toastSyncFail: '⚠️ 同步最新话术失败，当前继续使用已缓存话术稳播',
+    versionPrefix: '话术版本：'
   },
   fr: {
-    appTitle: 'OKAVOL Console Vocale Produits · 57 Références FR (v4.0)',
-    appSub: 'Audio direct 0 haut-parleur · Discours produit naturel conforme UE · Rythme humain 12h×32j',
+    appTitle: 'OKAVOL Console Vocale Produits · Édition En Ligne v5.0',
+    appSub: '100% En ligne · Cache hors-ligne · Audio clair anti-bruit + BGM libre de droits · Vitrine +40 articles',
     kpiDate: 'Date (Paris)',
     kpiCampaign: 'Suivi 32j',
     kpiGoalLabel: 'Objectif/jour',
@@ -97,12 +117,18 @@ const I18N = {
     btnUnlock: '🔓 Étape 1 : Détecter les cartes son USB',
     btnStartAll: '▶ Tout démarrer',
     btnStopAll: '⏸ Tout arrêter',
+    btnSyncManifest: '🔄 Sync scripts',
+    bgmLabel: '🎵 Ambiance',
+    bgmOff: 'Coupée (voix pure)',
+    bgmLounge: 'Lounge Paris (doux)',
+    bgmBreeze: 'Rythme léger',
+    btnStandee: '🪧 Panneaux A4',
     monitorLabel: '🎧 Casque',
     btnGuide: '📖 Guide câblage & conformité',
-    btnCatalogCsv: '📦 Exporter Catalogue',
-    btnCsv: '📥 Exporter Suivi 32 Jours',
-    guideTitle: '🔌 Câblage 6 iPhones sans haut-parleur & Conformité UE',
-    guideSub: 'Voix conversationnelle naturelle + rythme posé + zéro terme interdit',
+    btnCatalogCsv: '📦 Catalogue',
+    btnCsv: '📥 Suivi 32j',
+    guideTitle: '🔌 Mode 100% En Ligne · Audio clair, Vidéo nette & Conformité UE',
+    guideSub: 'Mise à jour à chaud + cache navigateur + EQ voix claire + vitrine +40 articles',
     phonePrefix: '📱',
     phoneLabel: (n) => `Téléphone ${n}`,
     rolePrimary: 'Principal',
@@ -116,6 +142,8 @@ const I18N = {
     btnFindCable: '🔊 Tester ce câble',
     btnListen: '🎧 Écouter',
     btnListening: '🎧 À l’écoute',
+    volLabel: '🔊 Vol.',
+    unavailWarn: '⚠️ Non ajouté via API : vérifiez que l’article est bien présent dans le panier du téléphone',
     modeSingle: '📦 1 Produit fixe',
     modeDual: '🔄 2 Produits (duo)',
     slotPrimary: 'Art. ①',
@@ -132,28 +160,36 @@ const I18N = {
     toastSwapped: (n, slot, code) => `⏭ Poste ${n} basculé sur article ${slot === 1 ? '①' : '②'} [${code}]`,
     turntableTip: (code, name) => `👋 Rappel : ajustez légèrement l’article [${code}] ${name} sur le plateau`,
     idleBadge: 'Prêt',
-    idleMeta: 'Voix naturelle prête',
+    idleMeta: 'En ligne v5.0 · Prêt',
     idleFr: 'Cliquez sur « ▶ Démarrer » pour lancer la présentation posée et naturelle du produit…',
     idleZh: 'Traduction affichée ici en temps réel.',
     qWelcome: '👋 Bienvenue',
+    qShowcase: '🛍️ Voir la vitrine',
     qPrice: '💶 Voir tarif fiche',
     qSpec: '📦 Format exact',
     qShip: '🚚 Livraison/Retour',
     qGift: '😊 Remerciement',
     qOrder: '🛒 Merci commande',
     drawerTitle: '📡 Connexion Chat & Réponses Clients',
-    statusOffline: 'Mode autonome haute stabilité (lancez le pont local pour le chat)',
+    drawerTitleOnline: '🎬 Kit Live (Titre conforme / Com. épinglé / Réponses)',
+    packTitleLabel: '📝 Titre Live conforme (à copier avant lancement)',
+    packPinLabel: '📌 Commentaire épinglé (+40 articles dans le panier)',
+    btnCopyTitle: '📋 Copier titre',
+    btnCopyPin: '📌 Copier com.',
+    toastCopiedTitle: '✅ Titre Live copié !',
+    toastCopiedPin: '✅ Commentaire épinglé copié !',
+    statusOffline: 'Mode en ligne prêt',
     statusIdle: 'Chat non connecté (entrez @pseudo en direct)',
     statusConnected: (h, v) => `🟢 Connecté à @${h} (${v} spectateurs)`,
     statusReconnecting: (h, n) => `🟠 Reconnexion auto @${h} (#${n})`,
     btnConnect: 'Connecter',
     btnDisconnect: 'Couper',
     placeholderHandle: '@pseudo actuellement en direct',
-    placeholderChat: 'Question client (ex: Halal ? Format ? Livraison Lyon ?)…',
+    placeholderChat: 'Question client (ex: Prix ? Format ? Livraison ? Autres produits ?)…',
     btnSendChat: 'Répondre',
     btnCopyReply: '📋 Copier texte',
     copiedToast: '✅ Réponse copiée',
-    engineStatic: '🔵 Mode Autonome Natif v4.2 (Solo / Duo plateau · 57 produits)',
+    engineStatic: '🔵 Mode En Ligne Natif v5.0 (Cache + EQ clair + 0 infraction)',
     engineBridge: '🟢 Pont Local Temps Réel Connecté',
     toastUnlocked: '✅ Cartes son USB détectées !',
     toastNoPerm: '⚠️ Autorisation audio refusée.',
@@ -165,7 +201,11 @@ const I18N = {
     toastListenOff: (n) => `🎧 Écoute casque coupée sur Téléphone ${n}.`,
     toastCsv: '📥 Rapport CSV 32 jours téléchargé.',
     toastCatalogCsv: '📦 Catalogue CSV téléchargé.',
-    toastProductChanged: (n, code) => `✅ Téléphone ${n} basculé sur [${code}].`
+    toastProductChanged: (n, code) => `✅ Téléphone ${n} basculé sur [${code}].`,
+    toastSyncing: '🔄 Synchronisation des derniers scripts sans coupure…',
+    toastSynced: (ver) => `✅ Scripts mis à jour à chaud (${ver}) !`,
+    toastSyncFail: '⚠️ Synchronisation impossible, lecture continue via le cache local',
+    versionPrefix: 'Scripts : '
   }
 };
 
@@ -173,7 +213,11 @@ const appState = {
   uiLang: localStorage.getItem('cohost_ui_lang') || 'zh',
   mode: 'static',
   apiBase: '',
+  buildId: '',
+  generatedAt: '',
   goalHours: Number(localStorage.getItem('cohost_goal_hours') || 12),
+  bgmStyle: localStorage.getItem('cohost_bgm_style') || 'off',
+  bgmVolumePct: Math.min(28, Math.max(4, Number(localStorage.getItem('cohost_bgm_vol') || 12))),
   booths: [],
   catalog: [],
   catalogMap: new Map(),
@@ -188,7 +232,8 @@ const appState = {
   secondsByBooth: {},
   wakeLock: null,
   sse: null,
-  watchdogRecoveries: 0
+  watchdogRecoveries: 0,
+  cachedProductCodes: new Set()
 };
 
 const players = new Map();
@@ -389,6 +434,98 @@ function populateSinkSelectors() {
   }
 }
 
+function formatManifestTimeShort(isoStr) {
+  if (!isoStr) return '--';
+  const d = new Date(isoStr);
+  if (Number.isNaN(d.getTime())) return '--';
+  return new Intl.DateTimeFormat('fr-FR', {
+    timeZone: 'Europe/Paris',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  }).format(d);
+}
+
+function getAudioCacheName() {
+  return `okavol-audio-${appState.buildId || 'v5'}`;
+}
+
+async function pruneOldAudioCaches() {
+  if (typeof caches === 'undefined') return;
+  try {
+    const keep = getAudioCacheName();
+    const keys = await caches.keys();
+    for (const k of keys) {
+      if (k.startsWith('okavol-audio-') && k !== keep) {
+        await caches.delete(k).catch(() => {});
+      }
+    }
+  } catch {}
+}
+
+async function cacheUrlsBatch(urls) {
+  if (typeof caches === 'undefined' || !Array.isArray(urls) || urls.length === 0) return;
+  try {
+    const cache = await caches.open(getAudioCacheName());
+    const uniq = Array.from(new Set(urls.filter(Boolean)));
+    for (const u of uniq) {
+      try {
+        const hit = await cache.match(u);
+        if (!hit) {
+          const res = await fetch(u, { cache: 'default' });
+          if (res.ok) await cache.put(u, res.clone());
+        }
+      } catch {}
+    }
+  } catch {}
+}
+
+function precacheProductAndPersona(prod, boothId) {
+  if (appState.mode !== 'static' || !prod) return;
+  const key = `${prod.code || ''}_${boothId || 0}`;
+  if (appState.cachedProductCodes.has(key)) return;
+  appState.cachedProductCodes.add(key);
+
+  const urls = [];
+  if (Array.isArray(prod.takes)) {
+    for (const tk of prod.takes) if (tk?.audioUrl) urls.push(tk.audioUrl);
+  }
+  const persona = appState.personaPacks[prod.boothGroup] || appState.personaPacks[boothId];
+  if (persona) {
+    for (const arr of Object.values(persona.tod || {})) {
+      for (const it of arr || []) if (it?.audioUrl) urls.push(it.audioUrl);
+    }
+    for (const it of persona.dualSwitch || []) if (it?.audioUrl) urls.push(it.audioUrl);
+    for (const it of persona.showcaseBrowse || []) if (it?.audioUrl) urls.push(it.audioUrl);
+    for (const it of persona.fillers || []) if (it?.audioUrl) urls.push(it.audioUrl);
+    for (const it of Object.values(persona.situations || {})) if (it?.audioUrl) urls.push(it.audioUrl);
+    if (persona.testTone?.audioUrl) urls.push(persona.testTone.audioUrl);
+  }
+  cacheUrlsBatch(urls).catch(() => {});
+}
+
+async function resolveCachedAudioUrl(url) {
+  if (!url || typeof caches === 'undefined' || !url.startsWith('./')) {
+    return { playUrl: url, revoke: null };
+  }
+  try {
+    const cache = await caches.open(getAudioCacheName());
+    const hit = await cache.match(url);
+    if (hit) {
+      const blob = await hit.blob();
+      if (blob && blob.size > 1000) {
+        const objUrl = URL.createObjectURL(blob);
+        return { playUrl: objUrl, revoke: () => URL.revokeObjectURL(objUrl) };
+      }
+    }
+    // 后台补写缓存，不阻塞本次播放
+    fetch(url).then((r) => { if (r.ok) cache.put(url, r.clone()).catch(() => {}); }).catch(() => {});
+  } catch {}
+  return { playUrl: url, revoke: null };
+}
+
 function ensurePlayer(boothId) {
   if (players.has(boothId)) return players.get(boothId);
   const audioEl = new Audio();
@@ -402,6 +539,7 @@ function ensurePlayer(boothId) {
   const previewEl = new Audio();
   previewEl.crossOrigin = 'anonymous';
 
+  const savedVol = Math.min(150, Math.max(30, Number(localStorage.getItem(`cohost_vol_${boothId}`) || 100)));
   const seed = getParisDaySeed();
   const p = {
     boothId,
@@ -415,10 +553,15 @@ function ensurePlayer(boothId) {
     previewEl,
     audioCtx: null,
     voiceGain: null,
-    roomToneGain: null,
+    bgmBus: null,
+    bgmGain: null,
+    bgmTimer: null,
+    bgmStep: boothId % 4,
+    isSpeaking: false,
     analyser: null,
     sinkId: localStorage.getItem(`cohost_sink_${boothId}`) || '',
-    baseVolume: 0.62,
+    volumePct: savedVol,
+    baseVolume: 0.65 * (savedVol / 100),
     queue: [],
     recentIds: [],
     cursor: (seed + boothId * 3) % 10,
@@ -434,12 +577,116 @@ function ensurePlayer(boothId) {
   return p;
 }
 
+function getTargetBgmGain(p, ducked) {
+  if (!p.playing || appState.bgmStyle === 'off') return 0;
+  // 温和氛围电平（与语音保持约 18~24dB 落差，绝不喧宾夺主）
+  const base = (appState.bgmVolumePct / 100) * 0.34 * Math.min(1.25, Math.max(0.5, (p.volumePct || 100) / 100));
+  return ducked ? base * 0.32 : base;
+}
+
+function updateBgmDucking(p, isSpeaking) {
+  p.isSpeaking = Boolean(isSpeaking);
+  if (!p.audioCtx || !p.bgmGain) return;
+  const now = p.audioCtx.currentTime;
+  const target = getTargetBgmGain(p, p.isSpeaking);
+  try {
+    p.bgmGain.gain.cancelScheduledValues(now);
+    p.bgmGain.gain.setTargetAtTime(target, now, p.isSpeaking ? 0.14 : 0.32);
+  } catch {}
+}
+
+// 100% 原创零版权 Web Audio 巴黎柔音和弦（220Hz~1750Hz 带通，绝不与人声浑浊或触发版权风险）
+const BGM_CHORDS_LOUNGE = [
+  [261.63, 329.63, 392.00, 493.88], // Cmaj7
+  [220.00, 261.63, 329.63, 392.00], // Am7
+  [174.61, 220.00, 261.63, 329.63], // Fmaj7
+  [196.00, 246.94, 293.66, 329.63]  // G6
+];
+const BGM_CHORDS_BREEZE = [
+  [293.66, 349.23, 440.00, 523.25], // Dm7
+  [196.00, 246.94, 349.23, 392.00], // G7
+  [261.63, 329.63, 392.00, 493.88], // Cmaj7
+  [220.00, 261.63, 329.63, 440.00]  // Am
+];
+
+function triggerBgmChord(p) {
+  if (!p.playing || appState.bgmStyle === 'off' || !p.audioCtx || !p.bgmBus) return;
+  if (p.audioCtx.state === 'suspended') return;
+  const style = appState.bgmStyle;
+  const chords = style === 'breeze' ? BGM_CHORDS_BREEZE : BGM_CHORDS_LOUNGE;
+  const chord = chords[p.bgmStep % chords.length];
+  p.bgmStep += 1;
+
+  // 每台机位微调半音，6 路声音各有氛围层次
+  const semiShift = [0, 2, -2, 3, -1, 5][(p.boothId - 1) % 6] || 0;
+  const pitchMul = Math.pow(2, semiShift / 12);
+  const now = p.audioCtx.currentTime;
+  const dur = style === 'breeze' ? 2.8 : 3.9;
+
+  chord.forEach((freq, idx) => {
+    const osc = p.audioCtx.createOscillator();
+    const env = p.audioCtx.createGain();
+    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(freq * pitchMul, now);
+
+    const delay = style === 'breeze' ? idx * 0.24 : idx * 0.06;
+    const t0 = now + delay;
+    const peak = idx === 0 ? 0.16 : 0.11;
+    env.gain.setValueAtTime(0.0001, t0);
+    env.gain.linearRampToValueAtTime(peak, t0 + (style === 'breeze' ? 0.12 : 0.42));
+    env.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+    osc.connect(env);
+    env.connect(p.bgmBus);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.08);
+  });
+}
+
+function startBgmLoop(p) {
+  stopBgmLoop(p);
+  if (!p.playing || appState.bgmStyle === 'off' || !p.audioCtx || !p.bgmBus) return;
+  updateBgmDucking(p, p.isSpeaking);
+  triggerBgmChord(p);
+  const intervalMs = appState.bgmStyle === 'breeze' ? 2600 : 3600;
+  p.bgmTimer = setInterval(() => triggerBgmChord(p), intervalMs);
+}
+
+function stopBgmLoop(p) {
+  if (p.bgmTimer) {
+    clearInterval(p.bgmTimer);
+    p.bgmTimer = null;
+  }
+  if (p.audioCtx && p.bgmGain) {
+    try {
+      const now = p.audioCtx.currentTime;
+      p.bgmGain.gain.cancelScheduledValues(now);
+      p.bgmGain.gain.setTargetAtTime(0, now, 0.12);
+    } catch {}
+  }
+}
+
+function applyGlobalBgmSettings() {
+  players.forEach((p) => {
+    if (!p.playing) {
+      stopBgmLoop(p);
+      return;
+    }
+    if (appState.bgmStyle === 'off') {
+      stopBgmLoop(p);
+    } else {
+      startBgmLoop(p);
+    }
+  });
+}
+
 /**
- * 温暖自然人声麦克风声学链（彻底去 AI 机械硬声）：
- * - lowshelf 220Hz (+1.8dB) 模拟近讲电容麦人声温暖厚度
- * - highshelf 6200Hz (-2.5dB) 消除合成语音高频齿音与数字金属毛刺
- * - 温和 2.2:1 压限（-8dB 阈值）保留自然语气轻重起伏
- * - -51dB 低通柔和慢呼吸房间底噪（杜绝纯数字死寂切片）
+ * v5.0 清透广播级人声声学链（彻底去除人工底噪与低频闷糊）：
+ * - highpass 110Hz：滤除低频轰鸣与模拟线缆电源哼声
+ * - peaking 2600Hz (+2.0dB)：增强法语辅音咬字清晰度
+ * - highshelf 7200Hz (-1.2dB)：轻柔抑制齿音毛刺
+ * - 温和 2.5:1 压限（-12dB 阈值）：输出稳定响度，防止 iPhone 麦克风 AGC 来回抽吸放大底噪
+ * - 独立 220Hz~1750Hz 带通柔音 BGM 总线（支持自动闪避）
  */
 async function initAudioGraph(p) {
   if (!p.audioCtx) {
@@ -448,69 +695,61 @@ async function initAudioGraph(p) {
       p.audioCtx = new AudioCtx();
       const src = p.audioCtx.createMediaElementSource(p.audioEl);
 
-      const warmLow = p.audioCtx.createBiquadFilter();
-      warmLow.type = 'lowshelf';
-      warmLow.frequency.value = 220;
-      warmLow.gain.value = 1.8;
+      const hp = p.audioCtx.createBiquadFilter();
+      hp.type = 'highpass';
+      hp.frequency.value = 110;
+      hp.Q.value = 0.707;
+
+      const presence = p.audioCtx.createBiquadFilter();
+      presence.type = 'peaking';
+      presence.frequency.value = 2600;
+      presence.Q.value = 1.0;
+      presence.gain.value = 2.0;
 
       const softHigh = p.audioCtx.createBiquadFilter();
       softHigh.type = 'highshelf';
-      softHigh.frequency.value = 6200;
-      softHigh.gain.value = -2.5;
+      softHigh.frequency.value = 7200;
+      softHigh.gain.value = -1.2;
 
       const compressor = p.audioCtx.createDynamicsCompressor();
-      compressor.threshold.value = -8;
-      compressor.knee.value = 24;
-      compressor.ratio.value = 2.2;
-      compressor.attack.value = 0.012;
-      compressor.release.value = 0.22;
+      compressor.threshold.value = -12;
+      compressor.knee.value = 18;
+      compressor.ratio.value = 2.5;
+      compressor.attack.value = 0.008;
+      compressor.release.value = 0.18;
 
       p.voiceGain = p.audioCtx.createGain();
       p.voiceGain.gain.value = p.baseVolume;
 
-      // 极温和呼吸感室内底噪
-      const sampleRate = p.audioCtx.sampleRate || 44100;
-      const noiseBuf = p.audioCtx.createBuffer(1, sampleRate * 6, sampleRate);
-      const chData = noiseBuf.getChannelData(0);
-      let lastOut = 0;
-      for (let i = 0; i < chData.length; i++) {
-        const white = Math.random() * 2 - 1;
-        lastOut = (lastOut + 0.03 * white) / 1.03;
-        chData[i] = lastOut * 1.6;
-      }
-      const noiseSrc = p.audioCtx.createBufferSource();
-      noiseSrc.buffer = noiseBuf;
-      noiseSrc.loop = true;
+      // 独立零版权柔音 BGM 总线（220Hz~1750Hz，不碰低频浑浊区也不碰高频嘶声区）
+      p.bgmBus = p.audioCtx.createGain();
+      p.bgmBus.gain.value = 1.0;
 
-      const lowpass = p.audioCtx.createBiquadFilter();
-      lowpass.type = 'lowpass';
-      lowpass.frequency.value = 720;
+      const bgmHp = p.audioCtx.createBiquadFilter();
+      bgmHp.type = 'highpass';
+      bgmHp.frequency.value = 220;
 
-      p.roomToneGain = p.audioCtx.createGain();
-      p.roomToneGain.gain.value = 0;
+      const bgmLp = p.audioCtx.createBiquadFilter();
+      bgmLp.type = 'lowpass';
+      bgmLp.frequency.value = 1750;
 
-      const lfo = p.audioCtx.createOscillator();
-      lfo.type = 'sine';
-      lfo.frequency.value = 0.11;
-      const lfoDepth = p.audioCtx.createGain();
-      lfoDepth.gain.value = 0.0005;
-      lfo.connect(lfoDepth);
-      lfoDepth.connect(p.roomToneGain.gain);
-      lfo.start();
+      p.bgmGain = p.audioCtx.createGain();
+      p.bgmGain.gain.value = 0;
 
       p.analyser = p.audioCtx.createAnalyser();
       p.analyser.fftSize = 256;
 
-      src.connect(warmLow);
-      warmLow.connect(softHigh);
+      src.connect(hp);
+      hp.connect(presence);
+      presence.connect(softHigh);
       softHigh.connect(compressor);
       compressor.connect(p.voiceGain);
       p.voiceGain.connect(p.analyser);
 
-      noiseSrc.connect(lowpass);
-      lowpass.connect(p.roomToneGain);
-      p.roomToneGain.connect(p.analyser);
-      noiseSrc.start();
+      p.bgmBus.connect(bgmHp);
+      bgmHp.connect(bgmLp);
+      bgmLp.connect(p.bgmGain);
+      p.bgmGain.connect(p.analyser);
 
       p.analyser.connect(p.audioCtx.destination);
       startVuLoop(p);
@@ -622,7 +861,7 @@ function pickNextStaticSegment(booth, p) {
 
   let chosen = null;
 
-  // 每 12 句穿插一条真人时段问候或轻松过渡（保持同人设声线一致，减少打断讲品节奏）
+  // 每 12 句穿插一条真人时段问候或轻松过渡；每 6 句（非 12 句时）穿插一条「全橱窗 40+ 低价日用品探索」零违规导流话术
   if (persona && p.spokenCount > 0 && p.spokenCount % 12 === 0) {
     const slot = getParisSlot();
     const pool = Math.random() < 0.55 ? (persona.tod?.[slot] || persona.fillers) : persona.fillers;
@@ -631,6 +870,11 @@ function pickNextStaticSegment(booth, p) {
       const cands = pool.filter((x) => x.id !== lastId);
       chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
     }
+  } else if (persona && p.spokenCount > 0 && p.spokenCount % 6 === 0 && Array.isArray(persona.showcaseBrowse) && persona.showcaseBrowse.length > 0) {
+    const pool = persona.showcaseBrowse;
+    const lastId = p.recentIds[p.recentIds.length - 1];
+    const cands = pool.filter((x) => x.id !== lastId);
+    chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
   }
 
   if (!chosen && takes.length > 0) {
@@ -721,7 +965,8 @@ async function fetchNextSegment(booth, p) {
   }
 }
 
-function playSingleClipSafe(p, boothId, url) {
+async function playSingleClipSafe(p, boothId, url) {
+  const { playUrl, revoke } = await resolveCachedAudioUrl(url);
   return new Promise((resolve) => {
     let settled = false;
     const finish = () => {
@@ -731,6 +976,10 @@ function playSingleClipSafe(p, boothId, url) {
       p.abortCurrentClip = null;
       p.audioEl.onended = null;
       p.audioEl.onerror = null;
+      updateBgmDucking(p, false);
+      if (typeof revoke === 'function') {
+        try { revoke(); } catch {}
+      }
       p.lastProgressTs = Date.now();
       resolve();
     };
@@ -745,9 +994,10 @@ function playSingleClipSafe(p, boothId, url) {
       finish();
     };
 
+    updateBgmDucking(p, true);
     p.audioEl.onended = finish;
     p.audioEl.onerror = finish;
-    p.audioEl.src = url;
+    p.audioEl.src = playUrl;
     // 严格锁死 1.0 原速，彻底杜绝浏览器变速产生的金属机械电音
     p.audioEl.playbackRate = 1.0;
 
@@ -755,7 +1005,7 @@ function playSingleClipSafe(p, boothId, url) {
       if (appState.monitorSinkId && typeof p.monitorEl.setSinkId === 'function') {
         p.monitorEl.setSinkId(appState.monitorSinkId).catch(() => {});
       }
-      p.monitorEl.src = url;
+      p.monitorEl.src = playUrl;
       p.monitorEl.playbackRate = 1.0;
       p.monitorEl.volume = 0.85;
       p.monitorEl.play().catch(() => {});
@@ -840,12 +1090,14 @@ function updateWatchdogBadge() {
 }
 
 async function startBooth(boothId) {
+  const booth = appState.booths.find((b) => b.id === boothId);
   const p = ensurePlayer(boothId);
   if (p.playing) return;
   p.playing = true;
   p.lastProgressTs = Date.now();
   await initAudioGraph(p);
-  if (p.roomToneGain) p.roomToneGain.gain.value = 0.0028;
+  if (booth?.product) precacheProductAndPersona(booth.product, boothId);
+  if (appState.bgmStyle !== 'off') startBgmLoop(p);
 
   updateBoothPlayingUi(boothId, true);
   syncWakeLock();
@@ -877,7 +1129,7 @@ function stopBooth(boothId) {
   p.busy = false;
   clearTimeout(p.pauseTimer);
   clearInterval(p.secTimer);
-  if (p.roomToneGain) p.roomToneGain.gain.value = 0;
+  stopBgmLoop(p);
   p.audioEl.pause();
   p.monitorEl.pause();
   saveLedger32d();
@@ -932,6 +1184,7 @@ async function handleSelectProduct(boothId, code) {
   const p = ensurePlayer(boothId);
   p.segmentsOnProduct = 0;
   p.recentIds = [];
+  if (booth.product) precacheProductAndPersona(booth.product, boothId);
   updateBoothProductHeaderDom(boothId);
   showToast(t('toastProductChanged', boothId, code));
 }
@@ -941,9 +1194,10 @@ async function handleSelectSecondaryProduct(boothId, code) {
   if (!booth) return;
   booth.secondaryCode = code;
   localStorage.setItem(`cohost_prod2_${boothId}`, code);
-  if (booth.displayMode === 'dual' && booth.activeSlot === 2) {
-    const prod = appState.catalogMap.get(code);
-    if (prod) booth.product = prod;
+  const secProd = appState.catalogMap.get(code);
+  if (secProd) precacheProductAndPersona(secProd, boothId);
+  if (booth.displayMode === 'dual' && booth.activeSlot === 2 && secProd) {
+    booth.product = secProd;
   }
   if (appState.mode === 'local') {
     await fetch(resolveApiUrl(`/api/booths/${boothId}`), {
@@ -1065,6 +1319,10 @@ async function triggerQuickInterject(boothId, situationKey) {
   let clip = null;
   if (situationKey === 'price') clip = takes.find((x) => x.key === 't10_card');
   else if (situationKey === 'spec') clip = takes.find((x) => x.key === 't9_faq') || takes.find((x) => x.key === 't2_spec');
+  else if (situationKey === 'showcase') {
+    const browsePool = Array.isArray(persona?.showcaseBrowse) ? persona.showcaseBrowse : [];
+    clip = persona?.situations?.showcase || (browsePool.length > 0 ? browsePool[Math.floor(Math.random() * browsePool.length)] : null);
+  }
   else if (situationKey === 'shipping') clip = persona?.situations?.shipping;
   else if (situationKey === 'gift') clip = persona?.situations?.gift;
   else if (situationKey === 'order') clip = persona?.situations?.order;
@@ -1085,11 +1343,13 @@ async function triggerQuickInterject(boothId, situationKey) {
   if (!p.playing) {
     await initAudioGraph(p);
     updateTeleprompter(boothId, seg, p.spokenCount);
-    p.previewEl.src = seg.audioUrl;
+    const { playUrl, revoke } = await resolveCachedAudioUrl(seg.audioUrl);
+    p.previewEl.src = playUrl;
     p.previewEl.playbackRate = 1.0;
+    p.previewEl.onended = () => { if (typeof revoke === 'function') revoke(); };
     if (p.sinkId && typeof p.previewEl.setSinkId === 'function') await p.previewEl.setSinkId(p.sinkId).catch(() => {});
-    p.previewEl.volume = p.baseVolume;
-    p.previewEl.play().catch(() => {});
+    p.previewEl.volume = Math.min(1, p.baseVolume);
+    p.previewEl.play().catch(() => { if (typeof revoke === 'function') revoke(); });
     return;
   }
   p.queue.unshift(seg);
@@ -1127,7 +1387,8 @@ async function handleSendCustomCustomerQuestion(boothId) {
 
   const lower = comment.toLowerCase();
   let key = 'spec';
-  if (/(prix|combien|tarif|coupon|0[,.]01)/i.test(lower)) key = 'price';
+  if (/(autre|catalogue|vitrine|panier|boutique|liste|plus)/i.test(lower)) key = 'showcase';
+  else if (/(prix|combien|tarif|coupon|0[,.]01)/i.test(lower)) key = 'price';
   else if (/(livraison|livr|colis|paris|lyon|marseille|france)/i.test(lower)) key = 'shipping';
   else if (/(command[ée]|achet[ée])/i.test(lower)) key = 'order';
   await triggerQuickInterject(boothId, key);
@@ -1193,7 +1454,7 @@ async function playFindCableTone(boothId) {
   p.previewEl.src = audioUrl;
   p.previewEl.playbackRate = 1.0;
   if (p.sinkId && typeof p.previewEl.setSinkId === 'function') await p.previewEl.setSinkId(p.sinkId).catch(() => {});
-  p.previewEl.volume = p.baseVolume;
+  p.previewEl.volume = Math.min(1, p.baseVolume);
   await p.previewEl.play().catch(() => {});
   showToast(t('toastFind', boothId));
 }
@@ -1309,6 +1570,7 @@ function updateBoothProductHeaderDom(boothId) {
   const dualCtrl = document.getElementById(`dual-ctrl-${boothId}`);
   const btnSingle = document.getElementById(`mode-single-${boothId}`);
   const btnDual = document.getElementById(`mode-dual-${boothId}`);
+  const unavailEl = document.getElementById(`unavail-warn-${boothId}`);
 
   const disp = appState.uiLang === 'fr' ? (prod.shortFr || prod.productNameLocal || prod.productName) : prod.productName;
   if (prodSubEl) prodSubEl.textContent = `[${prod.code || 'OKV'}] ${disp || ''}`;
@@ -1320,6 +1582,7 @@ function updateBoothProductHeaderDom(boothId) {
   if (btnDual) btnDual.classList.toggle('active', isDual);
   if (slot2Row) slot2Row.classList.toggle('hidden', !isDual);
   if (dualCtrl) dualCtrl.classList.toggle('hidden', !isDual);
+  if (unavailEl) unavailEl.classList.toggle('hidden', !prod.showcaseUnavailable);
   if (slot1Badge) {
     slot1Badge.textContent = isDual ? t('slotPrimary') : t('slotOnly');
     slot1Badge.classList.toggle('is-active', activeSlot === 1);
@@ -1386,18 +1649,23 @@ function updateTopKpis() {
     engEl.textContent = appState.mode === 'local' ? t('engineBridge') : t('engineStatic');
     engEl.classList.toggle('live-bridge', appState.mode === 'local');
   }
+  const verEl = document.getElementById('version-pill');
+  if (verEl) {
+    verEl.textContent = `${t('versionPrefix')}${formatManifestTimeShort(appState.generatedAt)}`;
+  }
 }
 
 function updateBoothLiveStatusDom(boothId) {
   const dot = document.getElementById(`live-dot-${boothId}`);
   const btn = document.getElementById(`btn-live-conn-${boothId}`);
-  if (!dot || !btn) return;
+  if (!dot) return;
   if (appState.mode !== 'local') {
     dot.textContent = t('statusOffline');
     dot.className = 'live-status-dot';
-    btn.textContent = t('btnConnect');
+    if (btn) btn.textContent = t('btnConnect');
     return;
   }
+  if (!btn) return;
   const st = appState.liveStatuses[boothId] || {};
   if (st.connected) {
     dot.textContent = t('statusConnected', st.handle, st.viewerCount || 0);
@@ -1446,13 +1714,15 @@ function renderCustomerFeedDom(boothId) {
 function buildProductOptionsHtml(booth, selectedCodeOverride) {
   const currentCode = selectedCodeOverride || booth.primaryCode || booth.product?.code || '';
   const all = appState.catalog.length > 0 ? appState.catalog : (booth.product ? [booth.product] : []);
-  const mine = all.filter((p) => Number(p.boothGroup) === Number(booth.id));
-  const others = all.filter((p) => Number(p.boothGroup) !== Number(booth.id));
+  const sortAvailFirst = (arr) => [...arr].sort((a, b) => Number(Boolean(a.showcaseUnavailable)) - Number(Boolean(b.showcaseUnavailable)));
+  const mine = sortAvailFirst(all.filter((p) => Number(p.boothGroup) === Number(booth.id)));
+  const others = sortAvailFirst(all.filter((p) => Number(p.boothGroup) !== Number(booth.id)));
 
   const renderOpt = (p) => {
     const title = appState.uiLang === 'fr' ? (p.shortFr || p.productNameLocal) : p.productName;
+    const prefix = p.showcaseUnavailable ? (appState.uiLang === 'fr' ? '⚠️ [Hors API] ' : '⚠️ [未入窗] ') : '';
     const sel = p.code === currentCode ? 'selected' : '';
-    return `<option value="${escapeHtml(p.code)}" ${sel}>[${escapeHtml(p.code)}] ${escapeHtml(title)} (${escapeHtml(p.regularPrice)})</option>`;
+    return `<option value="${escapeHtml(p.code)}" ${sel}>${prefix}[${escapeHtml(p.code)}] ${escapeHtml(title)} (${escapeHtml(p.regularPrice)})</option>`;
   };
 
   if (others.length === 0) return mine.map(renderOpt).join('');
@@ -1470,6 +1740,12 @@ function renderStaticI18n() {
   document.getElementById('btn-lang-fr').classList.toggle('active', appState.uiLang === 'fr');
   const goalSel = document.getElementById('goal-hours-select');
   if (goalSel) goalSel.value = String(appState.goalHours);
+  const bgmSel = document.getElementById('bgm-style-select');
+  if (bgmSel) bgmSel.value = appState.bgmStyle;
+  const bgmVol = document.getElementById('bgm-volume-range');
+  const bgmVal = document.getElementById('bgm-volume-val');
+  if (bgmVol) bgmVol.value = String(appState.bgmVolumePct);
+  if (bgmVal) bgmVal.textContent = `${appState.bgmVolumePct}%`;
   renderGuideContent();
   updateTopKpis();
 }
@@ -1479,21 +1755,24 @@ function renderGuideContent() {
   if (!box) return;
   box.innerHTML = `
     <div class="guide-box guide-green">
-      <strong>✅ v4.0 欧盟直播严格合规版（已逐句扫描 0 违规词）</strong>
+      <strong>✅ v5.0 纯线上高稳版（全面停用旧本地 .bat，所有文案实时云端同步）</strong>
       <ul style="margin:6px 0 0 18px;padding:0">
-        <li><strong>纯产品自然口语</strong>：100% 聚焦讲解产品本身的外观、规格、质感、香调与居家日常场景；彻底删除一切平台名（TikTok/TikTok Shop）、官方背书、0.01€ 口头承诺、线下比价、伪稀缺催单、诱导点赞关注及医疗/功效宣称词。</li>
-        <li><strong>真人感音色与舒缓停顿</strong>：全部采用新一代对话型神经声线并原生柔化语速，锁死 1.0 原速消除金属音，叠加近讲暖声 EQ 与每句 3~6 秒自然停顿，彻底告别“机关枪式 AI 播音腔”。</li>
+        <li><strong>不停播热更新</strong>：总部改完任何商品话术后，现场点顶部「🔄 同步最新话术」即可生效，<strong>不会停播、不会重置 USB 声卡</strong>。</li>
+        <li><strong>浏览器离线缓存防抖</strong>：每选定一款商品，系统自动将该品 10 条法语语音预缓存进浏览器，短暂 Wi-Fi 波动也能 0 延迟稳播。</li>
+        <li><strong>全橱窗 40+ 低价好物导流</strong>：每约 6 句自动穿插 1 条温柔合规法语引导（引导路过观众打开左下角小黄车浏览 40+ 低价日用品），也可以点卡片上的「🛍️ 导流全橱窗」随时插播。</li>
       </ul>
     </div>
     <div class="guide-box guide-blue">
-      <strong>🔌 选声卡 & 验音 2 句口诀（零失误）</strong>
+      <strong>🔊 防底噪 &amp; 声卡音量调节规范</strong>
       <ol style="margin:6px 0 0 18px;padding:0">
-        <li>下拉框<strong>不要选</strong>带「默认 -」或「通信 -」的项，直接选独立的 <code>扬声器 (3/4/5- USB Audio Device)</code>（1 台手机选 1 个）。</li>
-        <li>插着内录线时 iPhone 外放喇叭<strong>本来就是静音</strong>；验音请打开手机【相机→录像】录 5 秒，<strong>拔掉手机底部 Type-C 线</strong>再回放，听到法语即 100% 接通！</li>
+        <li>本版已彻底移除人工房间底噪，改为 110Hz 高通去闷 + 2.6kHz 人声清透 EQ；每台手机支持独立音量滑块（建议 85%–110%），同时电脑对应 USB 声卡系统音量调至 75%–85%。</li>
+        <li>如遇某台手机底噪沙沙声，先检查是否使用了劣质充电+音频二合一 Type-C 转接头（拔下充电线听底噪是否骤降），并在 3.5mm 音频线串联共地噪声隔离器。</li>
+        <li>顶部可一键开启「🎵 轻音乐（巴黎暖音）」，100% 零版权 Web Audio 合成，主播说话自动闪避压低、气口微升防 iPhone AGC 抽吸底噪。</li>
       </ol>
     </div>
     <div class="guide-box guide-red">
-      <strong>💻 32 天连续稳播设置：</strong>Windows 电源睡眠改「从不」；Chrome/Edge 关闭「内存节省程序（Memory Saver）」；手机 20W 充电头直插排插，每 25 分钟顺手伸手微调一下转盘样品。
+      <strong>📷 防画面模糊 &amp; 32 天连续稳播铁律：</strong>
+      6 台手机尽量分 2 个网络（3 台 Wi-Fi + 3 台 5G 热点）避免上行带宽挤爆降到 500kbps；开播前擦干净摄像头并在屏幕轻点商品手动锁焦；Windows 电源改「从不睡眠」，Chrome/Edge 关闭「内存节省程序（Memory Saver）」，窗口不要最小化。
     </div>
   `;
 }
@@ -1553,6 +1832,7 @@ function renderBooths() {
             </label>
             <button type="button" class="btn btn-sm btn-outline" data-action="swap-dual-now" data-booth="${b.id}">${escapeHtml(t('btnSwapNow'))}</button>
           </div>
+          <div id="unavail-warn-${b.id}" class="unavail-warn ${prod.showcaseUnavailable ? '' : 'hidden'}">${escapeHtml(t('unavailWarn'))}</div>
         </div>
 
         <div id="tt-alert-${b.id}" class="turntable-alert hidden"></div>
@@ -1574,6 +1854,11 @@ function renderBooths() {
             <canvas id="vu-${b.id}" class="vu-canvas" width="180" height="18"></canvas>
             <button class="btn btn-sm btn-outline btn-monitor ${appState.soloMonitorBoothId === b.id ? 'active' : ''}" data-action="monitor" data-booth="${b.id}">${appState.soloMonitorBoothId === b.id ? t('btnListening') : t('btnListen')}</button>
           </div>
+          <label class="vol-row">
+            <span>${escapeHtml(t('volLabel'))}</span>
+            <input id="vol-${b.id}" type="range" min="30" max="150" step="5" value="${p.volumePct}" data-action="volume" data-booth="${b.id}" />
+            <span id="vol-val-${b.id}" class="vol-val">${p.volumePct}%</span>
+          </label>
         </div>
 
         <div class="teleprompter">
@@ -1586,24 +1871,42 @@ function renderBooths() {
         </div>
 
         <div class="quick-actions">
-          <button class="quick-btn" data-action="quick" data-type="welcome" data-booth="${b.id}">${t('qWelcome')}</button>
+          <button class="quick-btn showcase-btn" data-action="quick" data-type="showcase" data-booth="${b.id}">${t('qShowcase')}</button>
           <button class="quick-btn" data-action="quick" data-type="price" data-booth="${b.id}">${t('qPrice')}</button>
           <button class="quick-btn" data-action="quick" data-type="spec" data-booth="${b.id}">${t('qSpec')}</button>
           <button class="quick-btn" data-action="quick" data-type="shipping" data-booth="${b.id}">${t('qShip')}</button>
-          <button class="quick-btn" data-action="quick" data-type="gift" data-booth="${b.id}">${t('qGift')}</button>
+          <button class="quick-btn" data-action="quick" data-type="welcome" data-booth="${b.id}">${t('qWelcome')}</button>
           <button class="quick-btn order-btn" data-action="quick" data-type="order" data-booth="${b.id}">${t('qOrder')}</button>
         </div>
 
         <details class="live-drawer">
           <summary>
-            <span>${escapeHtml(t('drawerTitle'))}</span>
+            <span>${escapeHtml(appState.mode === 'local' ? t('drawerTitle') : t('drawerTitleOnline'))}</span>
             <span id="live-dot-${b.id}" class="live-status-dot"></span>
           </summary>
           <div class="live-drawer-body">
-            <div class="live-input-row">
-              <input id="handle-input-${b.id}" class="live-input" type="text" value="${escapeHtml(b.handle || '')}" placeholder="${escapeHtml(t('placeholderHandle'))}" />
-              <button id="btn-live-conn-${b.id}" class="btn btn-sm btn-primary" data-action="live-connect" data-booth="${b.id}">${escapeHtml(t('btnConnect'))}</button>
+            <div class="pack-box">
+              <div class="pack-item">
+                <div class="pack-item-head">
+                  <span>${escapeHtml(t('packTitleLabel'))}</span>
+                  <button type="button" class="btn btn-sm btn-outline" data-action="copy-live-title" data-booth="${b.id}">${escapeHtml(t('btnCopyTitle'))}</button>
+                </div>
+                <div id="pack-title-${b.id}" class="pack-item-text">${escapeHtml(b.liveTitleFr || '')}</div>
+              </div>
+              <div class="pack-item">
+                <div class="pack-item-head">
+                  <span>${escapeHtml(t('packPinLabel'))}</span>
+                  <button type="button" class="btn btn-sm btn-outline" data-action="copy-pinned-comment" data-booth="${b.id}">${escapeHtml(t('btnCopyPin'))}</button>
+                </div>
+                <div id="pack-pin-${b.id}" class="pack-item-text">${escapeHtml(b.pinnedCommentFr || '')}</div>
+              </div>
             </div>
+            ${appState.mode === 'local' ? `
+              <div class="live-input-row">
+                <input id="handle-input-${b.id}" class="live-input" type="text" value="${escapeHtml(b.handle || '')}" placeholder="${escapeHtml(t('placeholderHandle'))}" />
+                <button id="btn-live-conn-${b.id}" class="btn btn-sm btn-primary" data-action="live-connect" data-booth="${b.id}">${escapeHtml(t('btnConnect'))}</button>
+              </div>
+            ` : ''}
             <div class="live-input-row">
               <input id="chat-input-${b.id}" class="live-input" type="text" placeholder="${escapeHtml(t('placeholderChat'))}" data-booth="${b.id}" />
               <button class="btn btn-sm btn-amber" data-action="send-chat" data-booth="${b.id}">${escapeHtml(t('btnSendChat'))}</button>
@@ -1622,6 +1925,63 @@ function renderBooths() {
     renderCustomerFeedDom(b.id);
   }
   updateTopKpis();
+}
+
+async function syncLatestManifest() {
+  const btn = document.getElementById('btn-sync-manifest');
+  if (btn) btn.disabled = true;
+  showToast(t('toastSyncing'));
+  try {
+    const res = await fetch(`./manifest.json?_=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const manifest = await res.json();
+    if (!Array.isArray(manifest.catalog) || manifest.catalog.length === 0) {
+      throw new Error('Empty catalog');
+    }
+
+    appState.buildId = manifest.buildId || String(Date.now());
+    appState.generatedAt = manifest.generatedAt || new Date().toISOString();
+    appState.personaPacks = manifest.personaPacks || appState.personaPacks;
+    appState.catalog = manifest.catalog;
+    appState.catalogMap = new Map(manifest.catalog.map((item) => [item.code, item]));
+    appState.cachedProductCodes.clear();
+
+    const boothById = new Map((manifest.booths || []).map((mb) => [mb.id, mb]));
+    for (const b of appState.booths) {
+      const freshBooth = boothById.get(b.id);
+      if (freshBooth) {
+        b.liveTitleFr = freshBooth.liveTitleFr || b.liveTitleFr;
+        b.pinnedCommentFr = freshBooth.pinnedCommentFr || b.pinnedCommentFr;
+        b.basketCodes = freshBooth.basketCodes || b.basketCodes;
+      }
+      const activeCode = (b.displayMode === 'dual' && b.activeSlot === 2)
+        ? (b.secondaryCode || b.primaryCode)
+        : (b.primaryCode || b.product?.code);
+      if (activeCode && appState.catalogMap.has(activeCode)) {
+        b.product = appState.catalogMap.get(activeCode);
+      }
+
+      // 原地刷新下拉框与包装卡片，绝不中断当前音频播放和声卡绑定
+      const sel1 = document.getElementById(`prod-select-${b.id}`);
+      const sel2 = document.getElementById(`prod-select2-${b.id}`);
+      if (sel1) sel1.innerHTML = buildProductOptionsHtml(b, b.primaryCode || b.product?.code);
+      if (sel2) sel2.innerHTML = buildProductOptionsHtml(b, b.secondaryCode || getDefaultSecondaryCode(b));
+      const titleEl = document.getElementById(`pack-title-${b.id}`);
+      const pinEl = document.getElementById(`pack-pin-${b.id}`);
+      if (titleEl) titleEl.textContent = b.liveTitleFr || '';
+      if (pinEl) pinEl.textContent = b.pinnedCommentFr || '';
+      updateBoothProductHeaderDom(b.id);
+      if (b.product) precacheProductAndPersona(b.product, b.id);
+    }
+
+    await pruneOldAudioCaches();
+    updateTopKpis();
+    showToast(t('toastSynced', formatManifestTimeShort(appState.generatedAt)));
+  } catch {
+    showToast(t('toastSyncFail'));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 function connectSseStream() {
@@ -1679,6 +2039,27 @@ function bindEvents() {
     for (const b of appState.booths) stopBooth(b.id);
     showToast(t('toastAllStop'));
   });
+  const syncBtn = document.getElementById('btn-sync-manifest');
+  if (syncBtn) syncBtn.addEventListener('click', syncLatestManifest);
+
+  const bgmSel = document.getElementById('bgm-style-select');
+  if (bgmSel) {
+    bgmSel.addEventListener('change', (e) => {
+      appState.bgmStyle = e.target.value || 'off';
+      localStorage.setItem('cohost_bgm_style', appState.bgmStyle);
+      applyGlobalBgmSettings();
+    });
+  }
+  const bgmVol = document.getElementById('bgm-volume-range');
+  if (bgmVol) {
+    bgmVol.addEventListener('input', (e) => {
+      appState.bgmVolumePct = Math.min(28, Math.max(4, Number(e.target.value || 12)));
+      localStorage.setItem('cohost_bgm_vol', String(appState.bgmVolumePct));
+      const valEl = document.getElementById('bgm-volume-val');
+      if (valEl) valEl.textContent = `${appState.bgmVolumePct}%`;
+      players.forEach((p) => updateBgmDucking(p, p.isSpeaking));
+    });
+  }
 
   document.getElementById('btn-wiring-guide').addEventListener('click', () => {
     renderGuideContent();
@@ -1720,6 +2101,40 @@ function bindEvents() {
       await handleSetDisplayMode(boothId, btn.dataset.mode);
     } else if (action === 'swap-dual-now') {
       await handleSwapDualNow(boothId);
+    } else if (action === 'copy-live-title') {
+      const b = appState.booths.find((x) => x.id === boothId);
+      if (b?.liveTitleFr) {
+        await navigator.clipboard.writeText(b.liveTitleFr).catch(() => {});
+        showToast(t('toastCopiedTitle'));
+      }
+    } else if (action === 'copy-pinned-comment') {
+      const b = appState.booths.find((x) => x.id === boothId);
+      if (b?.pinnedCommentFr) {
+        await navigator.clipboard.writeText(b.pinnedCommentFr).catch(() => {});
+        showToast(t('toastCopiedPin'));
+      }
+    }
+  });
+
+  grid.addEventListener('input', (e) => {
+    const action = e.target.dataset.action;
+    const boothId = Number(e.target.dataset.booth);
+    if (action === 'volume' && boothId) {
+      const pct = Math.min(150, Math.max(30, Number(e.target.value || 100)));
+      const p = ensurePlayer(boothId);
+      p.volumePct = pct;
+      p.baseVolume = 0.65 * (pct / 100);
+      localStorage.setItem(`cohost_vol_${boothId}`, String(pct));
+      const valEl = document.getElementById(`vol-val-${boothId}`);
+      if (valEl) valEl.textContent = `${pct}%`;
+      if (p.voiceGain && p.audioCtx) {
+        try {
+          p.voiceGain.gain.setTargetAtTime(p.baseVolume, p.audioCtx.currentTime, 0.05);
+        } catch {
+          p.voiceGain.gain.value = p.baseVolume;
+        }
+      }
+      updateBgmDucking(p, p.isSpeaking);
     }
   });
 
@@ -1791,6 +2206,8 @@ async function bootstrap() {
       const manifest = await mRes.json();
       if (Array.isArray(manifest.booths) && manifest.booths.length > 0) {
         appState.mode = 'static';
+        appState.buildId = manifest.buildId || '';
+        appState.generatedAt = manifest.generatedAt || '';
         appState.booths = manifest.booths;
         appState.personaPacks = manifest.personaPacks || {};
         appState.catalog = manifest.catalog || [];
@@ -1819,11 +2236,11 @@ async function bootstrap() {
     }
   } catch {}
 
-  const sameOriginOk = location.protocol.startsWith('http') && !location.hostname.endsWith('github.io')
-    ? await tryConnectBackend('')
-    : false;
-  if (!sameOriginOk) {
-    await tryConnectBackend('http://127.0.0.1:3880');
+  // P0-1 纯线上隔离：仅当页面明确运行于 localhost / 127.0.0.1 时才连接同源本地后端；
+  // 线上站（GitHub Pages / HTTPS）严禁探测 127.0.0.1:3880，彻底杜绝新旧双轨劫持！
+  const isLocalHost = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (isLocalHost) {
+    await tryConnectBackend('');
   }
 
   if (!staticLoaded && appState.booths.length === 0) {
@@ -1837,6 +2254,10 @@ async function bootstrap() {
   bindEvents();
   connectSseStream();
   startGlobalWatchdog();
+  pruneOldAudioCaches().catch(() => {});
+  for (const b of appState.booths) {
+    if (b.product) precacheProductAndPersona(b.product, b.id);
+  }
 }
 
 bootstrap().catch((err) => showToast(`加载失败：${err.message}`));
