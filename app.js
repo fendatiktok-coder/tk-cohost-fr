@@ -237,7 +237,12 @@ const appState = {
   wakeLock: null,
   sse: null,
   watchdogRecoveries: 0,
-  cachedProductCodes: new Set()
+  cachedProductCodes: new Set(),
+  cloudRelayUrl: 'https://publish.okavol.com/api/public/live-relay/poll',
+  cloudChannel: 'fr_studio_6',
+  cloudLastSeq: 0,
+  cloudInitialized: false,
+  cloudConfig: { showcaseEveryN: 6, autoWelcomeEnabled: true, autoWelcomeEveryN: 12 }
 };
 
 const players = new Map();
@@ -865,17 +870,28 @@ function pickNextStaticSegment(booth, p) {
 
   let chosen = null;
 
-  // 每 12 句穿插一条真人时段问候或轻松过渡；每 6 句（非 12 句时）穿插一条「全橱窗 40+ 低价日用品探索」零违规导流话术
-  if (persona && p.spokenCount > 0 && p.spokenCount % 12 === 0) {
+  // 按总部云端设定的自动周期营销节奏穿插：全橱窗 40+ 低价导流 + 自动周期迎新/时段问候（法国端无需手动设置）
+  const scEvery = Number(appState.cloudConfig?.showcaseEveryN ?? 6);
+  const awOn = appState.cloudConfig?.autoWelcomeEnabled !== false;
+  const awEvery = Number(appState.cloudConfig?.autoWelcomeEveryN ?? 12);
+
+  if (persona && p.spokenCount > 0 && awOn && awEvery > 0 && p.spokenCount % awEvery === 0) {
     const slot = getParisSlot();
-    const pool = Math.random() < 0.55 ? (persona.tod?.[slot] || persona.fillers) : persona.fillers;
+    const welcomeClip = persona.situations?.welcome;
+    const todPool = persona.tod?.[slot] || persona.fillers || [];
+    const pool = welcomeClip ? [welcomeClip, ...todPool] : todPool;
     if (Array.isArray(pool) && pool.length > 0) {
       const lastId = p.recentIds[p.recentIds.length - 1];
       const cands = pool.filter((x) => x.id !== lastId);
       chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
     }
-  } else if (persona && p.spokenCount > 0 && p.spokenCount % 6 === 0 && Array.isArray(persona.showcaseBrowse) && persona.showcaseBrowse.length > 0) {
+  } else if (persona && p.spokenCount > 0 && scEvery > 0 && p.spokenCount % scEvery === 0 && Array.isArray(persona.showcaseBrowse) && persona.showcaseBrowse.length > 0) {
     const pool = persona.showcaseBrowse;
+    const lastId = p.recentIds[p.recentIds.length - 1];
+    const cands = pool.filter((x) => x.id !== lastId);
+    chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
+  } else if (persona && p.spokenCount > 0 && p.spokenCount % 14 === 0 && Array.isArray(persona.fillers) && persona.fillers.length > 0) {
+    const pool = persona.fillers;
     const lastId = p.recentIds[p.recentIds.length - 1];
     const cands = pool.filter((x) => x.id !== lastId);
     chosen = (cands.length > 0 ? cands : pool)[Math.floor(Math.random() * (cands.length > 0 ? cands.length : pool.length))];
@@ -2216,6 +2232,59 @@ async function tryConnectBackend(baseUrl) {
   }
 }
 
+function startCloudRelaySync() {
+  if (appState.mode !== 'static' || !appState.cloudRelayUrl) return;
+  const pollOnce = async () => {
+    const anyPlaying = Array.from(players.values()).some((p) => p.playing);
+    if (appState.cloudInitialized && !anyPlaying) return;
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
+    try {
+      const u = `${appState.cloudRelayUrl}?channel=${encodeURIComponent(appState.cloudChannel)}&since=${appState.cloudLastSeq}`;
+      const res = await fetch(u, { cache: 'no-store', signal: ctrl.signal });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.ok) return;
+      if (data.config && typeof data.config === 'object') {
+        appState.cloudConfig = {
+          showcaseEveryN: Number(data.config.showcaseEveryN ?? 6),
+          autoWelcomeEnabled: data.config.autoWelcomeEnabled !== false,
+          autoWelcomeEveryN: Number(data.config.autoWelcomeEveryN ?? 12)
+        };
+      }
+      if (!appState.cloudInitialized) {
+        appState.cloudInitialized = true;
+        appState.cloudLastSeq = Number(data.latestSeq || 0);
+        return;
+      }
+      if (Array.isArray(data.commands) && data.commands.length > 0) {
+        for (const cmd of data.commands) {
+          const seq = Number(cmd.seq || 0);
+          if (seq > appState.cloudLastSeq) appState.cloudLastSeq = seq;
+          const bId = Number(cmd.boothId);
+          const action = String(cmd.action || '');
+          if (!action) continue;
+          if (bId === 0) {
+            for (const b of appState.booths) {
+              const p = players.get(b.id);
+              if (p && p.playing) triggerQuickInterject(b.id, action).catch(() => {});
+            }
+          } else if (bId >= 1 && bId <= 6) {
+            const p = players.get(bId);
+            if (p && p.playing) triggerQuickInterject(bId, action).catch(() => {});
+          }
+        }
+      }
+    } catch {
+      // 静默忽略云端临时波动，法国端继续 100% 离线缓存稳播
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+  pollOnce();
+  setInterval(pollOnce, 8000);
+}
+
 async function bootstrap() {
   appState.secondsByBooth = { ...(appState.ledger32d[appState.todayParis] || {}) };
 
@@ -2274,6 +2343,7 @@ async function bootstrap() {
   bindEvents();
   connectSseStream();
   startGlobalWatchdog();
+  startCloudRelaySync();
   pruneOldAudioCaches().catch(() => {});
   for (const b of appState.booths) {
     if (b.product) precacheProductAndPersona(b.product, b.id);
