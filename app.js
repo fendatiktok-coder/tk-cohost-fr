@@ -238,11 +238,10 @@ const appState = {
   sse: null,
   watchdogRecoveries: 0,
   cachedProductCodes: new Set(),
-  cloudRelayUrl: 'https://publish.okavol.com/api/public/live-relay/poll',
-  cloudChannel: 'fr_studio_6',
-  cloudLastSeq: 0,
-  cloudInitialized: false,
-  cloudConfig: { showcaseEveryN: 6, autoWelcomeEnabled: true, autoWelcomeEveryN: 12 }
+  localCadence: {
+    showcaseEveryN: Number(localStorage.getItem('cohost_showcase_n') ?? 6),
+    autoWelcomeEveryN: Number(localStorage.getItem('cohost_welcome_n') ?? 12)
+  }
 };
 
 const players = new Map();
@@ -870,12 +869,11 @@ function pickNextStaticSegment(booth, p) {
 
   let chosen = null;
 
-  // 按总部云端设定的自动周期营销节奏穿插：全橱窗 40+ 低价导流 + 自动周期迎新/时段问候（法国端无需手动设置）
-  const scEvery = Number(appState.cloudConfig?.showcaseEveryN ?? 6);
-  const awOn = appState.cloudConfig?.autoWelcomeEnabled !== false;
-  const awEvery = Number(appState.cloudConfig?.autoWelcomeEveryN ?? 12);
+  // 本地独立节奏穿插：每 6 句全橱窗 40+ 低价导流 + 每 12 句自然时段问候（完全在当前网页独立执行，不受外部遥控干扰）
+  const scEvery = Number(appState.localCadence?.showcaseEveryN ?? 6);
+  const awEvery = Number(appState.localCadence?.autoWelcomeEveryN ?? 12);
 
-  if (persona && p.spokenCount > 0 && awOn && awEvery > 0 && p.spokenCount % awEvery === 0) {
+  if (persona && p.spokenCount > 0 && awEvery > 0 && p.spokenCount % awEvery === 0) {
     const slot = getParisSlot();
     const welcomeClip = persona.situations?.welcome;
     const todPool = persona.tod?.[slot] || persona.fillers || [];
@@ -2232,58 +2230,7 @@ async function tryConnectBackend(baseUrl) {
   }
 }
 
-function startCloudRelaySync() {
-  if (appState.mode !== 'static' || !appState.cloudRelayUrl) return;
-  const pollOnce = async () => {
-    const anyPlaying = Array.from(players.values()).some((p) => p.playing);
-    if (appState.cloudInitialized && !anyPlaying) return;
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 5000);
-    try {
-      const u = `${appState.cloudRelayUrl}?channel=${encodeURIComponent(appState.cloudChannel)}&since=${appState.cloudLastSeq}`;
-      const res = await fetch(u, { cache: 'no-store', signal: ctrl.signal });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (!data || !data.ok) return;
-      if (data.config && typeof data.config === 'object') {
-        appState.cloudConfig = {
-          showcaseEveryN: Number(data.config.showcaseEveryN ?? 6),
-          autoWelcomeEnabled: data.config.autoWelcomeEnabled !== false,
-          autoWelcomeEveryN: Number(data.config.autoWelcomeEveryN ?? 12)
-        };
-      }
-      if (!appState.cloudInitialized) {
-        appState.cloudInitialized = true;
-        appState.cloudLastSeq = Number(data.latestSeq || 0);
-        return;
-      }
-      if (Array.isArray(data.commands) && data.commands.length > 0) {
-        for (const cmd of data.commands) {
-          const seq = Number(cmd.seq || 0);
-          if (seq > appState.cloudLastSeq) appState.cloudLastSeq = seq;
-          const bId = Number(cmd.boothId);
-          const action = String(cmd.action || '');
-          if (!action) continue;
-          if (bId === 0) {
-            for (const b of appState.booths) {
-              const p = players.get(b.id);
-              if (p && p.playing) triggerQuickInterject(b.id, action).catch(() => {});
-            }
-          } else if (bId >= 1 && bId <= 6) {
-            const p = players.get(bId);
-            if (p && p.playing) triggerQuickInterject(bId, action).catch(() => {});
-          }
-        }
-      }
-    } catch {
-      // 静默忽略云端临时波动，法国端继续 100% 离线缓存稳播
-    } finally {
-      clearTimeout(timer);
-    }
-  };
-  pollOnce();
-  setInterval(pollOnce, 8000);
-}
+// 纯线上独立模式：已移除外部云端遥控轮询，避免多机位同时被远程触发导致现场错乱
 
 async function bootstrap() {
   appState.secondsByBooth = { ...(appState.ledger32d[appState.todayParis] || {}) };
@@ -2343,7 +2290,6 @@ async function bootstrap() {
   bindEvents();
   connectSseStream();
   startGlobalWatchdog();
-  startCloudRelaySync();
   pruneOldAudioCaches().catch(() => {});
   for (const b of appState.booths) {
     if (b.product) precacheProductAndPersona(b.product, b.id);
