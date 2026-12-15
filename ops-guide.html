@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>OKAVOL 法国 1–6 号直播间整改执行清单 & 资料一键复制面板</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --ok: #059669;
+    --ok-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    padding: 20px 14px 60px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+
+  /* 顶栏与全局执行进度 */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 21px; font-weight: 800; }
+  .hero .sub { margin: 0; color: var(--muted); font-size: 13px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all .15s;
+  }
+  .btn:hover { background: #f1f5f9; }
+  .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .btn-ok:hover { background: #047857; }
+
+  .progress-wrap {
+    margin-top: 14px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .progress-bar-track {
+    flex: 1;
+    min-width: 180px;
+    height: 10px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2563eb, #10b981);
+    transition: width .25s ease;
+  }
+  .progress-text { font-size: 13px; font-weight: 800; color: var(--primary); white-space: nowrap; }
+
+  /* 快速跳转锚点条 */
+  .nav-pills {
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+  .nav-pill:hover { background: var(--primary); color: #fff; }
+
+  .section-title {
+    font-size: 16.5px;
+    font-weight: 800;
+    margin: 24px 0 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .badge-red { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+  .badge-amber { background: var(--warn-soft); color: #92400e; border: 1px solid #fde68a; }
+  .badge-green { background: var(--ok-soft); color: #065f46; border: 1px solid #a7f3d0; }
+  .badge-blue { background: var(--primary-soft); color: #1e40af; border: 1px solid #bfdbfe; }
+
+  /* 第 1 步：纯线上切换横幅 */
+  .online-box {
+    background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+    border: 2px solid #93c5fd;
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .online-step {
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 11px;
+    padding: 12px 14px;
+  }
+  .online-step h3 { margin: 0 0 6px; font-size: 14px; color: #1e3a8a; }
+  .online-step p { margin: 0; font-size: 12.5px; color: #334155; }
+  .url-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 8px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 6px 9px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11.8px;
+    word-break: break-all;
+  }
+
+  /* 第 2 步：可视化 SVG 对比图 */
+  .visual-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 14px;
+  }
+  .vis-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .vis-card h3 { margin: 0; font-size: 14.5px; font-weight: 800; }
+  .vis-svg {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: block;
+  }
+  .vis-tip { margin: 0; font-size: 12.5px; color: #334155; }
+
+  /* 勾选清单 */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .chk-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: #f8fafc;
+    cursor: pointer;
+    font-size: 12.5px;
+    transition: all .15s;
+  }
+  .chk-item:hover { border-color: #93c5fd; }
+  .chk-item input[type="checkbox"] {
+    margin-top: 3px;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--ok);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .chk-item.done {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+  }
+  .chk-item.done .chk-text { text-decoration: line-through; opacity: .82; }
+
+  /* 1-6 号逐台一体化执行卡 */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .card.all-checked {
+    border-color: #10b981;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+  }
+  .top { display: flex; gap: 12px; align-items: center; }
+  .avatar-box { position: relative; flex-shrink: 0; }
+  .avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #e2e8f0;
+    display: block;
+    background: #e2e8f0;
+  }
+  .num-pill {
+    position: absolute;
+    bottom: -4px;
+    right: -4px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+  }
+  .meta { min-width: 0; flex: 1; }
+  .meta h3 { margin: 0; font-size: 15px; }
+  .meta .pos { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .meta .handle {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    background: #f1f5f9;
+    padding: 2px 7px;
+    border-radius: 6px;
+    color: #334155;
+  }
+  .issue-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .issue-tag {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .it-red { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  .it-amber { background: #fffbeb; color: #92400e; border: 1px solid #fde68a; }
+  .it-blue { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+  .sub-head {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e3a8a;
+    margin: 2px 0 -4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .field {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 10px;
+  }
+  .field-highlight {
+    background: #fefce8;
+    border-color: #fde047;
+  }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 11.5px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .field-val {
+    font-size: 12.8px;
+    color: var(--ink);
+    word-break: break-word;
+    white-space: pre-line;
+  }
+  .copy-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all .15s;
+  }
+  .copy-btn:hover { background: #0f172a; color: #fff; border-color: #0f172a; }
+  .copy-btn.done { background: var(--ok); color: #fff; border-color: var(--ok); }
+
+  details.profile-fold {
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  details.profile-fold summary {
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    background: #f8fafc;
+    user-select: none;
+  }
+  .profile-fold-body {
+    padding: 9px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .global-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+  }
+  .titles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 9px;
+  }
+  .title-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-fr { font-size: 13px; font-weight: 600; }
+  .title-zh { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .file-tip { font-size: 11.5px; color: var(--muted); }
+  .alert {
+    margin-top: 12px;
+    background: var(--warn-soft);
+    border: 1px solid #fde68a;
+    color: #92400e;
+    padding: 10px 13px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+
+  @media print {
+    @page { size: A4 portrait; margin: 10mm; }
+    body { background: #fff; padding: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .nav-pills, .hero-actions, .copy-btn { display: none !important; }
+    details.profile-fold { border-style: solid; }
+    .card, .vis-card, .online-box, .title-item { box-shadow: none; break-inside: avoid; page-break-inside: avoid; }
+    .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .visual-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .titles-grid { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1>🇫🇷 OKAVOL 法国 1–6 号直播间整改执行清单 &amp; 一键复制面板</h1>
+        <p class="sub">按现场桌子<strong>从右往左</strong>编排（1–3 浅木桌 · 4–6 圣诞树深木桌）｜每完成一项直接打勾，自动保存进度</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://fendatiktok-coder.github.io/tk-cohost-fr/" target="_blank" rel="noopener">🌐 打开纯线上助播台 ↗</a>
+        <button class="btn" onclick="window.print()">🖨️ 打印 / 存为 PDF</button>
+        <button class="btn" id="btn-reset-checks">↺ 重置勾选</button>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <span class="progress-text" id="progress-label">执行进度：0 / 0 (0%)</span>
+      <div class="progress-bar-track"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      <span style="font-size:12px;color:#64748b;">全部勾完即达标开播</span>
+    </div>
+
+    <div class="alert">
+      <strong>⚠️ 核心原则：</strong>
+      ① 明天起<strong>100% 改用纯线上网址</strong>，彻底关掉旧本地 <code>.bat</code>；
+      ② 桌面<strong>不摆纸质立牌</strong>，画面促销引导用手机自带【贴纸 → 文字】上屏；
+      ③ 修改账号头像/昵称/简介必须<strong>下播后</strong>改，<strong>绝对不要改 @handle（用户名）</strong>。
+    </div>
+  </header>
+
+  <nav class="nav-pills">
+    <a class="nav-pill" href="#sec-online">① 电脑改纯线上</a>
+    <a class="nav-pill" href="#sec-visual">② 小超市布景图解</a>
+    <a class="nav-pill" href="#sec-booths">③ 1–6 号逐台整改 + 贴纸/标题/资料复制</a>
+    <a class="nav-pill" href="#sec-global">④ 开播前 30 秒终检</a>
+    <a class="nav-pill" href="#sec-titles">⑤ 18 条万能标题库</a>
+  </nav>
+
+  <!-- ==================== 模块一：纯线上切换 ==================== -->
+  <div class="section-title" id="sec-online">一、电脑端切换纯线上（30 秒搞定） <span class="badge badge-blue">总部已接管云端营销 · 法国零复杂操作</span></div>
+  <section class="online-box">
+    <div class="online-step">
+      <h3>1. 停用本地包，只开这个网址</h3>
+      <p>关掉旧的黑色 <code>.bat</code> 窗口不再使用，Chrome / Edge 固定打开下方纯线上助播台：</p>
+      <div class="url-chip">
+        <span>https://fendatiktok-coder.github.io/tk-cohost-fr/</span>
+        <button class="copy-btn" data-copy="https://fendatiktok-coder.github.io/tk-cohost-fr/">复制网址</button>
+      </div>
+    </div>
+    <div class="online-step">
+      <h3>2. 不停播热更新 &amp; 总部云端联动</h3>
+      <p>以后总部改完话术或调整「全橱窗导流 / 进人自动迎新」周期，网页 <strong>8 秒内自动同步</strong>；需要立刻刷新话术时点顶部 <code>🔄 同步最新话术</code> 即可，<strong>不会停播、不会掉声卡</strong>。</p>
+    </div>
+    <div class="online-step">
+      <h3>3. 音量与轻音乐（BGM）设置</h3>
+      <p>新版已去除人工底噪并加了单机音量条（<strong>5 号调 115%、6 号调 125%–135%</strong>）。顶部「🎵 轻音乐」<strong>先保持已关</strong>，等 2/3 号底噪修好后拿 1 台手机试听 30 秒再决定开不开。</p>
+    </div>
+  </section>
+
+  <!-- ==================== 模块二：可视化 SVG 对比图 ==================== -->
+  <div class="section-title" id="sec-visual">二、现场布景怎么改？看懂这 3 张图就行 <span class="badge badge-green">打造“法式折扣小超市”心智</span></div>
+  <section class="visual-grid">
+    <!-- 图 1：孤品乱转 vs 小超市多品堆头 -->
+    <article class="vis-card">
+      <h3>① 停用乱转转盘 → 多件堆头 + 后方 2 层小货架</h3>
+      <svg class="vis-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- 左半：错误示范 -->
+        <rect x="10" y="10" width="192" height="200" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="106" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">❌ 现在：空墙 + 1个孤品转出背面</text>
+        <rect x="24" y="40" width="164" height="108" fill="#e5e7eb" rx="4"/>
+        <text x="106" y="75" text-anchor="middle" font-size="11" fill="#64748b">上半屏 60% 灰白空墙</text>
+        <rect x="24" y="148" width="164" height="48" fill="#d6c5b3" rx="3"/>
+        <ellipse cx="106" cy="166" rx="42" ry="9" fill="#ffffff" stroke="#cbd5e1"/>
+        <rect x="92" y="108" width="28" height="56" rx="4" fill="#ef4444"/>
+        <rect x="96" y="118" width="20" height="34" fill="#fff"/>
+        <text x="106" y="138" text-anchor="middle" font-size="8" fill="#334155">条码/背面</text>
+
+        <!-- 右半：正确示范 -->
+        <rect x="218" y="10" width="192" height="200" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="314" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">✅ 改后：正面堆头 + 小超市货架</text>
+        <!-- 屏幕顶部文字贴纸 -->
+        <rect x="232" y="38" width="164" height="20" rx="4" fill="#facc15"/>
+        <text x="314" y="51" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1e293b">👇 PANIER : +40 PETITS PRIX</text>
+        <!-- 后方2层小货架 -->
+        <rect x="234" y="64" width="160" height="82" fill="#f8fafc" stroke="#cbd5e1" rx="3"/>
+        <line x1="234" y1="104" x2="394" y2="104" stroke="#94a3b8" stroke-width="2"/>
+        <!-- 上层小品 -->
+        <rect x="242" y="72" width="20" height="30" rx="3" fill="#818cf8"/>
+        <rect x="267" y="76" width="22" height="26" rx="3" fill="#f472b6"/>
+        <rect x="294" y="70" width="20" height="32" rx="3" fill="#fb923c"/>
+        <rect x="319" y="74" width="22" height="28" rx="3" fill="#34d399"/>
+        <rect x="346" y="72" width="18" height="30" rx="3" fill="#60a5fa"/>
+        <rect x="369" y="75" width="18" height="27" rx="3" fill="#fbbf24"/>
+        <!-- 下层小品 -->
+        <rect x="244" y="110" width="26" height="34" rx="3" fill="#f87171"/>
+        <rect x="275" y="112" width="24" height="32" rx="3" fill="#a78bfa"/>
+        <rect x="304" y="110" width="26" height="34" rx="3" fill="#38bdf8"/>
+        <rect x="335" y="114" width="24" height="30" rx="3" fill="#4ade80"/>
+        <rect x="364" y="110" width="24" height="34" rx="3" fill="#fb923c"/>
+        <!-- 桌面主品4-6件正面堆头 -->
+        <rect x="232" y="148" width="164" height="48" fill="#e2d4c4" rx="3"/>
+        <rect x="256" y="128" width="26" height="52" rx="4" fill="#dc2626" stroke="#fff"/>
+        <rect x="284" y="124" width="30" height="56" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+        <rect x="316" y="124" width="30" height="56" rx="4" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
+        <rect x="348" y="128" width="26" height="52" rx="4" fill="#dc2626" stroke="#fff"/>
+        <text x="314" y="156" text-anchor="middle" font-size="9" font-weight="800" fill="#fff">品牌正面朝镜</text>
+      </svg>
+      <p class="vis-tip"><strong>关键动作：</strong>关掉转盘乱转，锁死正面朝镜头；主品摆 <strong>4–8 件成排堆头</strong>；后方贴墙加 2 层桌面架摆满 10–15 款低价好物，彻底消灭空墙。</p>
+    </article>
+
+    <!-- 图 2：牙膏横躺 vs 竖立排面 + 推近补光 -->
+    <article class="vis-card">
+      <h3>② 扁平盒（牙膏等）严禁横躺 → 竖立成排 + 推近机位</h3>
+      <svg class="vis-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="192" height="200" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+        <text x="106" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#b91c1c">❌ 现在：单支横躺 + 大黑盘</text>
+        <rect x="24" y="40" width="164" height="108" fill="#e5e7eb" rx="4"/>
+        <rect x="24" y="148" width="164" height="48" fill="#d6c5b3" rx="3"/>
+        <ellipse cx="106" cy="172" rx="64" ry="13" fill="#1e293b"/>
+        <rect x="74" y="160" width="64" height="14" rx="2" fill="#fff" stroke="#94a3b8"/>
+        <text x="106" y="170" text-anchor="middle" font-size="7.5" fill="#1e3a8a">看不清小字</text>
+        <text x="106" y="95" text-anchor="middle" font-size="11" fill="#64748b">占比太小 · 毫无食欲</text>
+
+        <rect x="218" y="10" width="192" height="200" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+        <text x="314" y="30" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">✅ 改后：5–8 支竖立排面 + 冷白光</text>
+        <rect x="232" y="40" width="164" height="156" fill="#f8fafc" rx="4"/>
+        <!-- 5500K柔光示意 -->
+        <circle cx="252" cy="58" r="10" fill="#fef08a" stroke="#eab308"/>
+        <text x="292" y="61" font-size="9" font-weight="700" fill="#0369a1">5500K 中性冷白柔光</text>
+        <!-- 竖立牙膏排面 -->
+        <rect x="248" y="80" width="22" height="84" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="274" y="80" width="22" height="84" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="300" y="80" width="22" height="84" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="326" y="80" width="22" height="84" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+        <rect x="352" y="80" width="22" height="84" rx="3" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="311" y="126" text-anchor="middle" font-size="10" font-weight="800" fill="#1d4ed8">SENSODYNE</text>
+        <!-- 前方横放1支拆盒裸管 -->
+        <rect x="274" y="170" width="76" height="14" rx="7" fill="#e0f2fe" stroke="#0284c7"/>
+        <text x="312" y="180" text-anchor="middle" font-size="8" font-weight="700" fill="#0369a1">前放 1 支拆盒裸管</text>
+      </svg>
+      <p class="vis-tip"><strong>关键动作：</strong>1 号、5 号牙膏立刻改<strong>竖立 5–8 支成排</strong>；手机支架前移让商品占画面中下 50%；斜前方 45° 补 5500K 中性冷白柔光提亮白色包装。</p>
+    </article>
+
+    <!-- 图 3：防模糊网络分流 + 防底噪硬件接线 -->
+    <article class="vis-card">
+      <h3>③ 防模糊（分网） + 防电流底噪（隔离器）</h3>
+      <svg class="vis-svg" viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="10" width="400" height="92" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+        <text x="24" y="30" font-size="12" font-weight="800" fill="#1e40af">📶 网络分流（彻底解决 500–600kbps 画质发糊）</text>
+        <rect x="24" y="42" width="176" height="48" rx="8" fill="#fff" stroke="#bfdbfe"/>
+        <text x="112" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">组 A：路由器 5GHz Wi-Fi</text>
+        <text x="112" y="79" text-anchor="middle" font-size="11" fill="#2563eb">📱 3号 + 4号 + 6号（3台）</text>
+        <rect x="220" y="42" width="176" height="48" rx="8" fill="#fff" stroke="#a7f3d0"/>
+        <text x="308" y="61" text-anchor="middle" font-size="11" font-weight="800" fill="#0f172a">组 B：手机 5G 热点 / 副路由</text>
+        <text x="308" y="79" text-anchor="middle" font-size="11" fill="#059669">📱 1号 + 2号 + 5号（优先分流）</text>
+
+        <rect x="10" y="114" width="400" height="96" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+        <text x="24" y="134" font-size="12" font-weight="800" fill="#92400e">🔇 2 号 / 3 号电流底噪硬件根治链路</text>
+        <rect x="22" y="150" width="72" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="58" y="174" text-anchor="middle" font-size="10.5" font-weight="700">USB声卡</text>
+        <text x="104" y="174" font-size="14" font-weight="800" fill="#d97706">→</text>
+        <rect x="120" y="146" width="124" height="48" rx="7" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5"/>
+        <text x="182" y="167" text-anchor="middle" font-size="10.5" font-weight="800" fill="#854d0e">3.5mm 共地隔离器</text>
+        <text x="182" y="183" text-anchor="middle" font-size="9.5" fill="#92400e">（Amazon 约 6-8€/个）</text>
+        <text x="254" y="174" font-size="14" font-weight="800" fill="#d97706">→</text>
+        <rect x="270" y="150" width="126" height="40" rx="7" fill="#fff" stroke="#cbd5e1"/>
+        <text x="333" y="168" text-anchor="middle" font-size="10" font-weight="700">品牌正品 Type-C 音频线</text>
+        <text x="333" y="182" text-anchor="middle" font-size="9" fill="#b91c1c">（停用劣质充电二合一）</text>
+      </svg>
+      <p class="vis-tip"><strong>关键动作：</strong>先拔掉底噪机位的二合一充电线听底噪是否骤降；电脑端 USB 声卡系统音量设 <strong>75%–85%</strong>；6 台分两组网，全部推到 <code>1200+ kbps</code>。</p>
+    </article>
+  </section>
+
+  <!-- ==================== 模块三：1-6 号逐台整改与一键复制卡 ==================== -->
+  <div class="section-title" id="sec-booths">三、1–6 号逐台整改清单 &amp; 画面贴纸 / 标题 / 账号资料一键复制 <span class="badge badge-red">按法国现场桌子从右往左</span></div>
+  <div class="grid" id="accounts-grid"></div>
+
+  <!-- ==================== 模块四：开播前 30 秒全局终检 ==================== -->
+  <div class="section-title" id="sec-global">四、每日开播前 30 秒全局终检（打勾确认） <span class="badge badge-amber">防 12 小时中途掉线/卡死</span></div>
+  <section class="global-grid" id="global-checks"></section>
+
+  <!-- ==================== 模块五：18 条万能标题库 ==================== -->
+  <div class="section-title" id="sec-titles">五、全品类万能法语直播标题轮换库（18 条） <span class="badge badge-green">100% 欧盟合规 · 任意品通用</span></div>
+  <div class="titles-grid" id="titles-grid"></div>
+</div>
+
+<script>
+const STORAGE_KEY = 'okavol_fr_ops_checklist_v2';
+
+const ACCOUNTS = [
+  {
+    num: 1,
+    pos: '浅木桌 · 最右（1号）',
+    handle: '@xy0ars0',
+    oldNick: 'La France en Détail',
+    avatar: './avatars/01.jpg',
+    avatarName: '01_1号机_xy0ars0_头像.jpg',
+    issues: [
+      ['it-red', '🟠 码率低模糊 (615kbps)'],
+      ['it-amber', '🟡 牙膏横躺太小'],
+      ['it-blue', '空标题']
+    ],
+    tasks: [
+      '撤掉大黑转盘，把 Sensodyne 亮白牙膏改为 5–8 支正面竖立排面（前放 1 支裸管）',
+      '后方加 2 层桌面小货架摆满 10+ 款洗护/口腔低价货，手机前移裁掉上方空墙',
+      '斜前方补 5500K 中性冷白柔光提亮白色包装，并将本机切至 5G 热点分流提码率',
+      '开播粘贴下方「标题 + 手机屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 PANIER EN BAS : +40 ESSENTIELS À PETITS PRIX\nSalle de bain · Snacks · Parfums · Utiles',
+    pinned: '👇 Ouvrez le petit panier en bas à gauche : toute notre sélection salle de bain, snacks, parfums et accessoires à petits prix !',
+    nick: 'Camille · Bons Plans FR',
+    bio: 'Sélection du quotidien en direct 🇫🇷✨ Découvertes, indispensables & idées sympas tous les jours.',
+    title: 'Soins Salle de Bain & Hygiène 🫧 +40 essentiels dans le panier'
+  },
+  {
+    num: 2,
+    pos: '浅木桌 · 中间（2号）',
+    handle: '@vqs1fl2',
+    oldNick: 'Les Expressions en Images',
+    avatar: './avatars/02.jpg',
+    avatarName: '02_2号机_vqs1fl2_头像.jpg',
+    issues: [
+      ['it-red', '🔴 电流底噪最重 (-47.9dB)'],
+      ['it-red', '🟠 码率波动 (505kbps)'],
+      ['it-amber', '🟡 背面朝镜 + 与4号撞款']
+    ],
+    tasks: [
+      '排查底部充电音频二合一转接头（拔下充电线测试），加装 3.5mm 共地隔离器，并切至 5G 热点',
+      '关停乱转转盘，把 Nutella 圣诞圆筒转正到品牌正面并贴平顶盖封口条',
+      '桌面加摆 4–6 筒同款 + Milka/Kinder 形成零食堆头，后方补 2 层零食小货架',
+      '开播粘贴下方「标题 + 手机屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 PANIER EN BAS : +40 ESSENTIELS À PETITS PRIX\nSnacks · Soins · Parfums · Maison',
+    pinned: '👇 Ouvrez le petit panier en bas à gauche : +40 essentiels du quotidien (snacks, soins, parfums, maison) à prix tout doux !',
+    nick: 'Léa · Sélection du Jour',
+    bio: 'Vos favoris de tous les jours présentés en live 🤍 Qualité, pratique & petits plaisirs à découvrir.',
+    title: 'Gourmandises & Snacks du Jour 🍫 +40 essentiels dans le panier'
+  },
+  {
+    num: 3,
+    pos: '浅木桌 · 最左（3号）',
+    handle: '@gtq33n8',
+    oldNick: 'L’Europe à l’Œil',
+    avatar: './avatars/03.jpg',
+    avatarName: '03_3号机_gtq33n8_头像.jpg',
+    issues: [
+      ['it-red', '🔴 电流底噪偏重 (-51.1dB)'],
+      ['it-amber', '🟡 盒子悬空偏右 + 反光玻璃碗'],
+      ['it-blue', '空标题']
+    ],
+    tasks: [
+      '排查转接头与声卡线路，串联 3.5mm 共地噪声隔离器消除嘶嘶电流底噪',
+      '撤掉过小转盘（盒子不再悬空）和左侧反光透明碎花玻璃碗；改摆 2–3 盒居中堆叠',
+      '后方补 2 层桌面小货架填满空墙；如需展示实物，改用纯色浅盘放 2 根拆袋威化棒',
+      '开播粘贴下方「标题 + 手机屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 OUVREZ LE PANIER EN BAS À GAUCHE\n+40 pépites du quotidien à prix tout doux',
+    pinned: '👇 Pensez à parcourir le panier en bas à gauche : +40 articles variés (parfums, soins, gourmandises, maison) à tarifs tout doux !',
+    nick: 'Atelier Trouvailles · Paris',
+    bio: 'Le rendez-vous live des bonnes trouvailles 🛍️ Essentiels du quotidien, nouveautés & sélections variées.',
+    title: 'Parfums & Senteurs Maison ✨ +40 pépites dans le panier'
+  },
+  {
+    num: 4,
+    pos: '圣诞树深木桌 · 最右（4号）',
+    handle: '@nfr4n4',
+    oldNick: 'Le Français Sans Frontière',
+    avatar: './avatars/04.jpg',
+    avatarName: '04_4号机_nfr4n4_头像.jpg',
+    issues: [
+      ['it-amber', '🟡 完全背面/条码朝镜'],
+      ['it-amber', '🟡 与2号机完全撞款'],
+      ['it-blue', '音画健康 · 仅缺布景与标题']
+    ],
+    tasks: [
+      '与 2 号机错开撞款！将本机换回美发造型/彩妆/护肤（或不同款零食），锁死正面朝镜头',
+      '利用右侧大块空白墙补放 2–3 层桌面小货架，摆满 8–12 件日化美妆，与左侧圣诞树平衡',
+      '镜头正前方偏右补一盏 5500K 柔光灯提亮深木桌面和商品正面',
+      '开播粘贴下方「标题 + 手机屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 CET ARTICLE N’EST PAS POUR VOUS ?\n+40 autres trouvailles à petits prix en bas',
+    pinned: '👇 Même si vous passez par curiosité, ouvrez le panier en bas : +40 indispensables du quotidien à tout petit budget !',
+    nick: 'Chloé · Essentiels Vie',
+    bio: 'Produits du quotidien testés & montrés en vrai 🌿 Des indispensables utiles pour toute la maison.',
+    title: 'Beauté, Coiffure & Accessoires 💄 +40 trouvailles dans le panier'
+  },
+  {
+    num: 5,
+    pos: '圣诞树深木桌 · 中间（5号）',
+    handle: '@ukmhi64',
+    oldNick: 'Le Rébus du Jour',
+    avatar: './avatars/05.jpg',
+    avatarName: '05_5号机_ukmhi64_头像.jpg',
+    issues: [
+      ['it-red', '🟠 码率低模糊 (630kbps)'],
+      ['it-amber', '🟡 牙膏仅露橙头 + 圣诞树喧宾夺主'],
+      ['it-blue', '🔵 声音偏轻 (-26.8dB)']
+    ],
+    tasks: [
+      '撤开正后方抢镜圣诞树，改为文具/数码（康颂画纸+BIC 彩铅）或将防蛀牙膏改 5–8 支正面竖立排面',
+      '推近机位裁掉空墙，主灯移至左前侧打亮包装正面大字',
+      '切至 5G 热点分流提码率，并在纯线上助播台将本机音量滑块拉到 115%',
+      '开播粘贴下方「标题 + 手机屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 TOUTE LA BOUTIQUE EST DANS LE PANIER\n+40 essentiels du quotidien à petits prix',
+    pinned: '👇 Tout notre catalogue du jour est dans le panier en bas à gauche : papeterie, accessoires, soins et gourmandises à petits prix !',
+    nick: 'Lucas · Choix Malin FR',
+    bio: 'Présentation en direct de produits pratiques et tendance ⚡ Toujours simple, clair et utile au quotidien.',
+    title: 'Papeterie, Tech & Utiles du Jour ✏️ +40 articles dans le panier'
+  },
+  {
+    num: 6,
+    pos: '圣诞树深木桌 · 最左（6号 · 电脑推流）',
+    handle: '@arqz79',
+    oldNick: 'Manon (Nantes)',
+    avatar: './avatars/06.jpg',
+    avatarName: '06_6号机_arqz79_头像.jpg',
+    issues: [
+      ['it-amber', '🟡 罐身转出背面 + 镜头偏软反光'],
+      ['it-blue', '🔵 声音最小 (-28.1dB)'],
+      ['it-blue', '默认英文标题 Lets Go LIVE!']
+    ],
+    tasks: [
+      '将 Nutella 1kg 罐身向右转正 90° 让黑红主标正对镜头，旁加 2–3 罐 + 饼干组成堆头',
+      '左侧空墙补 2 层早茶零食小货架，用眼镜布彻底擦拭摄像头并手动点击罐身锁焦',
+      '调整灯光避开瓶肩长条反光，在纯线上助播台将 6 号音量滑块拉到 125%–135%',
+      '删掉默认英文 Lets Go LIVE!，粘贴下方「法语标题 + 屏幕文字贴纸 + 置顶评论」'
+    ],
+    sticker: '👇 OUVREZ LE PANIER EN BAS À GAUCHE\n+40 essentiels & cadeaux à prix tout doux',
+    pinned: '👇 Ouvrez le petit panier en bas à gauche pour découvrir nos +40 articles du quotidien à prix tout doux !',
+    nick: 'Manon · Coups de Cœur',
+    bio: 'Mes coups de cœur du moment en live depuis la France ✨ Idées pratiques, cadeaux & favoris du jour.',
+    title: 'Idées Cadeaux & Essentiels du Jour 🎁 +40 articles dans le panier'
+  }
+];
+
+const GLOBAL_CHECKS = [
+  ['g1', '已关闭旧本地 .bat，只打开纯线上网址 fendatiktok-coder.github.io/tk-cohost-fr/'],
+  ['g2', 'Windows 电源设置已确认为「接通电源从不睡眠 / 合盖不休眠」，暂停自动更新重启'],
+  ['g3', 'Chrome / Edge 已关闭「内存节省程序（Memory Saver）」，助播台窗口不最小化'],
+  ['g4', '6 台手机全部接 20W 独立充电头（不插电脑 USB 口），6 路 USB 声卡接带独立电源分线器'],
+  ['g5', '6 台手机摄像头全部用眼镜布擦净，并在开播画面轻点商品完成手动对焦锁定'],
+  ['g6', '核对每台手机「桌面实物 = 助播台下拉选品 = 手机小黄车置顶品」三者一致（避开带 ⚠️ [未入窗] 的 13 款）']
+];
+
+const TITLES = [
+  ['✨ Sélection du Jour · Vos Indispensables en Direct', '日常通用 · 今日精选必备好物'],
+  ['🛍️ Les Bonnes Trouvailles du Quotidien en Live', '日常通用 · 每日实用好物发现'],
+  ['🇫🇷 Nos Favoris du Moment · Présentation en Vrai', '日常通用 · 法国人气好物实物实拍'],
+  ['💛 Petits Plaisirs & Essentiels de la Maison', '日常通用 · 居家好物与生活小确幸'],
+  ['⚡ Idées Pratiques & Nouveautés à Découvrir', '日常通用 · 实用好物与新品种草'],
+  ['🎁 Coups de Cœur & Idées Sympas en Direct', '日常通用 · 心动好物与送礼灵感'],
+  ['☕ Pause du Matin · Découvertes du Jour en Live', '早场 · 早间好物实时展示'],
+  ['☀️ Sélection de l\'Après-Midi · Essentiels Pratiques', '午场 · 午后高颜值实用精选'],
+  ['🌙 Live du Soir · Nos Trouvailles du Quotidien', '晚场 · 晚间好物专场展示'],
+  ['🌿 Zoom Qualité · Produits du Quotidien en Direct', '实拍风 · 细节品质近景看'],
+  ['✨ En Direct : Des Indispensables à Avoir Chez Soi', '居家风 · 家里常备实用好物'],
+  ['🛒 Vitrine Ouverte · +40 Articles dans le Panier', '引流橱窗 · 欢迎逛 40+ 全系好物'],
+  ['🎄 Spécial Fêtes · Idées Cadeaux & Petits Plaisirs', '节庆/圣诞 · 节日送礼与日常好物'],
+  ['✨ Sélection Spéciale Hiver · Favoris en Direct', '冬季热季 · 冬日人气精选'],
+  ['🎀 Idées Cadeaux & Essentiels à Offrir ou S\'offrir', '礼赠通用 · 自用送礼两相宜'],
+  ['💫 Ambiance de Fêtes · Nos Coups de Cœur du Jour', '节日氛围 · 今日心动好物'],
+  ['🛍️ Live du Week-End · Trouvailles & Indispensables', '周末专场 · 热门单品全览'],
+  ['🇫🇷 Direct de France · Sélection Variée du Jour', '本土信任 · 法国直拍多元好物']
+];
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function loadChecks() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch { return {}; }
+}
+function saveChecks(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+let checkedMap = loadChecks();
+
+function copyText(text, btn) {
+  const markDone = () => {
+    const old = btn.textContent;
+    btn.textContent = '✓ 已复制';
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = old; btn.classList.remove('done'); }, 1500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(markDone).catch(() => fallbackCopy(text, markDone));
+  } else {
+    fallbackCopy(text, markDone);
+  }
+}
+function fallbackCopy(text, onOk) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); onOk(); } catch {}
+  ta.remove();
+}
+
+function updateProgress() {
+  const allInputs = Array.from(document.querySelectorAll('input[data-chk-id]'));
+  const total = allInputs.length;
+  const done = allInputs.filter((x) => x.checked).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-label').textContent = `整改执行进度：${done} / ${total} (${pct}%)`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+
+  for (const a of ACCOUNTS) {
+    const card = document.getElementById(`card-${a.num}`);
+    if (!card) continue;
+    const cbs = Array.from(card.querySelectorAll('input[data-chk-id]'));
+    const allDone = cbs.length > 0 && cbs.every((x) => x.checked);
+    card.classList.toggle('all-checked', allDone);
+    const stat = document.getElementById(`card-stat-${a.num}`);
+    if (stat) stat.textContent = `${cbs.filter((x) => x.checked).length}/${cbs.length} 已完成`;
+  }
+}
+
+const grid = document.getElementById('accounts-grid');
+for (const a of ACCOUNTS) {
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.id = `card-${a.num}`;
+  const tasksHtml = a.tasks.map((txt, idx) => {
+    const id = `b${a.num}_t${idx}`;
+    const isChk = Boolean(checkedMap[id]);
+    return `
+      <label class="chk-item ${isChk ? 'done' : ''}">
+        <input type="checkbox" data-chk-id="${id}" ${isChk ? 'checked' : ''} />
+        <span class="chk-text">${esc(txt)}</span>
+      </label>
+    `;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="top">
+      <div class="avatar-box">
+        <img class="avatar" src="${esc(a.avatar)}" alt="${a.num}号头像" />
+        <span class="num-pill">${a.num}号</span>
+      </div>
+      <div class="meta">
+        <h3>${esc(a.pos)}</h3>
+        <div class="pos">原昵称：${esc(a.oldNick)}</div>
+        <span class="handle">${esc(a.handle)}（勿改用户名）</span>
+      </div>
+    </div>
+
+    <div class="issue-tags">
+      ${a.issues.map(([cls, txt]) => `<span class="issue-tag ${cls}">${esc(txt)}</span>`).join('')}
+    </div>
+
+    <div class="sub-head">
+      <span>✅ 本机必改动作（逐项打勾）</span>
+      <span id="card-stat-${a.num}" style="color:#059669;">0/${a.tasks.length}</span>
+    </div>
+    <div class="checklist">${tasksHtml}</div>
+
+    <div class="field field-highlight">
+      <div class="field-head"><span>🏷️ 手机屏幕文字贴纸（开播【贴纸→文字】贴画面上方）</span><button class="copy-btn" data-copy="${esc(a.sticker)}">复制贴纸字</button></div>
+      <div class="field-val"><strong>${esc(a.sticker)}</strong></div>
+    </div>
+
+    <div class="field">
+      <div class="field-head"><span>📝 推荐开播标题（彻底告别空标题）</span><button class="copy-btn" data-copy="${esc(a.title)}">复制标题</button></div>
+      <div class="field-val">${esc(a.title)}</div>
+    </div>
+
+    <div class="field">
+      <div class="field-head"><span>📌 置顶评论（发公屏后长按置顶 · 导流 40+ 低价品）</span><button class="copy-btn" data-copy="${esc(a.pinned)}">复制置顶</button></div>
+      <div class="field-val">${esc(a.pinned)}</div>
+    </div>
+
+    <details class="profile-fold">
+      <summary>👤 展开复制：下播后修改的头像 / 新昵称 / 新简介（勿改 @handle）</summary>
+      <div class="profile-fold-body">
+        <div class="field">
+          <div class="field-head"><span>新显示昵称（Nom）</span><button class="copy-btn" data-copy="${esc(a.nick)}">复制昵称</button></div>
+          <div class="field-val"><strong>${esc(a.nick)}</strong></div>
+        </div>
+        <div class="field">
+          <div class="field-head"><span>新简介（Bio）</span><button class="copy-btn" data-copy="${esc(a.bio)}">复制简介</button></div>
+          <div class="field-val">${esc(a.bio)}</div>
+        </div>
+        <div class="file-tip">📁 头像文件：<code>${esc(a.avatarName)}</code></div>
+      </div>
+    </details>
+  `;
+  grid.appendChild(el);
+}
+
+const gBox = document.getElementById('global-checks');
+for (const [id, txt] of GLOBAL_CHECKS) {
+  const isChk = Boolean(checkedMap[id]);
+  const lbl = document.createElement('label');
+  lbl.className = `chk-item ${isChk ? 'done' : ''}`;
+  lbl.innerHTML = `<input type="checkbox" data-chk-id="${id}" ${isChk ? 'checked' : ''} /><span class="chk-text">${esc(txt)}</span>`;
+  gBox.appendChild(lbl);
+}
+
+const tGrid = document.getElementById('titles-grid');
+for (const [fr, zh] of TITLES) {
+  const row = document.createElement('div');
+  row.className = 'title-item';
+  row.innerHTML = `
+    <div>
+      <div class="title-fr">${esc(fr)}</div>
+      <div class="title-zh">${esc(zh)}</div>
+    </div>
+    <button class="copy-btn" data-copy="${esc(fr)}">复制</button>
+  `;
+  tGrid.appendChild(row);
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.copy-btn');
+  if (btn) {
+    copyText(btn.getAttribute('data-copy') || '', btn);
+    return;
+  }
+  if (e.target.id === 'btn-reset-checks') {
+    checkedMap = {};
+    saveChecks(checkedMap);
+    document.querySelectorAll('input[data-chk-id]').forEach((inp) => {
+      inp.checked = false;
+      inp.closest('.chk-item')?.classList.remove('done');
+    });
+    updateProgress();
+  }
+});
+
+document.addEventListener('change', (e) => {
+  const inp = e.target;
+  if (!inp.matches('input[data-chk-id]')) return;
+  const id = inp.getAttribute('data-chk-id');
+  checkedMap[id] = inp.checked;
+  saveChecks(checkedMap);
+  inp.closest('.chk-item')?.classList.toggle('done', inp.checked);
+  updateProgress();
+});
+
+window.addEventListener('beforeprint', () => {
+  document.querySelectorAll('details.profile-fold').forEach((d) => { d.open = true; });
+});
+
+updateProgress();
+</script>
+</body>
+</html>
