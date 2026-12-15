@@ -1,7 +1,7 @@
 {
   "version": "5.0-online-clean-fr-12h-32d",
-  "buildId": "1797342103656",
-  "generatedAt": "2026-12-15T13:41:43.656Z",
+  "buildId": "1797343126626",
+  "generatedAt": "2026-12-15T13:58:46.626Z",
   "productCount": 57,
   "booths": [
     {
@@ -16,6 +16,7 @@
         "pitch": "+0Hz"
       },
       "liveTitleFr": "Gourmandises & Snacks du Jour 🍫 +40 essentiels dans le panier",
+      "screenStickerFr": "👇 PANIER EN BAS : +40 ESSENTIELS À PETITS PRIX\nSnacks · Soins · Parfums · Maison",
       "pinnedCommentFr": "👇 Ouvrez le petit panier en bas à gauche : +40 essentiels du quotidien (snacks, soins, parfums, maison) à prix tout doux !",
       "rotationEnabled": false,
       "displayMode": "single",
@@ -155,6 +156,7 @@
         "pitch": "+0Hz"
       },
       "liveTitleFr": "Soins Salle de Bain & Hygiène 🫧 +40 essentiels dans le panier",
+      "screenStickerFr": "👇 PANIER EN BAS : +40 ESSENTIELS À PETITS PRIX\nSalle de bain · Snacks · Parfums · Utiles",
       "pinnedCommentFr": "👇 Ouvrez le petit panier en bas à gauche : toute notre sélection salle de bain, snacks, parfums et accessoires à petits prix !",
       "rotationEnabled": false,
       "displayMode": "single",
@@ -292,6 +294,7 @@
         "pitch": "-1Hz"
       },
       "liveTitleFr": "Parfums & Senteurs Maison ✨ +40 pépites dans le panier",
+      "screenStickerFr": "👇 OUVREZ LE PANIER EN BAS À GAUCHE\n+40 pépites du quotidien à prix tout doux",
       "pinnedCommentFr": "👇 Pensez à parcourir le panier en bas à gauche : +40 articles variés (parfums, soins, gourmandises, maison) à tarifs tout doux !",
       "rotationEnabled": false,
       "displayMode": "single",
@@ -430,6 +433,7 @@
         "pitch": "+1Hz"
       },
       "liveTitleFr": "Beauté, Coiffure & Accessoires 💄 +40 trouvailles dans le panier",
+      "screenStickerFr": "👇 CET ARTICLE N’EST PAS POUR VOUS ?\n+40 autres trouvailles à petits prix en bas",
       "pinnedCommentFr": "👇 Même si vous passez par curiosité, ouvrez le panier en bas : +40 indispensables du quotidien à tout petit budget !",
       "rotationEnabled": false,
       "displayMode": "single",
@@ -569,6 +573,7 @@
         "pitch": "+1Hz"
       },
       "liveTitleFr": "Papeterie, Tech & Utiles du Jour ✏️ +40 articles dans le panier",
+      "screenStickerFr": "👇 TOUTE LA BOUTIQUE EST DANS LE PANIER\n+40 essentiels du quotidien à petits prix",
       "pinnedCommentFr": "👇 Tout notre catalogue du jour est dans le panier en bas à gauche : papeterie, accessoires, soins et gourmandises à petits prix !",
       "rotationEnabled": false,
       "displayMode": "single",
@@ -703,6 +708,7 @@
         "pitch": "+0Hz"
       },
       "liveTitleFr": "Idées Cadeaux & Essentiels du Jour 🎁 +40 articles dans le panier",
+      "screenStickerFr": "👇 OUVREZ LE PANIER EN BAS À GAUCHE\n+40 essentiels & cadeaux à prix tout doux",
       "pinnedCommentFr": "👇 Ouvrez le petit panier en bas à gauche pour découvrir nos +40 articles du quotidien à prix tout doux !",
       "rotationEnabled": false,
       "displayMode": "single",

@@ -22,7 +22,6 @@ const I18N = {
     bgmOff: '已关（纯净人声）',
     bgmLounge: '巴黎暖音（推荐）',
     bgmBreeze: '午后轻律动',
-    btnStandee: '🪧 桌牌打印',
     monitorLabel: '🎧 监听耳机',
     btnGuide: '📖 接线与防违规指南',
     btnCatalogCsv: '📦 货盘表',
@@ -71,12 +70,15 @@ const I18N = {
     qGift: '😊 礼貌致谢',
     qOrder: '🛒 感谢下单',
     drawerTitle: '📡 真实直播间公屏接入 & 客户对症回答',
-    drawerTitleOnline: '🎬 直播间包装工具箱（合规标题 / 置顶评论 / 快捷答疑）',
+    drawerTitleOnline: '🎬 直播间屏幕包装工具箱（标题 / 屏幕文字贴纸 / 置顶评论）',
     packTitleLabel: '📝 合规法语开播标题（开播前粘贴）',
+    packStickerLabel: '🏷️ 手机直播屏幕文字贴纸（用直播间自带【贴纸/文字】放画面上方，无需纸质立牌）',
     packPinLabel: '📌 合规法语置顶评论（全橱窗 40+ 低价导流）',
     btnCopyTitle: '📋 复制标题',
+    btnCopySticker: '🏷️ 复制贴纸字',
     btnCopyPin: '📌 复制置顶评论',
     toastCopiedTitle: '✅ 已复制合规法语开播标题，直接贴到手机开播页！',
+    toastCopiedSticker: '✅ 已复制直播画面文字贴纸，在手机开播界面点【贴纸→文字】粘贴即可！',
     toastCopiedPin: '✅ 已复制合规法语置顶评论，发到公屏后长按置顶！',
     statusOffline: '纯线上模式（标题与评论一键复制）',
     statusIdle: '公屏未连接（填入开播 @账号 即可监听）',
@@ -122,7 +124,6 @@ const I18N = {
     bgmOff: 'Coupée (voix pure)',
     bgmLounge: 'Lounge Paris (doux)',
     bgmBreeze: 'Rythme léger',
-    btnStandee: '🪧 Panneaux A4',
     monitorLabel: '🎧 Casque',
     btnGuide: '📖 Guide câblage & conformité',
     btnCatalogCsv: '📦 Catalogue',
@@ -171,12 +172,15 @@ const I18N = {
     qGift: '😊 Remerciement',
     qOrder: '🛒 Merci commande',
     drawerTitle: '📡 Connexion Chat & Réponses Clients',
-    drawerTitleOnline: '🎬 Kit Live (Titre conforme / Com. épinglé / Réponses)',
+    drawerTitleOnline: '🎬 Kit Habillage Live (Titre / Sticker écran / Com. épinglé)',
     packTitleLabel: '📝 Titre Live conforme (à copier avant lancement)',
+    packStickerLabel: '🏷️ Sticker texte à l’écran (outil Texte du Live, zéro papier sur la table)',
     packPinLabel: '📌 Commentaire épinglé (+40 articles dans le panier)',
     btnCopyTitle: '📋 Copier titre',
+    btnCopySticker: '🏷️ Copier sticker',
     btnCopyPin: '📌 Copier com.',
     toastCopiedTitle: '✅ Titre Live copié !',
+    toastCopiedSticker: '✅ Texte sticker écran copié !',
     toastCopiedPin: '✅ Commentaire épinglé copié !',
     statusOffline: 'Mode en ligne prêt',
     statusIdle: 'Chat non connecté (entrez @pseudo en direct)',
@@ -1895,6 +1899,13 @@ function renderBooths() {
               </div>
               <div class="pack-item">
                 <div class="pack-item-head">
+                  <span>${escapeHtml(t('packStickerLabel'))}</span>
+                  <button type="button" class="btn btn-sm btn-outline" data-action="copy-screen-sticker" data-booth="${b.id}">${escapeHtml(t('btnCopySticker'))}</button>
+                </div>
+                <div id="pack-sticker-${b.id}" class="pack-item-text" style="white-space:pre-line">${escapeHtml(b.screenStickerFr || '')}</div>
+              </div>
+              <div class="pack-item">
+                <div class="pack-item-head">
                   <span>${escapeHtml(t('packPinLabel'))}</span>
                   <button type="button" class="btn btn-sm btn-outline" data-action="copy-pinned-comment" data-booth="${b.id}">${escapeHtml(t('btnCopyPin'))}</button>
                 </div>
@@ -1951,6 +1962,7 @@ async function syncLatestManifest() {
       const freshBooth = boothById.get(b.id);
       if (freshBooth) {
         b.liveTitleFr = freshBooth.liveTitleFr || b.liveTitleFr;
+        b.screenStickerFr = freshBooth.screenStickerFr || b.screenStickerFr;
         b.pinnedCommentFr = freshBooth.pinnedCommentFr || b.pinnedCommentFr;
         b.basketCodes = freshBooth.basketCodes || b.basketCodes;
       }
@@ -1967,8 +1979,10 @@ async function syncLatestManifest() {
       if (sel1) sel1.innerHTML = buildProductOptionsHtml(b, b.primaryCode || b.product?.code);
       if (sel2) sel2.innerHTML = buildProductOptionsHtml(b, b.secondaryCode || getDefaultSecondaryCode(b));
       const titleEl = document.getElementById(`pack-title-${b.id}`);
+      const stickerEl = document.getElementById(`pack-sticker-${b.id}`);
       const pinEl = document.getElementById(`pack-pin-${b.id}`);
       if (titleEl) titleEl.textContent = b.liveTitleFr || '';
+      if (stickerEl) stickerEl.textContent = b.screenStickerFr || '';
       if (pinEl) pinEl.textContent = b.pinnedCommentFr || '';
       updateBoothProductHeaderDom(b.id);
       if (b.product) precacheProductAndPersona(b.product, b.id);
@@ -2106,6 +2120,12 @@ function bindEvents() {
       if (b?.liveTitleFr) {
         await navigator.clipboard.writeText(b.liveTitleFr).catch(() => {});
         showToast(t('toastCopiedTitle'));
+      }
+    } else if (action === 'copy-screen-sticker') {
+      const b = appState.booths.find((x) => x.id === boothId);
+      if (b?.screenStickerFr) {
+        await navigator.clipboard.writeText(b.screenStickerFr).catch(() => {});
+        showToast(t('toastCopiedSticker'));
       }
     } else if (action === 'copy-pinned-comment') {
       const b = appState.booths.find((x) => x.id === boothId);
